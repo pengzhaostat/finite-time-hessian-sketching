@@ -115,14 +115,14 @@ Example, the corn comparison (after `python scripts/fetch_public_data.py`):
     python scripts/run_corn_comparison.py --screen my_runs/screen/corn_m5 --output my_runs/corn
     python scripts/report_corn_comparison.py --input my_runs/corn --report my_runs/corn_results.md
 
-## Baseline rules
+## Baselines
 
-Published baselines run as published: the debiased sketch of Romanov, Zhang and Pilanci (2025) at
-the same local sketch size with its prescribed shift and fallback, the undebiased endpoint, and
-native SciPy L-BFGS-B, each with its own step rule (backtracking from one for the sketched
-baselines). The calibration `c_Q` is ours and no published method receives it. The tuned stable
-endpoint is our own control on the stable branch of LeJeune et al. (2024). See
-`docs/BASELINE_RULES.md`.
+The comparisons include the debiased sketch of Romanov, Zhang and Pilanci (2025) at the same local
+sketch size, with its prescribed shift and fallback, the undebiased sketched endpoint, and native
+SciPy L-BFGS-B, each with its own step rule (backtracking from a unit step for the sketched
+methods). The tuned stable endpoint is our own control on the stable branch of LeJeune et al.
+(2024). The configuration of every method is recorded in `docs/BASELINE_RULES.md` and in the
+campaign manifests.
 
 ## Where the method lives in the code
 
