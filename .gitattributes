@@ -1,0 +1,2 @@
+# The hash receipts describe raw bytes: never convert line endings on checkout.
+* -text

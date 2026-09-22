@@ -1,0 +1,36 @@
+{
+  "S1": {
+    "statement": "FT retuned reaches 1e-4 in fewer rounds than the retuned tuned endpoint in every cell",
+    "holds": true,
+    "pairs": 48,
+    "pairs_with_fewer_rounds": 48,
+    "worst_difference": -2.0
+  },
+  "S2": {
+    "statement": "At q=1024 on mixed90, endpoint/FT round ratio does not decrease as a decreases",
+    "holds": false,
+    "ratios_by_exponent": {
+      "0.5": 1.3055555555555556,
+      "0.6": 1.4166666666666667,
+      "0.75": 1.3846153846153846,
+      "0.9": 1.3571428571428572
+    }
+  },
+  "S3": {
+    "statement": "No statement about L-BFGS; rounds reported",
+    "lbfgs_rounds": {
+      "mixed90_a0.5": 10.0,
+      "mixed70_a0.5": 11.0,
+      "mixed90_a0.6": 12.0,
+      "mixed70_a0.6": 13.0,
+      "mixed90_a0.75": 15.0,
+      "mixed70_a0.75": 15.333333333333334,
+      "mixed90_a0.9": 18.666666666666668,
+      "mixed70_a0.9": 19.666666666666668
+    }
+  },
+  "S4": {
+    "statement": "Reuse and uncalibrated arms reported; misses never averaged as hits",
+    "misses": 16
+  }
+}

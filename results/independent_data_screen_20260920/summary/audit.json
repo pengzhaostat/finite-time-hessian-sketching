@@ -1,0 +1,62 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "dataset": "riboflavin",
+      "passed": true,
+      "errors": [],
+      "folds_checked": 15,
+      "candidate_target_sse_checks": 45,
+      "max_relative_sse_error": 9.156245677319865e-15,
+      "independent_solvers": "pivoted QR at zero; SPD kernel solves at lambda=1 and 1e6",
+      "holdout_used": false,
+      "source_sha256": "ff5c2257a46367992cfb329041ffb5fef77663761811fef8c55043c274d8d2c5"
+    },
+    {
+      "dataset": "rat_eye",
+      "passed": true,
+      "errors": [],
+      "folds_checked": 15,
+      "candidate_target_sse_checks": 45,
+      "max_relative_sse_error": 5.849348487705851e-15,
+      "independent_solvers": "pivoted QR at zero; SPD kernel solves at lambda=1 and 1e6",
+      "holdout_used": false,
+      "source_sha256": "1b3450f6ed59afce27dd162e4563aa27c6512e41f65735b5fa448e0643d5d6b4"
+    },
+    {
+      "dataset": "gasoline",
+      "passed": true,
+      "errors": [],
+      "folds_checked": 15,
+      "candidate_target_sse_checks": 45,
+      "max_relative_sse_error": 4.593952769276134e-14,
+      "independent_solvers": "pivoted QR at zero; SPD kernel solves at lambda=1 and 1e6",
+      "holdout_used": false,
+      "source_sha256": "fdfd17ff9a407d9ee04d0c966aab3e4f2e0390c39724cab99334c74b842acbdd"
+    },
+    {
+      "dataset": "corn_m5",
+      "passed": true,
+      "errors": [],
+      "folds_checked": 15,
+      "candidate_target_sse_checks": 180,
+      "max_relative_sse_error": 1.2536622916114892e-12,
+      "independent_solvers": "pivoted QR at zero; SPD kernel solves at lambda=1 and 1e6",
+      "holdout_used": false,
+      "source_sha256": "8a2d1a03648b6ad334caaafa5d8377bf945ba1477a5082c4963d705d07cca795"
+    },
+    {
+      "dataset": "tecator",
+      "passed": true,
+      "errors": [],
+      "folds_checked": 15,
+      "candidate_target_sse_checks": 135,
+      "max_relative_sse_error": 1.3693821566414694e-10,
+      "independent_solvers": "pivoted QR at zero; SPD kernel solves at lambda=1 and 1e6",
+      "holdout_used": false,
+      "source_sha256": "a63e64b53a735cc91fd03d29bb826eb1a81dee64b06ecaff691c0d306dc325c9"
+    }
+  ],
+  "optimizer_runs": 0,
+  "holdout_scored": false
+}

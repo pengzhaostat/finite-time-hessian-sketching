@@ -1,0 +1,80 @@
+{
+  "main": "results/corn_comparison_20260920/main",
+  "prepared_sha256": "8c28f28cbe6f2e2a39377cf72796e7140c7aa1e85b947eb73c381faeb3dab1b4",
+  "main_source_hashes": {
+    "CORN_COMPARISON_CONTRACT_20260920.md": "4ec7647c5e077b69551ca5485e95b7d2ffd44056c9f84ab82c9e7ad863a60e71",
+    "CORN_COMPARISON_RESOURCE_ADDENDUM_20260920.md": "1a142ce64c13eb0b5ca6b2e82992702b43e13199a7cf4cd0e7d69f84a70e88b5",
+    "scripts/run_corn_comparison.py": "cf5f24b248fdffa3ff956d28ed422719a47cb5964f44b4773caf9652a72b2e3b",
+    "scripts/run_exposed_head_large_d.py": "1adcdc50a8106f0e1770b6cef9926a49d1b081be2327ca5e5634261170d954b3",
+    "src/hessian_ft_debiasing/__init__.py": "390986ef7bb73e4b2e0a16e9e616bc1bc190f66a90fb3a795b2fcde2b0411f4c",
+    "src/hessian_ft_debiasing/benchmark_v2/__init__.py": "4b967d60103826a2cca65498c2df5fc36e6677c12dc77f5bc65d9ed7ee5c750f",
+    "src/hessian_ft_debiasing/benchmark_v2/calibration.py": "ea0a270c4ef441d4a0122de093d7444422be8addd78a1b80f95b63f80b001675",
+    "src/hessian_ft_debiasing/benchmark_v2/data.py": "78489f193af0537aae9ac8ca929a074d0612c1950d29b26bad61a5be8c5e7235",
+    "src/hessian_ft_debiasing/benchmark_v2/diagnostics.py": "65e6311c4511972d9152a8259d7a671fd846c29bbb8c6947803a7cb26ee1b4c4",
+    "src/hessian_ft_debiasing/benchmark_v2/ensemble.py": "fa92b15a0143fbf29d3af2e136c0b5bec5244b48b4acb4edc632b572e7ec9a77",
+    "src/hessian_ft_debiasing/benchmark_v2/exposed_head.py": "415105855317be931e421829e9b0bb49c19e4dfb5faa314d67e558fd6973933f",
+    "src/hessian_ft_debiasing/benchmark_v2/general_tail.py": "35c4fb1b9d0aeb152a7c4fba7565de76c2582ca63ed7e11b7597f6b58dbc07cd",
+    "src/hessian_ft_debiasing/benchmark_v2/independent_data_screen.py": "bf855764e7b8b42dddaee0fa08f2a1114e558479ecd138a7dfc0e4afadab3dae",
+    "src/hessian_ft_debiasing/benchmark_v2/liver_toxicity.py": "9868f9f7a920ede529f226e1a8e8848113c35974574412b86ef33da81ba0ff44",
+    "src/hessian_ft_debiasing/benchmark_v2/methods.py": "e9dda36ef406edeedb31f6851d50a4adb27dc53d0344216aa2134ff6ad5af3bf",
+    "src/hessian_ft_debiasing/benchmark_v2/problems.py": "de03cff49982d17a383657672b2c2ede9a66b72aaefcfa773b98a985fd125db7",
+    "src/hessian_ft_debiasing/benchmark_v2/runner.py": "9903530e7284ac42164082067876b26a322dc158f6b1fa4c682e3f8d455a6f81",
+    "src/hessian_ft_debiasing/benchmark_v2/sampled_covariance.py": "6f37913790ea1c16d68162b8a328263ff1b0d76703ff06cebd1dadb2c795c188",
+    "src/hessian_ft_debiasing/benchmark_v2/scientific_data.py": "0f4ec1db6a918354885a60781e05516983a9dd73626537cdc35ecdcf8bbaa70d",
+    "src/hessian_ft_debiasing/benchmark_v2/spike_mechanism.py": "61aefa813705a95f18cbfd0024e84b94c0355b303c3e2d070611fed2afd37328",
+    "src/hessian_ft_debiasing/estimators.py": "b4cc774730494cc0bd6f007d692474cc35142feda071dcb9062fb8973531ff18",
+    "src/hessian_ft_debiasing/filters.py": "0a348516f7c7b9927122376a43c4b63e018db4dae28e8396f9abe622dc1dc054",
+    "src/hessian_ft_debiasing/iclr_baselines.py": "aeac79ea9a43362a317d5580a974994a81857b83036568fe070cef9099a5e8aa",
+    "src/hessian_ft_debiasing/matrix_free.py": "6a67b76638d93abba6e6ebeb682d82a55fe3aaf4af3547c214eb57c8927ef351",
+    "src/hessian_ft_debiasing/metrics.py": "c52f811cba1c0099d92176447253d376ac478bae8ea9c08c35b01374c98caae3",
+    "src/hessian_ft_debiasing/small_b.py": "a572a4c8cf0912d4d7aa5ab06fa1e287a214caed20f96d41f8349406af0aea92",
+    "src/hessian_ft_debiasing/spectra.py": "d0ba7f1de55ace77490d38cb44ad7163ed2835974051d367ef926a32b55d61d5"
+  },
+  "max_rounds": 10000,
+  "code_sha256": "3c231d9daf8f8bb136f1a463edf673cbc52573f5773ede90e49be4021fe92878",
+  "addendum_sha256": "17b18f5e4f83874fd0dc258608488dfa04aa7a47f08a4d4d0b91640bc17583f1",
+  "runs": [
+    {
+      "target": "Moisture",
+      "response": 1,
+      "directory": "moisture",
+      "hashes": {
+        "trajectory.csv": "ea7873a8f45a5d8a2ae83ec3382128829642229c8f05bfebe1ccc66596bacf66",
+        "states.npz": "6e98c02b6f8d1d64b502656eff6572e811f1f2c5cfec9d74ba02e652b4301e36",
+        "metadata.json": "8489dacf89e4486982321c648befa0fc7023ac6a56139634df7cfdcd2a02feb5"
+      }
+    },
+    {
+      "target": "Oil",
+      "response": 2,
+      "directory": "oil",
+      "hashes": {
+        "trajectory.csv": "f00873bba92bdc4567caf588a280c798cbaba110465ab77571bdfed567d64dc1",
+        "states.npz": "d54517cc489992a197e5d9ab01cbc4786e0249530cf6105e4457af3583b36b7a",
+        "metadata.json": "4cc0177a741290a8a1991977189ca3ce2196247b340074024ff109346d97832a"
+      }
+    },
+    {
+      "target": "Protein",
+      "response": 3,
+      "directory": "protein",
+      "hashes": {
+        "trajectory.csv": "ec2b6c6a8e1b7c3176f07635d6035c662e29c1d2aa58b2f4647d4550bd8ccb8f",
+        "states.npz": "f55a7c4be304199bb7927e58f9c59746416aa868bf33b7f16a22ae76a5401ceb",
+        "metadata.json": "83ffc9a1a8d97b9716bf873e083d8c2c4d08e57a6ac4494177767f40a23ffca4"
+      }
+    },
+    {
+      "target": "Starch",
+      "response": 4,
+      "directory": "starch",
+      "hashes": {
+        "trajectory.csv": "7821c41cba898f88fbf5ddc6150531364d4f6dc6447860db8d3330b064abf90e",
+        "states.npz": "ac652238248c26a5a30123fa6548a018da6d12244e38cba1f5c969907d4b7011",
+        "metadata.json": "885ebc8e726ee4f0652a4537ccbb12cbfcb0065c8644d7f2fa2333b3554eedd0"
+      }
+    }
+  ],
+  "status": "complete",
+  "results_sha256": "93bd582b175d3eea6d1fa24e09a252c9b3da2e995f6fc3888032608da60aae97"
+}

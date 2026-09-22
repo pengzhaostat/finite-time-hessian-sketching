@@ -1,0 +1,128 @@
+{
+  "timestamp_utc": "2026-09-15T15:28:01.984739+00:00",
+  "suite": "sketch_size_sweep",
+  "arguments": {
+    "smoke": false,
+    "problems": [
+      "spikedg16_d512"
+    ],
+    "sizes": [
+      32
+    ],
+    "budgets": [
+      32768,
+      131072
+    ],
+    "reps": 3,
+    "pools": null,
+    "blas_threads": 3,
+    "contract": "SPIKED_FIXED_GAMMA_CONTRACT_20260915.md",
+    "output": "results/spiked_fixed_gamma_20260915_main_v1_d512"
+  },
+  "contract": "SPIKED_FIXED_GAMMA_CONTRACT_20260915.md",
+  "historical_results_used": false,
+  "source_snapshots": {
+    "sources/src/hessian_ft_debiasing/metrics.py": "c52f811cba1c0099d92176447253d376ac478bae8ea9c08c35b01374c98caae3",
+    "sources/src/hessian_ft_debiasing/spectra.py": "d0ba7f1de55ace77490d38cb44ad7163ed2835974051d367ef926a32b55d61d5",
+    "sources/src/hessian_ft_debiasing/iclr_baselines.py": "aeac79ea9a43362a317d5580a974994a81857b83036568fe070cef9099a5e8aa",
+    "sources/src/hessian_ft_debiasing/filters.py": "0a348516f7c7b9927122376a43c4b63e018db4dae28e8396f9abe622dc1dc054",
+    "sources/src/hessian_ft_debiasing/matrix_free.py": "6a67b76638d93abba6e6ebeb682d82a55fe3aaf4af3547c214eb57c8927ef351",
+    "sources/src/hessian_ft_debiasing/__init__.py": "390986ef7bb73e4b2e0a16e9e616bc1bc190f66a90fb3a795b2fcde2b0411f4c",
+    "sources/src/hessian_ft_debiasing/small_b.py": "a572a4c8cf0912d4d7aa5ab06fa1e287a214caed20f96d41f8349406af0aea92",
+    "sources/src/hessian_ft_debiasing/estimators.py": "b4cc774730494cc0bd6f007d692474cc35142feda071dcb9062fb8973531ff18",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/problems.py": "de03cff49982d17a383657672b2c2ede9a66b72aaefcfa773b98a985fd125db7",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/__init__.py": "4b967d60103826a2cca65498c2df5fc36e6677c12dc77f5bc65d9ed7ee5c750f",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/methods.py": "a64e615c866624f012333a87e37f0c717bc2a8cf3dac0836654a1ea96d7d84f3",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/data.py": "78489f193af0537aae9ac8ca929a074d0612c1950d29b26bad61a5be8c5e7235",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/diagnostics.py": "65e6311c4511972d9152a8259d7a671fd846c29bbb8c6947803a7cb26ee1b4c4",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/runner.py": "8a8909dd467e3b4593afc1184d23dc1e7a9c93f5530d474789a0982e881223dc",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/calibration.py": "b70d421aad4725e5d0f26aec9dd1c8736893b1d49ea1d07b73c230a78d37e767",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/ensemble.py": "fa92b15a0143fbf29d3af2e136c0b5bec5244b48b4acb4edc632b572e7ec9a77",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/scientific_data.py": "0f4ec1db6a918354885a60781e05516983a9dd73626537cdc35ecdcf8bbaa70d",
+    "sources/src/hessian_ft_debiasing/benchmark_v2/spike_mechanism.py": "61aefa813705a95f18cbfd0024e84b94c0355b303c3e2d070611fed2afd37328",
+    "sources/scripts/run_sketch_size_sweep.py": "c239e531e0c7f05a48c914c956081747c6be702e0b3d61bd609dce954c7989b4",
+    "sources/scripts/run_many_worker_study.py": "585fa2d284d271086cae1278c8caaf3047968b26d14794a15950ceba9530b1b8",
+    "sources/SKETCH_SIZE_SWEEP_CONTRACT_20260915.md": "b36055468f61022a7a0fb8734c600618b10f45b2ec3ffa76f125343fcf927a81"
+  },
+  "environment": {
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+    "numpy": "2.2.4",
+    "scipy": "1.15.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 3,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas64_-43e11ff0749b8cbe0a615c9cf6737e0e.dll",
+        "version": "0.3.28",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 3,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+        "version": "0.3.28",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 3,
+        "prefix": "vcomp",
+        "filepath": "vcomp140.dll",
+        "version": null
+      }
+    ]
+  },
+  "problems": [
+    "spikedg16_d512"
+  ],
+  "budgets": [
+    32768,
+    131072
+  ],
+  "sizes": [
+    32
+  ],
+  "repetitions": 3,
+  "pools": 2,
+  "pilot_workers": 256,
+  "seed_base": 2026091501,
+  "families": [
+    "ft",
+    "endpoint_positive",
+    "endpoint_guarded"
+  ],
+  "fixed_arms": [
+    "endpoint_debiased",
+    "endpoint_lambda",
+    "ft_theory"
+  ],
+  "rng_namespaces": {
+    "source": 11,
+    "pilot": 101,
+    "rays": 301
+  },
+  "selection": "bias-corrected pilot score at target q=N/m per budget; frozen afterwards",
+  "safety": "worker-local endpoint margin and exposure cap six with positive fallback",
+  "debiased_endpoint": "Romanov et al. Algorithm 2 root per worker; positive fallback recorded",
+  "uncertainty_unit": "independent replication; pools averaged within replication",
+  "theory_filters": {
+    "spikedg16_d512": {
+      "nu": 18.0,
+      "time": 0.2653822759981566
+    }
+  },
+  "completed": {
+    "problem": "spikedg16_d512",
+    "rep": 2,
+    "m": 32
+  },
+  "complete": true
+}

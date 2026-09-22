@@ -1,0 +1,9 @@
+{
+  "report_sha256": "e5b809e4e7551a184f65e7b74c886da4abd72386955d3e5751cac9bda9b0d5ce",
+  "generator_sha256": "b2ac56eccc8b9d14ac02e3839dde7b98ba439233c95c36ae2ae85a354bc528fb",
+  "input_manifests": {
+    "results/independent_data_screen_20260920/main": "b6820954e7b767045c2a9273a84d815af863390042a7b26ccac5883a8990a954",
+    "results/independent_data_screen_20260920/tecator_unique": "a87d504848298841ba101cddf29a6b106d8729725dcf16ccad22e5ddb70a2f89"
+  },
+  "audit_sha256": "5756048d0b08424d9d43925e956d6c8e20a227686b9b16d5ca893b7e6e52fae2"
+}

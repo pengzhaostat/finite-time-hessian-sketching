@@ -1,0 +1,1754 @@
+{
+  "results/power_law_head_sweep_20260921_a0.5_rep0": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 5.551115123125783e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.551115123125783e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.163336342344337e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.7755575615628914e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.163336342344337e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.6653345369377348e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.718447854656915e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.718447854656915e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 6.38378239159465e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.85722573273506e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 6.38378239159465e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.6653345369377348e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.5_rep1": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 6.938893903907228e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 6.938893903907228e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.7755575615628914e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.551115123125783e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.551115123125783e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.3877787807814457e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.0816681711721685e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.6653345369377348e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.5_rep2": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.3877787807814457e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.9081958235744878e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.5,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 7.494005416219807e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.3877787807814457e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.3877787807814457e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 8.326672684688674e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.0816681711721685e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.5,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 7.494005416219807e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.5,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.6_rep0": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 5.828670879282072e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.828670879282072e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.6930901125533637e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.2620113287731272e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.6454533008646308e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.6930901125533637e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 7.771561172376096e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 7.771561172376096e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.163336342344337e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.0755285551056204e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.163336342344337e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.6,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.6_rep1": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 6.38378239159465e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.942890293094024e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.942890293094024e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.5612511283791264e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 6.38378239159465e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.2212453270876722e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 7.216449660063518e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 7.216449660063518e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.8735013540549517e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.2212453270876722e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.6,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.6_rep2": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 5.828670879282072e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 6.661338147750939e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.862293735361732e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.828670879282072e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.465841337200402e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 6.661338147750939e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.6,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.1371793224034263e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.304512053934559e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.163336342344337e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.1371793224034263e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.391573488385145e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.6,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.304512053934559e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.6,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.75_rep0": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "no_hidden_calibration": true,
+      "selected_first_step_replay": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 2.5326962749261384e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.5543122344752192e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 8.326672684688674e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.7755575615628914e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.5543122344752192e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.0643209364124004e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.55351295663786e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 6.418476861114186e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.440892098500626e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.55351295663786e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.75_rep1": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 8.326672684688674e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.3332030751888055e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 8.326672684688674e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 6.938893903907228e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.273559366969494e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.273559366969494e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.0824674490095276e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.8388068845354155e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.0824674490095276e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 9.71445146547012e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.1102230246251565e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.1102230246251565e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.75_rep2": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 1.1379786002407855e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 2.723515857283587e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.27675647831893e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.551115123125783e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.27675647831893e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.1379786002407855e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.75,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 3.608224830031759e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.1163626406917047e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 3.6637359812630166e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 7.025630077706069e-17,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 3.6637359812630166e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 3.608224830031759e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.75,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.9_rep0": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 3.497202527569243e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.1102230246251565e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.3368086899420177e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.3322676295501878e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.3322676295501878e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 3.497202527569243e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.996003610813204e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.1492543028346347e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 3.2612801348363973e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 3.6637359812630166e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 3.6637359812630166e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 4.996003610813204e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.9,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.9_rep1": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 5.551115123125783e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.5543122344752192e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.102621020685149e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.5543122344752192e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.1102230246251565e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 5.551115123125783e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.8318679906315083e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.27675647831893e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 2.90132501357121e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.27675647831893e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.1188966420050406e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.8318679906315083e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.9,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  },
+  "results/power_law_head_sweep_20260921_a0.9_rep2": {
+    "passed": true,
+    "complete": true,
+    "runs": 26,
+    "expected_runs": 26,
+    "checks": {
+      "complete_or_explicit_partial": true,
+      "no_historical_inputs": true,
+      "unique_jobs": true,
+      "source_snapshot_hashes": true,
+      "all_receipts": true,
+      "input_hashes": true,
+      "regime": true,
+      "head_outlying": true,
+      "tail_exponent": true,
+      "run_hashes": true,
+      "final_state": true,
+      "state_count": true,
+      "iteration_sequence": true,
+      "fold_equation": true,
+      "objective_arithmetic": true,
+      "gap_arithmetic": true,
+      "gradient_arithmetic": true,
+      "head_energy_arithmetic": true,
+      "above_fold_arithmetic": true,
+      "floor_proxy_arithmetic": true,
+      "descent": true,
+      "seed_contract": true,
+      "exponent_column": true,
+      "ray_loss_arithmetic": true,
+      "contraction_arithmetic": true,
+      "lbfgs_gradient_only": true,
+      "two_hit_thresholds": true,
+      "hit_flag": true,
+      "hit_rounds": true,
+      "costs_at_hit": true,
+      "hvp_count": true,
+      "spectral_count": true,
+      "depth_count": true,
+      "exposure_cap": true,
+      "armijo_step": true,
+      "selected_first_step_replay": true,
+      "no_hidden_calibration": true,
+      "prescribed_rzp_fallback": true
+    },
+    "failed_receipts": [],
+    "replays": [
+      {
+        "absolute_error": 1.970645868709653e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.1102230246251565e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.1102230246251565e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 4.189357194483989e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.1102230246251565e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.970645868709653e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.9,
+        "source": "mixed70"
+      },
+      {
+        "absolute_error": 1.27675647831893e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_quality",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 6.661338147750939e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 6.661338147750939e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "endpoint_reuse",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 3.0531133177191805e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_plain_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.209969624493823e-16,
+        "passed": true,
+        "workers": 256,
+        "arm": "rzp_original",
+        "exponent": 0.9,
+        "source": "mixed90"
+      },
+      {
+        "absolute_error": 1.27675647831893e-15,
+        "passed": true,
+        "workers": 256,
+        "arm": "ft_retune",
+        "exponent": 0.9,
+        "source": "mixed90"
+      }
+    ],
+    "scope": "Saved-state arithmetic, receipts, regime checks and selected-first-step replay; not an independent theorem proof or exhaustive candidate replay."
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "results/sampled_covariance_rework_20260920_rep0": {
+    "passed": true,
+    "runs": 91,
+    "expected_runs": 91,
+    "checks": {
+      "complete": true,
+      "unique_jobs": true,
+      "fresh_data": true,
+      "source_snapshot_hashes": true,
+      "input_hashes": true,
+      "run_hashes": true,
+      "common_input": true,
+      "state_count": true,
+      "common_zero_start": true,
+      "final_state": true,
+      "raw_X_objective": true,
+      "raw_X_gap": true,
+      "raw_X_gradient": true,
+      "evaluator_gap": true,
+      "monotone_objective": true,
+      "population_risk_readout": true,
+      "population_tail_readout": true,
+      "nonzero_sample_cross_block": true,
+      "reference_certificate": true,
+      "iteration_sequence": true,
+      "common_seed": true,
+      "ray_arithmetic": true,
+      "contraction_arithmetic": true,
+      "native_gradient_only": true,
+      "native_tail_is_not_suppressed": true,
+      "two_hitting_thresholds": true,
+      "hitting_flag": true,
+      "hitting_round": true,
+      "work_at_first_hit": true,
+      "hvp_counts": true,
+      "eigen_counts": true,
+      "depth_counts": true,
+      "exposure_cap": true,
+      "no_added_calibration": true,
+      "RZP_fallback_as_prescribed": true,
+      "independent_selected_step": true
+    },
+    "max_relative_gap_discrepancy": 2.498001805406602e-16,
+    "selected_step_replays": [
+      {
+        "job": "rep0_polynomial_head_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 3.936087566991375e-14
+      },
+      {
+        "job": "rep0_polynomial_head_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 3.936087566991375e-14
+      },
+      {
+        "job": "rep0_polynomial_head_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 4.466912950640278e-16
+      },
+      {
+        "job": "rep0_polynomial_head_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 3.7990444123892075e-16
+      },
+      {
+        "job": "rep0_polynomial_head_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 3.7990444123892075e-16
+      },
+      {
+        "job": "rep0_polynomial_head_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 4.9764879717084654e-17
+      },
+      {
+        "job": "rep0_spread_head_noise_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 3.597816489175898e-15
+      },
+      {
+        "job": "rep0_spread_head_noise_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 3.597816489175898e-15
+      },
+      {
+        "job": "rep0_spread_head_noise_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 5.744103109828202e-16
+      },
+      {
+        "job": "rep0_spread_head_noise_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 3.2439329000766293e-16
+      },
+      {
+        "job": "rep0_spread_head_noise_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 3.2439329000766293e-16
+      },
+      {
+        "job": "rep0_spread_head_noise_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 3.209238430557093e-17
+      },
+      {
+        "job": "rep0_two_head_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 3.0878077872387166e-16
+      },
+      {
+        "job": "rep0_two_head_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 3.0878077872387166e-16
+      },
+      {
+        "job": "rep0_two_head_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 5.551115123125783e-17
+      },
+      {
+        "job": "rep0_two_head_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 8.326672684688674e-17
+      },
+      {
+        "job": "rep0_two_head_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 8.326672684688674e-17
+      },
+      {
+        "job": "rep0_two_head_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 2.7755575615628914e-17
+      }
+    ],
+    "native_first_tail": [
+      {
+        "job": "rep0_multibulk_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.00316529987981401
+      },
+      {
+        "job": "rep0_polynomial_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.01065127312033344
+      },
+      {
+        "job": "rep0_spread_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.02483426148455001
+      },
+      {
+        "job": "rep0_spread_head_n512_q0_lbfgs_native",
+        "tail_iterate_norm": 0.012153328310517336
+      },
+      {
+        "job": "rep0_spread_head_noise_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.02502002334405443
+      },
+      {
+        "job": "rep0_two_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.07422860313621604
+      },
+      {
+        "job": "rep0_two_head_n512_q0_lbfgs_native",
+        "tail_iterate_norm": 0.04090005761971125
+      }
+    ],
+    "scope": "Frozen-file hashes, independent X-based state arithmetic, costs/hits and selected first-step replay; not exhaustive grid replay"
+  },
+  "results/sampled_covariance_rework_20260920_rep1": {
+    "passed": true,
+    "runs": 91,
+    "expected_runs": 91,
+    "checks": {
+      "complete": true,
+      "unique_jobs": true,
+      "fresh_data": true,
+      "source_snapshot_hashes": true,
+      "input_hashes": true,
+      "run_hashes": true,
+      "common_input": true,
+      "state_count": true,
+      "common_zero_start": true,
+      "final_state": true,
+      "raw_X_objective": true,
+      "raw_X_gap": true,
+      "raw_X_gradient": true,
+      "evaluator_gap": true,
+      "monotone_objective": true,
+      "population_risk_readout": true,
+      "population_tail_readout": true,
+      "nonzero_sample_cross_block": true,
+      "reference_certificate": true,
+      "iteration_sequence": true,
+      "common_seed": true,
+      "ray_arithmetic": true,
+      "contraction_arithmetic": true,
+      "native_gradient_only": true,
+      "native_tail_is_not_suppressed": true,
+      "two_hitting_thresholds": true,
+      "hitting_flag": true,
+      "hitting_round": true,
+      "work_at_first_hit": true,
+      "hvp_counts": true,
+      "eigen_counts": true,
+      "depth_counts": true,
+      "exposure_cap": true,
+      "no_added_calibration": true,
+      "RZP_fallback_as_prescribed": true,
+      "independent_selected_step": true
+    },
+    "max_relative_gap_discrepancy": 6.38378239159465e-16,
+    "selected_step_replays": [
+      {
+        "job": "rep1_polynomial_head_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 3.679348492546808e-15
+      },
+      {
+        "job": "rep1_polynomial_head_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 3.679348492546808e-15
+      },
+      {
+        "job": "rep1_polynomial_head_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 4.787836793695988e-16
+      },
+      {
+        "job": "rep1_polynomial_head_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 4.0592529337857286e-16
+      },
+      {
+        "job": "rep1_polynomial_head_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 4.0592529337857286e-16
+      },
+      {
+        "job": "rep1_polynomial_head_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 5.551115123125783e-17
+      },
+      {
+        "job": "rep1_spread_head_noise_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 4.40619762898109e-16
+      },
+      {
+        "job": "rep1_spread_head_noise_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 4.40619762898109e-16
+      },
+      {
+        "job": "rep1_spread_head_noise_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 3.0270924655795284e-16
+      },
+      {
+        "job": "rep1_spread_head_noise_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 2.5587171270657905e-16
+      },
+      {
+        "job": "rep1_spread_head_noise_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 2.5587171270657905e-16
+      },
+      {
+        "job": "rep1_spread_head_noise_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 4.163336342344337e-17
+      },
+      {
+        "job": "rep1_two_head_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 4.2847669856627135e-16
+      },
+      {
+        "job": "rep1_two_head_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 4.2847669856627135e-16
+      },
+      {
+        "job": "rep1_two_head_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 3.365363543395006e-16
+      },
+      {
+        "job": "rep1_two_head_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 4.163336342344337e-16
+      },
+      {
+        "job": "rep1_two_head_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 4.163336342344337e-16
+      },
+      {
+        "job": "rep1_two_head_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 5.551115123125783e-17
+      }
+    ],
+    "native_first_tail": [
+      {
+        "job": "rep1_multibulk_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.0028125627351263107
+      },
+      {
+        "job": "rep1_polynomial_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.006982490126263238
+      },
+      {
+        "job": "rep1_spread_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.024937072755894886
+      },
+      {
+        "job": "rep1_spread_head_n512_q0_lbfgs_native",
+        "tail_iterate_norm": 0.01508730309626695
+      },
+      {
+        "job": "rep1_spread_head_noise_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.02505594896833539
+      },
+      {
+        "job": "rep1_two_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.055195258049856984
+      },
+      {
+        "job": "rep1_two_head_n512_q0_lbfgs_native",
+        "tail_iterate_norm": 0.03336524880367012
+      }
+    ],
+    "scope": "Frozen-file hashes, independent X-based state arithmetic, costs/hits and selected first-step replay; not exhaustive grid replay"
+  },
+  "results/sampled_covariance_rework_20260920_rep2": {
+    "passed": true,
+    "runs": 91,
+    "expected_runs": 91,
+    "checks": {
+      "complete": true,
+      "unique_jobs": true,
+      "fresh_data": true,
+      "source_snapshot_hashes": true,
+      "input_hashes": true,
+      "run_hashes": true,
+      "common_input": true,
+      "state_count": true,
+      "common_zero_start": true,
+      "final_state": true,
+      "raw_X_objective": true,
+      "raw_X_gap": true,
+      "raw_X_gradient": true,
+      "evaluator_gap": true,
+      "monotone_objective": true,
+      "population_risk_readout": true,
+      "population_tail_readout": true,
+      "nonzero_sample_cross_block": true,
+      "reference_certificate": true,
+      "iteration_sequence": true,
+      "common_seed": true,
+      "ray_arithmetic": true,
+      "contraction_arithmetic": true,
+      "native_gradient_only": true,
+      "native_tail_is_not_suppressed": true,
+      "two_hitting_thresholds": true,
+      "hitting_flag": true,
+      "hitting_round": true,
+      "work_at_first_hit": true,
+      "hvp_counts": true,
+      "eigen_counts": true,
+      "depth_counts": true,
+      "exposure_cap": true,
+      "no_added_calibration": true,
+      "RZP_fallback_as_prescribed": true,
+      "independent_selected_step": true
+    },
+    "max_relative_gap_discrepancy": 4.440892098500626e-16,
+    "selected_step_replays": [
+      {
+        "job": "rep2_polynomial_head_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 5.3099885599650065e-15
+      },
+      {
+        "job": "rep2_polynomial_head_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 5.3099885599650065e-15
+      },
+      {
+        "job": "rep2_polynomial_head_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 5.941427905220564e-16
+      },
+      {
+        "job": "rep2_polynomial_head_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 4.2413988987632933e-16
+      },
+      {
+        "job": "rep2_polynomial_head_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 4.2413988987632933e-16
+      },
+      {
+        "job": "rep2_polynomial_head_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 5.724587470723463e-17
+      },
+      {
+        "job": "rep2_spread_head_noise_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 2.733924198139448e-15
+      },
+      {
+        "job": "rep2_spread_head_noise_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 2.733924198139448e-15
+      },
+      {
+        "job": "rep2_spread_head_noise_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 3.8163916471489756e-16
+      },
+      {
+        "job": "rep2_spread_head_noise_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 2.1684043449710089e-16
+      },
+      {
+        "job": "rep2_spread_head_noise_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 2.1684043449710089e-16
+      },
+      {
+        "job": "rep2_spread_head_noise_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 2.949029909160572e-17
+      },
+      {
+        "job": "rep2_two_head_n128_q256_endpoint_retune",
+        "passed": true,
+        "max_absolute_error": 2.4130003550837387e-15
+      },
+      {
+        "job": "rep2_two_head_n128_q256_endpoint_reuse",
+        "passed": true,
+        "max_absolute_error": 2.4130003550837387e-15
+      },
+      {
+        "job": "rep2_two_head_n128_q256_ft_plain_retune",
+        "passed": true,
+        "max_absolute_error": 8.326672684688674e-17
+      },
+      {
+        "job": "rep2_two_head_n128_q256_ft_quality",
+        "passed": true,
+        "max_absolute_error": 2.7755575615628914e-16
+      },
+      {
+        "job": "rep2_two_head_n128_q256_ft_retune",
+        "passed": true,
+        "max_absolute_error": 2.7755575615628914e-16
+      },
+      {
+        "job": "rep2_two_head_n128_q256_rzp_original",
+        "passed": true,
+        "max_absolute_error": 6.938893903907228e-17
+      }
+    ],
+    "native_first_tail": [
+      {
+        "job": "rep2_multibulk_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.0028450087611096024
+      },
+      {
+        "job": "rep2_polynomial_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.006380559275141723
+      },
+      {
+        "job": "rep2_spread_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.0195405722315467
+      },
+      {
+        "job": "rep2_spread_head_n512_q0_lbfgs_native",
+        "tail_iterate_norm": 0.011953385850169241
+      },
+      {
+        "job": "rep2_spread_head_noise_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.019343975294313955
+      },
+      {
+        "job": "rep2_two_head_n128_q0_lbfgs_native",
+        "tail_iterate_norm": 0.07207154051610354
+      },
+      {
+        "job": "rep2_two_head_n512_q0_lbfgs_native",
+        "tail_iterate_norm": 0.040226607813351044
+      }
+    ],
+    "scope": "Frozen-file hashes, independent X-based state arithmetic, costs/hits and selected first-step replay; not exhaustive grid replay"
+  }
+}

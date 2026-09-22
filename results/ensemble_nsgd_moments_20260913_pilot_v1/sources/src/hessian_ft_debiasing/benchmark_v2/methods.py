@@ -1,0 +1,536 @@
+"""Deployable small-system directions with scalar-invariant model selection."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from time import perf_counter
+
+import numpy as np
+from scipy.linalg import cho_factor, cho_solve
+
+from ..estimators import make_sketch
+from ..iclr_baselines import choose_positive_debiasing, empirical_stieltjes
+from .problems import Curvature, Problem
+
+
+class BudgetExceeded(RuntimeError):
+    """The actual adaptive algorithm requests more local memory than allowed."""
+
+
+@dataclass(frozen=True)
+class MethodConfig:
+    m: int = 16
+    workers: int = 4
+    sketch: str = "gaussian"
+    exposure_cap: float = 6.
+    time_min: float = .03
+    time_max: float = 16.
+    time_points: int = 9
+    endpoint_points: int = 17
+    adaptive_cap: int | None = None
+    scalar_rescale: bool = True
+    tuning_policy: str = "retune"
+    retune_every: int = 5
+    drift_threshold: float = .2
+    reuse_sketches: bool = False
+    row_sparsity: int = 32
+    scalar_cap: float | None = None
+    fixed_endpoint_shift: float | None = None
+    quality_tolerance: float = .10
+
+    def __post_init__(self):
+        if self.m < 1 or self.workers < 1 or self.time_points < 2 or self.endpoint_points < 2:
+            raise ValueError("Invalid sketch or grid size")
+        if self.exposure_cap < 0 or not 0 < self.time_min < self.time_max:
+            raise ValueError("Invalid exposure/time interval")
+        if self.tuning_policy not in ("retune", "once", "periodic", "drift", "quality"):
+            raise ValueError("Unknown tuning policy")
+        if self.retune_every < 1 or self.row_sparsity < 1 or self.drift_threshold <= 0:
+            raise ValueError("Invalid tuning or sparsity setting")
+        for value in (self.scalar_cap, self.fixed_endpoint_shift):
+            if value is not None and (not np.isfinite(value) or value <= 0):
+                raise ValueError("Scalar cap and fixed endpoint shift must be positive and finite")
+        if not np.isfinite(self.quality_tolerance) or self.quality_tolerance < 0:
+            raise ValueError("Quality tolerance must be finite and nonnegative")
+
+
+@dataclass
+class Workspace:
+    sketch: np.ndarray
+    hessian_sketch: np.ndarray
+    gram: np.ndarray
+    eigenvalues: np.ndarray
+    lift: np.ndarray
+    hessian_lift: np.ndarray
+
+    @property
+    def nbytes(self):
+        return sum(getattr(self, key).nbytes for key in self.__dataclass_fields__)
+
+    def apply(self, filters, gradient):
+        f = np.asarray(filters)
+        if f.ndim == 1:
+            f = f[None, :]
+        rhs = self.lift.T @ gradient
+        coordinates = rhs[:, None] * f.T
+        return self.lift @ coordinates, self.hessian_lift @ coordinates
+
+
+@dataclass
+class DirectionResult:
+    direction: np.ndarray
+    hessian_direction: np.ndarray | None
+    model_score: float
+    alpha: float = np.nan
+    time: float = np.nan
+    scalar: float = 1.
+    exposure: float = 0.
+    selected_family: str = ""
+    selected_m: int = 0
+    candidate_count: int = 1
+    build_seconds: float = 0.
+    select_seconds: float = 0.
+    fallback: bool = False
+    retuned: bool = False
+    raw_scalar: float = np.nan
+    selected_total_m: int = 0
+    worker_workspace_bytes_sum: int = 0
+    worker_workspace_bytes_max: int = 0
+    coordinator_candidate_bytes_proxy: int = 0
+    quality_checked: bool = False
+    quality_triggered: bool = False
+    quality_gain: float = np.nan
+    sentinel_count: int = 0
+    retune_reason: str = ""
+
+
+def srht_sketch(m: int, d: int, rng) -> np.ndarray:
+    """Padded SRHT embedding, formed as m rows without building a d-by-d Hadamard."""
+    length = 1 << (d - 1).bit_length()
+    if not 1 <= m <= d:
+        raise ValueError("Require 1<=m<=d")
+    rows = rng.choice(length, size=m, replace=False).astype(np.uint64)
+    codes = rows[:, None] & np.arange(d, dtype=np.uint64)[None, :]
+    for shift in (32, 16, 8, 4, 2, 1):
+        codes ^= codes >> shift
+    signs = 1. - 2. * (codes & 1).astype(float)
+    return signs * rng.choice([-1., 1.], size=d)[None, :] / np.sqrt(m)
+
+
+def draw_sketch(kind, m, d, rng):
+    # Algorithm 1 literally doubles m; its final size can exceed d.
+    # Historical generators imposed m<=d, so handle the overshoot here only.
+    if m > d:
+        if kind == "gaussian":
+            return rng.normal(size=(m, d)) / np.sqrt(m)
+        if kind == "rademacher":
+            return rng.choice([-1., 1.], size=(m, d)) / np.sqrt(m)
+        if kind in ("sparse", "sparse_rademacher"):
+            return (rng.random((m, d)) < .1) * rng.choice([-1., 1.], size=(m, d)) / np.sqrt(.1 * m)
+        raise ValueError("The ICLR IID adaptive algorithm does not use SRHT overshoots")
+    return srht_sketch(m, d, rng) if kind == "srht" else make_sketch(kind, m, d, rng)
+
+
+def build_workspace(curvature: Curvature, sketch: np.ndarray) -> Workspace:
+    hs = curvature.apply(sketch.T, regularized=False)
+    b = sketch @ hs
+    b = .5 * (b + b.T)
+    eig, u = np.linalg.eigh(b)
+    tolerance = 1e-10 * max(1., float(np.linalg.norm(b, ord=np.inf)))
+    if eig.min() < -tolerance:
+        raise ValueError("The data Hessian is not numerically positive semidefinite")
+    eig = np.maximum(eig, 0.)
+    out = Workspace(sketch, hs, b, eig, sketch.T @ u, hs @ u)
+    c = curvature.counters
+    c.eigendecompositions += 1
+    c.cubic_work_proxy += len(eig)**3
+    c.sketch_entries += sketch.size
+    c.workspace_bytes_max = max(c.workspace_bytes_max, out.nbytes + b.nbytes)
+    return out
+
+
+def continuous_response(b, alpha, time):
+    b = np.asarray(b)
+    a = np.atleast_1d(alpha)
+    t = np.atleast_1d(time)
+    shifted = b[None, :] + a[:, None]
+    x = shifted * t[:, None]
+    # A series avoids cancellation without ever constructing an endpoint inverse.
+    close = np.abs(x) < 1e-6
+    out = np.empty_like(x)
+    np.divide(-np.expm1(-x), shifted, out=out, where=~close)
+    series = t[:, None] * (1 - x / 2 + x*x / 6 - x*x*x / 24)
+    out[close] = series[close]
+    return out
+
+
+def scalar_scores(directions, hessian_directions, gradient, regularization, rescale=True, cap=None):
+    d = np.asarray(directions)
+    hd = np.asarray(hessian_directions)
+    if d.ndim == 1:
+        d, hd = d[:, None], hd[:, None]
+    numerator = gradient @ d
+    denominator = np.sum(d * (hd + regularization * d), axis=0)
+    valid = ((denominator > np.finfo(float).tiny) & (numerator > 0)
+             & np.isfinite(denominator) & np.isfinite(numerator)
+             & np.all(np.isfinite(d), axis=0) & np.all(np.isfinite(hd), axis=0))
+    scales = np.zeros(d.shape[1])
+    scales[valid] = numerator[valid] / denominator[valid] if rescale else 1.
+    if cap is not None:
+        if not np.isfinite(cap) or cap <= 0:
+            raise ValueError("Scalar cap must be positive and finite")
+        if rescale:
+            scales[valid] = np.minimum(scales[valid], cap)
+    scores = np.full(d.shape[1], np.inf)
+    scores[valid] = .5 * scales[valid]**2 * denominator[valid] - scales[valid] * numerator[valid]
+    return scores, scales, valid
+
+
+def _filtered(workspaces, gradient, alphas, times=None):
+    d = np.zeros((len(gradient), len(alphas)))
+    hd = np.zeros_like(d)
+    for ws in workspaces:
+        filters = (1. / (ws.eigenvalues[None, :] + np.asarray(alphas)[:, None])
+                   if times is None else continuous_response(ws.eigenvalues, alphas, times))
+        local, hlocal = ws.apply(filters, gradient)
+        d += local / len(workspaces)
+        hd += hlocal / len(workspaces)
+    return d, hd
+
+
+def _subspace(workspaces, gradient, regularization, counters):
+    d = np.zeros_like(gradient)
+    hd = np.zeros_like(gradient)
+    for ws in workspaces:
+        small = ws.gram + regularization * (ws.sketch @ ws.sketch.T)
+        z = cho_solve(cho_factor(small, lower=True, check_finite=False),
+                      ws.sketch @ gradient, check_finite=False)
+        d += ws.sketch.T @ z / len(workspaces)
+        hd += ws.hessian_sketch @ z / len(workspaces)
+        counters.small_solves += 1
+        counters.cubic_work_proxy += small.shape[0]**3
+    return d[:, None], hd[:, None]
+
+
+def _iclr(workspaces, gradient, regularization, counters):
+    d = np.zeros_like(gradient)
+    hd = np.zeros_like(gradient)
+    alphas = []
+    for ws in workspaces:
+        choice = choose_positive_debiasing(ws.eigenvalues, regularization)
+        counters.fallback_count += int(choice.fallback)
+        alphas.append(choice.alpha)
+        local, hlocal = ws.apply(1. / (ws.eigenvalues + choice.alpha), gradient)
+        d += local[:, 0] / len(workspaces)
+        hd += hlocal[:, 0] / len(workspaces)
+    return d[:, None], hd[:, None], float(np.mean(alphas))
+
+
+def _workspaces(problem, curvature, config, seed, iteration, cache, adaptive=False):
+    if config.reuse_sketches and problem.kind != "quadratic":
+        raise ValueError("Fixed factor reuse is restricted to fixed quadratics")
+    if config.reuse_sketches and "workspaces" in cache:
+        return cache["workspaces"], 0.
+    start = perf_counter()
+    workers = []
+    d = problem.dimension
+    for j in range(config.workers):
+        rng = np.random.default_rng(np.random.SeedSequence([seed, iteration, j, 410]))
+        m = min(config.m, d)
+        if adaptive:
+            while m < d:
+                if config.adaptive_cap is not None and m > config.adaptive_cap:
+                    raise BudgetExceeded(f"adaptive ICLR requested m={m}, cap={config.adaptive_cap}")
+                ws = build_workspace(curvature, draw_sketch(config.sketch, m, d, rng))
+                curvature.counters.adaptive_attempts += 1
+                if empirical_stieltjes(ws.eigenvalues, 5 * problem.regularization / 12) > 1 / problem.regularization:
+                    break
+                m = 2 * m
+            if config.adaptive_cap is not None and m > config.adaptive_cap:
+                raise BudgetExceeded(f"adaptive ICLR requested m={m}, cap={config.adaptive_cap}")
+        # The final sketch is independent of all dimension-selection attempts.
+        workers.append(build_workspace(curvature, draw_sketch(config.sketch, m, d, rng)))
+    if config.reuse_sketches:
+        cache["workspaces"] = workers
+    return workers, perf_counter() - start
+
+
+def _should_retune(config, cache, curvature, iteration):
+    if "selected" not in cache:
+        return True
+    if config.tuning_policy == "retune":
+        return True
+    if config.tuning_policy == "periodic":
+        return iteration % config.retune_every == 0
+    if config.tuning_policy == "drift":
+        probes = cache["drift_probes"]
+        current = curvature.apply(probes)
+        drift = np.linalg.norm(current - cache["drift_baseline"]) / max(
+            np.linalg.norm(cache["drift_baseline"]), 1e-30
+        )
+        return bool(drift > config.drift_threshold or iteration % config.retune_every == 0)
+    return False
+
+
+def _quality_candidates(alpha, time, method, config, reference, min_b, reg):
+    """A charged local FT search; physical shifts are never silently recentered."""
+    raw = [(alpha, time), (alpha, time / 2), (alpha, time * 2),
+           (alpha - .25 * reference, time), (alpha + .25 * reference, time),
+           (reg, 1. / reference)]
+    candidates = []
+    for index, (shift, horizon) in enumerate(raw):
+        if index:
+            horizon = float(np.clip(horizon, config.time_min / reference,
+                                    config.time_max / reference))
+        if method == "ft_positive" and shift < 0:
+            continue
+        if max(0., -(min_b + shift) * horizon) > config.exposure_cap + 1e-10:
+            continue
+        pair = (float(shift), float(horizon))
+        if pair not in candidates:
+            candidates.append(pair)
+    alphas, times = np.asarray(candidates).T
+    families = ["ft_signed" if a < 0 else "ft_positive" for a in alphas]
+    return alphas, times, families
+
+
+def make_direction(problem: Problem, x, gradient, method: str, config: MethodConfig,
+                   seed: int, iteration: int, cache: dict | None = None) -> DirectionResult:
+    cache = {} if cache is None else cache
+    curvature = problem.curvature(x)
+    reg = problem.regularization
+    counters = problem.counters
+    if method == "gd":
+        d = gradient.copy()
+        if not config.scalar_rescale:
+            return DirectionResult(d, None, np.nan, selected_family="gradient")
+        hd = curvature.apply(d, regularized=False)
+        scores, scales, valid = scalar_scores(d, hd, gradient, reg, config.scalar_rescale, config.scalar_cap)
+        return DirectionResult(scales[0] * d, scales[0] * hd, scores[0],
+                               scalar=float(scales[0]), selected_family="gradient")
+    if method == "exact_newton":
+        if problem.kind == "quadratic":
+            d = gradient / (problem.diagonal + reg)
+            hd = problem.diagonal * d
+        else:
+            if problem.dimension > 2000:
+                raise BudgetExceeded("exact reference matrix exceeds the diagnostic size limit")
+            a = curvature.apply(np.eye(problem.dimension))
+            d = np.linalg.solve(a, gradient)
+            hd = a @ d - reg * d
+            counters.small_solves += 1
+            counters.cubic_work_proxy += problem.dimension**3
+            counters.workspace_bytes_max = max(counters.workspace_bytes_max, a.nbytes * 2)
+        return DirectionResult(d, hd, -.5 * float(gradient @ d), selected_family="exact")
+    if method.startswith("row_") or method == "newton_less_uniform":
+        return row_sketch_direction(problem, x, gradient, curvature, method, config, seed, iteration)
+    supported = {"iclr_fixed", "iclr_adaptive", "endpoint_positive", "endpoint_admissible", "endpoint_fixed",
+                 "subspace_newton", "ft_positive", "ft_signed", "ft_guarded", "sketched_gradient"}
+    if method not in supported:
+        raise ValueError(f"Unknown direction method: {method}")
+    workspaces, build_seconds = _workspaces(
+        problem, curvature, config, seed, iteration, cache, adaptive=method == "iclr_adaptive"
+    )
+    start = perf_counter()
+    min_b = min(float(ws.eigenvalues.min()) for ws in workspaces)
+    reference = max(float(np.median(np.concatenate([ws.eigenvalues for ws in workspaces]))), reg, 1e-12)
+    margin = max(1e-10 * reference, np.finfo(float).eps)
+    alphas = np.array([np.nan])
+    times = np.array([np.nan])
+    families = [method]
+    exposure = np.array([0.])
+    retuned = False
+    quality_checked = quality_triggered = False
+    quality_gain = np.nan
+    sentinel_count = 0
+    sentinels = None
+    retune_reason = ""
+    if method in ("iclr_fixed", "iclr_adaptive"):
+        ds, hds, alphas[0] = _iclr(workspaces, gradient, reg, counters)
+    elif method == "endpoint_fixed":
+        # A fixed inner shift isolates the outer scalar: no candidate selection.
+        alphas[0] = reg if config.fixed_endpoint_shift is None else config.fixed_endpoint_shift
+        ds, hds = _filtered(workspaces, gradient, alphas)
+    elif method == "subspace_newton":
+        ds, hds = _subspace(workspaces, gradient, reg, counters)
+    elif method == "sketched_gradient":
+        ds = sum(ws.sketch.T @ (ws.sketch @ gradient) for ws in workspaces)[:, None] / len(workspaces)
+        hds = sum(ws.hessian_sketch @ (ws.sketch @ gradient) for ws in workspaces)[:, None] / len(workspaces)
+    else:
+        retuned = _should_retune(config, cache, curvature, iteration)
+        retune_reason = ("initial" if "selected" not in cache else config.tuning_policy) if retuned else "reuse"
+        if config.tuning_policy == "quality" and method not in ("ft_signed", "ft_positive"):
+            raise ValueError("Quality-aware reuse is defined for the FT families only")
+        if not retuned:
+            alpha, time, family = cache["selected"]
+            safe = (min_b + alpha > margin if np.isnan(time)
+                    else max(0., -(min_b + alpha) * time) <= config.exposure_cap)
+            if family not in ("ft_positive", "ft_signed", "endpoint_positive", "endpoint_admissible") or not safe:
+                retuned = True
+                retune_reason = "safety"
+                counters.fallback_count += int(not safe)
+        if not retuned and config.tuning_policy == "quality":
+            qa, qt, qf = _quality_candidates(alpha, time, method, config, reference, min_b, reg)
+            qd, qhd = _filtered(workspaces, gradient, qa, qt)
+            qscore, _, qvalid = scalar_scores(qd, qhd, gradient, reg,
+                                             config.scalar_rescale, config.scalar_cap)
+            quality_checked = True
+            sentinel_count = len(qa)
+            current = float(qscore[0])
+            best = float(np.min(qscore))
+            quality_gain = ((current - best) / max(abs(current), np.finfo(float).tiny)
+                            if np.isfinite(current) else np.inf)
+            quality_triggered = bool(not qvalid[0] or quality_gain > config.quality_tolerance)
+            retuned = quality_triggered
+            retune_reason = "quality" if retuned else "local_reuse"
+            sentinels = (qa, qt, qf, qd, qhd)
+        if not retuned:
+            if sentinels is not None:
+                alphas, times, families, ds, hds = sentinels
+                exposure = np.maximum(0., -(min_b + alphas) * times)
+            else:
+                alphas, times = np.array([alpha]), np.array([time])
+                families = [family]
+                ds, hds = _filtered(workspaces, gradient, alphas, None if np.isnan(time) else times)
+                exposure = np.array([0. if np.isnan(time) else max(0., -(min_b + alpha) * time)])
+        elif method.startswith("endpoint"):
+            alphas = np.geomspace(max(reg * 1e-4, margin), max(10 * reference, reg), config.endpoint_points)
+            if method == "endpoint_admissible" and min_b > 2 * margin:
+                negative = -min_b + np.geomspace(margin, min_b, config.endpoint_points)
+                alphas = np.unique(np.r_[negative, alphas])
+            ds, hds = _filtered(workspaces, gradient, alphas)
+            times = np.full(len(alphas), np.nan)
+            families = [method] * len(alphas)
+            exposure = np.zeros(len(alphas))
+        else:
+            base_times = np.geomspace(config.time_min, config.time_max, config.time_points) / reference
+            positive = np.unique(np.array([0., reg, .1 * reference, reference, 10 * reference]))
+            alphas = np.repeat(positive, len(base_times))
+            times = np.tile(base_times, len(positive))
+            families = ["ft_positive"] * len(alphas)
+            if method != "ft_positive":
+                e_values = np.linspace(0., config.exposure_cap, 5)
+                negative_times = np.tile(base_times, len(e_values))
+                negative = -min_b - np.repeat(e_values, len(base_times)) / negative_times
+                alphas = np.r_[alphas, negative]
+                times = np.r_[times, negative_times]
+                families += ["ft_signed"] * len(negative)
+            ds, hds = _filtered(workspaces, gradient, alphas, times)
+            exposure = np.maximum(0., -(min_b + alphas) * times)
+            if method == "ft_guarded":
+                end_alphas = np.geomspace(max(reg * 1e-4, margin), max(10 * reference, reg), config.endpoint_points)
+                extra_d, extra_hd = _filtered(workspaces, gradient, end_alphas)
+                local_d, local_hd = _subspace(workspaces, gradient, reg, counters)
+                iclr_d, iclr_hd, iclr_alpha = _iclr(workspaces, gradient, reg, counters)
+                # The gradient guard costs one additional HVP and is not hidden.
+                gradient_hd = curvature.apply(gradient, regularized=False)[:, None]
+                ds = np.column_stack([ds, extra_d, local_d, iclr_d, gradient])
+                hds = np.column_stack([hds, extra_hd, local_hd, iclr_hd, gradient_hd])
+                extra_count = len(end_alphas) + 3
+                alphas = np.r_[alphas, end_alphas, np.nan, iclr_alpha, np.nan]
+                times = np.r_[times, np.full(extra_count, np.nan)]
+                families += ["endpoint_positive"] * len(end_alphas) + ["subspace_newton", "iclr_fixed", "gradient"]
+                exposure = np.r_[exposure, np.zeros(extra_count)]
+        if retuned and sentinels is not None:
+            # A full refresh may not contain the stored physical point. Keep the
+            # already-scored sentinels eligible, and charge both evaluations.
+            qa, qt, qf, qd, qhd = sentinels
+            ds, hds = np.column_stack([ds, qd]), np.column_stack([hds, qhd])
+            alphas, times = np.r_[alphas, qa], np.r_[times, qt]
+            families += qf
+            exposure = np.r_[exposure, np.maximum(0., -(min_b + qa) * qt)]
+    scores, scales, valid = scalar_scores(ds, hds, gradient, reg, config.scalar_rescale, config.scalar_cap)
+    valid &= exposure <= config.exposure_cap + 1e-10
+    scores[~valid] = np.inf
+    if not np.any(valid):
+        counters.fallback_count += 1
+        result = make_direction(problem, x, gradient, "gd", config, seed, iteration)
+        result.fallback = True
+        result.build_seconds += build_seconds
+        return result
+    selected = int(np.argmin(scores))
+    if retuned or quality_checked:
+        cache["selected"] = (float(alphas[selected]), float(times[selected]), families[selected])
+        if config.tuning_policy == "drift":
+            rng = np.random.default_rng(seed + 891)
+            probes = rng.choice([-1., 1.], size=(problem.dimension, 2)) / np.sqrt(problem.dimension)
+            cache["drift_probes"] = probes
+            cache["drift_baseline"] = curvature.apply(probes)
+    count = ds.shape[1]
+    counters.candidate_count += count
+    # A concrete star-network model: each worker returns d_j and H d_j per
+    # candidate. Cross-worker quadratic terms are therefore scored exactly.
+    counters.communication_bytes_model += 8 * config.workers * problem.dimension * (2 * count + 1)
+    return DirectionResult(
+        direction=scales[selected] * ds[:, selected],
+        hessian_direction=scales[selected] * hds[:, selected],
+        model_score=float(scores[selected]), alpha=float(alphas[selected]),
+        time=float(times[selected]), scalar=float(scales[selected]),
+        exposure=float(exposure[selected]), selected_family=families[selected],
+        selected_m=max(len(ws.eigenvalues) for ws in workspaces),
+        candidate_count=count, build_seconds=build_seconds,
+        select_seconds=perf_counter() - start, retuned=retuned,
+        raw_scalar=float((gradient @ ds[:, selected]) /
+                         (ds[:, selected] @ (hds[:, selected] + reg * ds[:, selected]))),
+        selected_total_m=sum(len(ws.eigenvalues) for ws in workspaces),
+        worker_workspace_bytes_sum=sum(ws.nbytes for ws in workspaces),
+        worker_workspace_bytes_max=max(ws.nbytes for ws in workspaces),
+        coordinator_candidate_bytes_proxy=(ds.nbytes + hds.nbytes + scores.nbytes
+            + scales.nbytes + alphas.nbytes + times.nbytes
+            + (0 if sentinels is None or not retuned else sentinels[3].nbytes + sentinels[4].nbytes)),
+        quality_checked=quality_checked, quality_triggered=quality_triggered,
+        quality_gain=float(quality_gain), sentinel_count=sentinel_count,
+        retune_reason=retune_reason,
+    )
+
+
+def row_sketch_direction(problem, x, gradient, curvature, method, config, seed, iteration):
+    """Regularized row-sketch Newton controls; algorithm attribution is explicit.
+
+    row_uniform samples Hessian-factor rows with inverse-probability scaling.
+    newton_less_uniform follows the with-replacement signed sparsifier in
+    Derezinski et al. (2021), Appendix E.1, and the regularized inverse in
+    Appendix D, Eq. (11). We use our common exact-model scalar plus Armijo,
+    not their asymptotic optimal step. row_sparse is the same construction
+    with an explicitly prescribed row sparsity, retained as an ablation.
+    """
+    from scipy import sparse
+
+    factor = problem.row_factor(x)
+    n, d = factor.shape
+    start = perf_counter()
+    direction = np.zeros(d)
+    reg = problem.regularization
+    for worker in range(config.workers):
+        rng = np.random.default_rng(np.random.SeedSequence([seed, iteration, worker, 719]))
+        m = min(config.m, n)
+        if method == "row_uniform":
+            indices = rng.integers(n, size=m)
+            u = factor[indices] * np.sqrt(n / m)
+        elif method in ("row_sparse", "newton_less_uniform"):
+            s = d if method == "newton_less_uniform" else config.row_sparsity
+            rows = np.repeat(np.arange(m), s)
+            cols = rng.integers(n, size=m * s)
+            values = rng.choice([-1., 1.], size=m * s) * np.sqrt(n / (m * s))
+            sketch = sparse.csr_matrix((values, (rows, cols)), shape=(m, n))
+            u = sketch @ factor
+        else:
+            raise ValueError(method)
+        if sparse.issparse(u):
+            u = u.toarray()
+        u = np.asarray(u)
+        gram = u @ u.T + reg * np.eye(m)
+        z = cho_solve(cho_factor(gram, lower=True), u @ gradient)
+        # Woodbury inverse of U.T U + lambda I, which is full rank.
+        direction += (gradient - u.T @ z) / (reg * config.workers)
+        counters = curvature.counters
+        counters.small_solves += 1
+        counters.cubic_work_proxy += m**3
+        counters.sketch_entries += m * (1 if method == "row_uniform" else s)
+        counters.workspace_bytes_max = max(counters.workspace_bytes_max, u.nbytes + 2 * gram.nbytes)
+    hd = curvature.apply(direction, regularized=False)
+    scores, scales, _ = scalar_scores(direction, hd, gradient, reg, config.scalar_rescale, config.scalar_cap)
+    curvature.counters.communication_bytes_model += 8 * config.workers * d * 2
+    return DirectionResult(direction * scales[0], hd * scales[0], float(scores[0]),
+                           scalar=float(scales[0]), selected_family=method,
+                           selected_m=min(config.m, n), build_seconds=perf_counter() - start)

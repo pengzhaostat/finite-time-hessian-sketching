@@ -1,0 +1,6 @@
+{
+  "configs.csv": "sha256:a76cfb8799836cebecc42b51372a51f5ec8eb93a6c688a38158b400658c0b68e",
+  "responses.csv": "sha256:6b76f6c0b925ccadc1c0fb5d0ead4d0fa223cd0904653659b1ce9f6a5da42077",
+  "excluded.csv": "sha256:957cfa47f320a42db88aa67382808010dfa0f8c0612e7209d37f8fcda2ad342b",
+  "manifest.json": "sha256:cb99c1772bd105f821be4fadcd39115d64f1c6f60ff0a81b109a14a3efbc3916"
+}

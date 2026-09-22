@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "checked_runs": 220,
+  "expected_runs": 220,
+  "maximum_absolute_relative_gap_replay_error": 2.7131075164277263e-15,
+  "maximum_reference_relative_uncertainty": 1.3297840540605566e-16,
+  "maximum_reference_relative_augmented_qr_discrepancy": 1.0578077184583886e-12,
+  "manuscript_changed": false,
+  "created_utc": "2026-09-21T04:10:29.122134+00:00"
+}

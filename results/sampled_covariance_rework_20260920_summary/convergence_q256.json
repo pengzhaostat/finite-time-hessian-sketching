@@ -1,0 +1,7 @@
+{
+  "input": "results/sampled_covariance_rework_20260920_summary/trajectory.csv",
+  "sha256": "44237f1a49d00dd5ab43cb36d885143520f8c14b130ad06ae297324cc18ebad6",
+  "script_sha256": "5bbf318c8f4a17db0fdc5c1ee5aa6ae9804229aedf99f36501f65878efa7cdb0",
+  "q": 256,
+  "scope": "All seven cases; means/min-max; last accepted value held only for plotting after stopping"
+}

@@ -1,0 +1,11 @@
+{
+  "shards": {
+    "results/sampled_covariance_rework_20260920_rep0": "6a8b31b88233ef2ab90e9fdfe40a1846e67fa0bd8eb8b17b54cebddae03808c0",
+    "results/sampled_covariance_rework_20260920_rep1": "008a435fd81bb95a8a2ade4370a14e5708e363710565fb316632be4ce5131f1b",
+    "results/sampled_covariance_rework_20260920_rep2": "b60cd99064b0ffc240994fd4689060b60c2124f4410f9471f2dc42a2bd826592"
+  },
+  "total_runs": 273,
+  "passed": true,
+  "audit_sha256": "30807b9862ae67e7fb943948c0836d2b1a3dd531e3d2bbe1497d391fe17e15aa",
+  "report_script_sha256": "03aba3e2424e2bb01ee6768acd26463c4cd144df700295a0a4911eb478e4f7fd"
+}

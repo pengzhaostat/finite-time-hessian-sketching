@@ -1,0 +1,179 @@
+{
+  "status": "complete",
+  "created_utc": "2026-09-21T03:19:01.672324+00:00",
+  "source_hashes": {
+    "scripts/screen_independent_datasets.py": "ee7ec90d8697221e94876cb176923733055e4eec21987b1357923db5959753a2",
+    "INDEPENDENT_DATA_SCREEN_CONTRACT_20260920.md": "f18bc7c5d726b40e5403215dab51d122a7bef6a1b9a4b68b836315e15bbca9de",
+    "src/hessian_ft_debiasing/benchmark_v2/independent_data_screen.py": "75b9e87f61cf51c1d13eb9ecbe3d4ceecb6431b8720adde0d9cda2f6faa68dd8",
+    "src/hessian_ft_debiasing/benchmark_v2/liver_toxicity.py": "9868f9f7a920ede529f226e1a8e8848113c35974574412b86ef33da81ba0ff44"
+  },
+  "datasets": {
+    "riboflavin": {
+      "status": "screened",
+      "file": "riboflavin.RData",
+      "n": 71,
+      "p": 4088,
+      "sha256": "ff5c2257a46367992cfb329041ffb5fef77663761811fef8c55043c274d8d2c5",
+      "url": "https://raw.githubusercontent.com/cran/hdi/3eb71fb52b3c0f5213b1283d5f0317b91f6a133a/data/riboflavin.RData",
+      "documentation": "https://raw.githubusercontent.com/cran/hdi/master/man/riboflavin.Rd",
+      "targets": [
+        "log_production"
+      ],
+      "removed_target_probes": [],
+      "predictors_retained": 4088,
+      "duplicate_rows": 0,
+      "n_develop": 56,
+      "n_holdout": 15,
+      "seconds": 1.0736296999966726,
+      "hashes": {
+        "cv_curves.csv": "ee9a2ff2f8a84c4b84ad6c7909616f53c97ec994978059b5520165f9ab096b21",
+        "development.npz": "b61934f85b6087190dbbfdfff19a788178ada147eb7db6bafc37cd2296df99dd",
+        "screen_repeats.csv": "105dc30968ec2c5b9574e4a0f217fb902d3788ea453dc62e3420a961d4e8d147",
+        "splits.json": "72ab9cb2d350f06ccabc721132fb3eaf2a93ac50761aca58ed32275c44a35171"
+      }
+    },
+    "rat_eye": {
+      "status": "screened",
+      "file": "Scheetz2006.rds",
+      "n": 120,
+      "p": 18975,
+      "sha256": "1b3450f6ed59afce27dd162e4563aa27c6512e41f65735b5fa448e0643d5d6b4",
+      "url": "https://media.githubusercontent.com/media/IowaBiostat/data-sets/f6b782b919a76898dbc1f0421e96274ef6987b6d/Scheetz2006/Scheetz2006.rds",
+      "documentation": "https://iowabiostat.github.io/data-sets/Scheetz2006/Scheetz2006.html",
+      "targets": [
+        "Trim32"
+      ],
+      "removed_target_probes": [],
+      "predictors_retained": 18975,
+      "duplicate_rows": 0,
+      "n_develop": 96,
+      "n_holdout": 24,
+      "seconds": 8.01355470000999,
+      "hashes": {
+        "cv_curves.csv": "a10886f4a1f988fa6f963aa1e395fb9f13eadeb2297ac6cb9682e4465d7409f8",
+        "development.npz": "81b0d3bf45a42782f9b82ba6f9bcc75ad0e4903075f5996fd2544e9a8bf8ae97",
+        "screen_repeats.csv": "7d43a1f81f29b9895ccc11b72de7dee076f649436eb17ce111fc333b5670d31c",
+        "splits.json": "706f01d83d936fcc3aebdae9f222a867ff56166d5630e72517538ae7e587d8b6"
+      }
+    },
+    "gasoline": {
+      "status": "screened",
+      "file": "gasoline.RData",
+      "n": 60,
+      "p": 401,
+      "sha256": "fdfd17ff9a407d9ee04d0c966aab3e4f2e0390c39724cab99334c74b842acbdd",
+      "url": "https://raw.githubusercontent.com/cran/pls/3b7a1cbfcf07a114676a7da9692f1f70606efb44/data/gasoline.RData",
+      "documentation": "https://raw.githubusercontent.com/cran/pls/master/man/gasoline.Rd",
+      "targets": [
+        "octane"
+      ],
+      "removed_target_probes": [],
+      "predictors_retained": 401,
+      "duplicate_rows": 0,
+      "n_develop": 48,
+      "n_holdout": 12,
+      "seconds": 0.2203812999650836,
+      "hashes": {
+        "cv_curves.csv": "fc0004ef539ce24c8f87bc3f0a07e6cf8efca84c3516e194a2bec0ed1e8ffde8",
+        "development.npz": "67612b7baf0477be4da8802e821a15e5bd5caead637deb0a82e46be7ad653c54",
+        "screen_repeats.csv": "50cc46c00a79f019f80382017ff6d62838aeb3ea9fc50b6f0b41fddc95cfe87b",
+        "splits.json": "91fee63cf295ec4a2f25cc4d738b67e727fbfb7717482d46fcf52ce213f5e875"
+      }
+    },
+    "corn_m5": {
+      "status": "screened",
+      "file": "corn.mat.zip",
+      "n": 80,
+      "p": 700,
+      "sha256": "8a2d1a03648b6ad334caaafa5d8377bf945ba1477a5082c4963d705d07cca795",
+      "url": "https://eigenvector.com/wp-content/uploads/2019/06/corn.mat_.zip",
+      "documentation": "https://eigenvector.com/resources/data-sets/",
+      "targets": [
+        "Moisture",
+        "Oil",
+        "Protein",
+        "Starch"
+      ],
+      "removed_target_probes": [],
+      "predictors_retained": 700,
+      "duplicate_rows": 0,
+      "n_develop": 64,
+      "n_holdout": 16,
+      "seconds": 0.26200449996395037,
+      "hashes": {
+        "cv_curves.csv": "9025d2055bcb5a16e875d448e06e2a9e3b72aaf400f8080640df67c4007effc4",
+        "development.npz": "3a1b72494c688a6daf80c142cd5e10b0898bcb41875d962d1957ab9fca264580",
+        "screen_repeats.csv": "c09cb723a8f021fbcc93eb99a1b08d05167a0acb6d3e2cd26ee08f717dde0482",
+        "splits.json": "1d559600b9547f05f9116e620218180d78df4b675c19c24ed8f66e3d2cd418c8"
+      }
+    },
+    "tecator": {
+      "status": "unavailable",
+      "error": "ValueError('Duplicate predictor rows: requires grouped splitting')"
+    }
+  },
+  "optimizer_runs": 0,
+  "holdout_scored": false,
+  "settings": {
+    "penalties": [
+      0.0,
+      1e-10,
+      3.1622776601683795e-10,
+      1e-09,
+      3.1622776601683795e-09,
+      1e-08,
+      3.162277660168379e-08,
+      1e-07,
+      3.162277660168379e-07,
+      1e-06,
+      3.162277660168379e-06,
+      1e-05,
+      3.1622776601683795e-05,
+      0.0001,
+      0.00031622776601683794,
+      0.001,
+      0.0031622776601683794,
+      0.01,
+      0.03162277660168379,
+      0.1,
+      0.31622776601683794,
+      1.0,
+      3.1622776601683795,
+      10.0,
+      31.622776601683793,
+      100.0,
+      316.22776601683796,
+      1000.0,
+      3162.2776601683795,
+      10000.0,
+      31622.776601683792,
+      100000.0,
+      316227.7660168379,
+      1000000.0
+    ],
+    "repeats": 3,
+    "folds": 5,
+    "m": 16,
+    "holdout_fraction": 0.2,
+    "split_seed": 2026092081
+  },
+  "environment": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "rdata": "0.11.2",
+    "blas": [
+      {
+        "user_api": "blas",
+        "internal_api": "mkl",
+        "num_threads": 10,
+        "prefix": "mkl_rt",
+        "filepath": "mkl_rt.2.dll",
+        "version": "2023.1-Product",
+        "threading_layer": "intel"
+      }
+    ]
+  },
+  "finished_utc": "2026-09-21T03:19:11.404158+00:00",
+  "summary_sha256": "7577f1a6d80ef7ffe04e6b590f228db2dba8f1b34e714036b0c3a72673afd993"
+}

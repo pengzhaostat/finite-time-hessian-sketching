@@ -1,0 +1,16 @@
+{
+  "manifest_sha256": "bf865a83a0047740cd2c8fa94eed6a1b9ef188e87380309dc219e4a23a19b2f5",
+  "generator_sha256": "032abc2e133835e51fff552787c3c7445bfe72f91d848b26879ebb0ef3030b31",
+  "report_sha256": "97776be5259d1df82b4ea0ebce7410ec9779f450828acf940e30a5c8b609ceae",
+  "outputs": {
+    "audit.json": "8cfd3b2ee133bc8ef33f2215a0b3fcab0b0dfca2ae5dc3d20ac81879a6378e27",
+    "hitting_times.csv": "386ea9d63becb2a10e458b0b09c16ecc2692c823bf624e523cfd1790a9c20c80",
+    "summary.csv": "53f1bd6c5e0e126908b906ffedbba9073e8b6f6c74fc8465a3d246419b943ecf",
+    "paired_comparisons.csv": "0ae9dfeed4e0f256f78684bb6c652a54443b2154271c91ef95757a77424494d9"
+  },
+  "native_completion": {
+    "manifest.json": "5c2cffb088133b74e3d8cb2792258e05c9ec6662fffa11b6d5f112205172e963",
+    "results.csv": "93bd582b175d3eea6d1fa24e09a252c9b3da2e995f6fc3888032608da60aae97",
+    "audit.json": "5d2e9d058a99c1d78774b53f9cfb6f6b3dccf378c15e2ce4a5e6ed41995431e2"
+  }
+}

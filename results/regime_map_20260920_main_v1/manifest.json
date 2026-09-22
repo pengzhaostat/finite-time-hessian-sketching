@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-09-20T06:53:36.935564+00:00",
+  "suite": "regime_map",
+  "contract": "REGIME_MAP_CONTRACT_20260920.md",
+  "smoke": false,
+  "gammas": [
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    512.0,
+    1024.0,
+    2048.0,
+    4096.0
+  ],
+  "rhos": [
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.2,
+    0.3,
+    0.45,
+    0.6,
+    0.75,
+    0.9
+  ],
+  "thetas": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "rows": 270,
+  "script_sha256": "4f79304bcb58e027f829bc95384e06bc4f13127faa0b02c74a2025b990b4568f",
+  "module_sha256": "35c4fb1b9d0aeb152a7c4fba7565de76c2582ca63ed7e11b7597f6b58dbc07cd",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.1.3"
+  },
+  "complete": true
+}

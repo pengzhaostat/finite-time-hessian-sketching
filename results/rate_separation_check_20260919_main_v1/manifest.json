@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-09-19T16:44:03.561820+00:00",
+  "suite": "rate_separation_check",
+  "contract": "RATE_SEPARATION_CONTRACT_20260919.md",
+  "seed": 2026091902,
+  "smoke": false,
+  "gammas": [
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+  ],
+  "mc_plan": [
+    [
+      64,
+      [
+        16.0,
+        64.0,
+        256.0
+      ],
+      2000
+    ],
+    [
+      64,
+      [
+        1024.0
+      ],
+      1000
+    ],
+    [
+      128,
+      [
+        16.0,
+        64.0,
+        256.0
+      ],
+      1000
+    ]
+  ],
+  "script_sha256": "e8584e671d731e48beb142aaa6aa81d0b08d6458cd5c38008e5aa43b014bcee3",
+  "module_sha256": "35c4fb1b9d0aeb152a7c4fba7565de76c2582ca63ed7e11b7597f6b58dbc07cd",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "blas_threads": 4
+  },
+  "rows": {
+    "configs.csv": 60,
+    "responses.csv": 174,
+    "excluded.csv": 4
+  },
+  "complete": true
+}

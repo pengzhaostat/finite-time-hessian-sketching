@@ -1,0 +1,4309 @@
+{
+  "status": "complete",
+  "created_utc": "2026-09-21T03:49:16.591160+00:00",
+  "settings": {
+    "smoke": false,
+    "responses": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "qs": [
+      64,
+      256,
+      1024
+    ],
+    "reps": [
+      0,
+      1,
+      2
+    ],
+    "m": 16,
+    "regularization": 1e-08,
+    "max_rounds": 120,
+    "arms": [
+      "ft_retune",
+      "ft_quality",
+      "ft_plain_retune",
+      "endpoint_retune",
+      "endpoint_reuse",
+      "rzp_original",
+      "lbfgs_native"
+    ],
+    "blas_threads": 2,
+    "processes": 4,
+    "input_hashes": {
+      "results/independent_data_screen_20260920/main/corn_m5/splits.json": "1d559600b9547f05f9116e620218180d78df4b675c19c24ed8f66e3d2cd418c8",
+      "results/independent_data_screen_20260920/main/corn_m5/development.npz": "3a1b72494c688a6daf80c142cd5e10b0898bcb41875d962d1957ab9fca264580",
+      "data_cache/independent_data_screen_20260920/corn.mat.zip": "8a2d1a03648b6ad334caaafa5d8377bf945ba1477a5082c4963d705d07cca795"
+    }
+  },
+  "source_hashes": {
+    "CORN_COMPARISON_CONTRACT_20260920.md": "4ec7647c5e077b69551ca5485e95b7d2ffd44056c9f84ab82c9e7ad863a60e71",
+    "CORN_COMPARISON_RESOURCE_ADDENDUM_20260920.md": "1a142ce64c13eb0b5ca6b2e82992702b43e13199a7cf4cd0e7d69f84a70e88b5",
+    "scripts/run_corn_comparison.py": "cf5f24b248fdffa3ff956d28ed422719a47cb5964f44b4773caf9652a72b2e3b",
+    "scripts/run_exposed_head_large_d.py": "1adcdc50a8106f0e1770b6cef9926a49d1b081be2327ca5e5634261170d954b3",
+    "src/hessian_ft_debiasing/__init__.py": "390986ef7bb73e4b2e0a16e9e616bc1bc190f66a90fb3a795b2fcde2b0411f4c",
+    "src/hessian_ft_debiasing/benchmark_v2/__init__.py": "4b967d60103826a2cca65498c2df5fc36e6677c12dc77f5bc65d9ed7ee5c750f",
+    "src/hessian_ft_debiasing/benchmark_v2/calibration.py": "ea0a270c4ef441d4a0122de093d7444422be8addd78a1b80f95b63f80b001675",
+    "src/hessian_ft_debiasing/benchmark_v2/data.py": "78489f193af0537aae9ac8ca929a074d0612c1950d29b26bad61a5be8c5e7235",
+    "src/hessian_ft_debiasing/benchmark_v2/diagnostics.py": "65e6311c4511972d9152a8259d7a671fd846c29bbb8c6947803a7cb26ee1b4c4",
+    "src/hessian_ft_debiasing/benchmark_v2/ensemble.py": "fa92b15a0143fbf29d3af2e136c0b5bec5244b48b4acb4edc632b572e7ec9a77",
+    "src/hessian_ft_debiasing/benchmark_v2/exposed_head.py": "415105855317be931e421829e9b0bb49c19e4dfb5faa314d67e558fd6973933f",
+    "src/hessian_ft_debiasing/benchmark_v2/general_tail.py": "35c4fb1b9d0aeb152a7c4fba7565de76c2582ca63ed7e11b7597f6b58dbc07cd",
+    "src/hessian_ft_debiasing/benchmark_v2/independent_data_screen.py": "bf855764e7b8b42dddaee0fa08f2a1114e558479ecd138a7dfc0e4afadab3dae",
+    "src/hessian_ft_debiasing/benchmark_v2/liver_toxicity.py": "9868f9f7a920ede529f226e1a8e8848113c35974574412b86ef33da81ba0ff44",
+    "src/hessian_ft_debiasing/benchmark_v2/methods.py": "e9dda36ef406edeedb31f6851d50a4adb27dc53d0344216aa2134ff6ad5af3bf",
+    "src/hessian_ft_debiasing/benchmark_v2/problems.py": "de03cff49982d17a383657672b2c2ede9a66b72aaefcfa773b98a985fd125db7",
+    "src/hessian_ft_debiasing/benchmark_v2/runner.py": "9903530e7284ac42164082067876b26a322dc158f6b1fa4c682e3f8d455a6f81",
+    "src/hessian_ft_debiasing/benchmark_v2/sampled_covariance.py": "6f37913790ea1c16d68162b8a328263ff1b0d76703ff06cebd1dadb2c795c188",
+    "src/hessian_ft_debiasing/benchmark_v2/scientific_data.py": "0f4ec1db6a918354885a60781e05516983a9dd73626537cdc35ecdcf8bbaa70d",
+    "src/hessian_ft_debiasing/benchmark_v2/spike_mechanism.py": "61aefa813705a95f18cbfd0024e84b94c0355b303c3e2d070611fed2afd37328",
+    "src/hessian_ft_debiasing/estimators.py": "b4cc774730494cc0bd6f007d692474cc35142feda071dcb9062fb8973531ff18",
+    "src/hessian_ft_debiasing/filters.py": "0a348516f7c7b9927122376a43c4b63e018db4dae28e8396f9abe622dc1dc054",
+    "src/hessian_ft_debiasing/iclr_baselines.py": "aeac79ea9a43362a317d5580a974994a81857b83036568fe070cef9099a5e8aa",
+    "src/hessian_ft_debiasing/matrix_free.py": "6a67b76638d93abba6e6ebeb682d82a55fe3aaf4af3547c214eb57c8927ef351",
+    "src/hessian_ft_debiasing/metrics.py": "c52f811cba1c0099d92176447253d376ac478bae8ea9c08c35b01374c98caae3",
+    "src/hessian_ft_debiasing/small_b.py": "a572a4c8cf0912d4d7aa5ab06fa1e287a214caed20f96d41f8349406af0aea92",
+    "src/hessian_ft_debiasing/spectra.py": "d0ba7f1de55ace77490d38cb44ad7163ed2835974051d367ef926a32b55d61d5"
+  },
+  "runs": [
+    {
+      "job": "response03_q64_rep1_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep1_ft_plain_retune",
+      "rounds": 41,
+      "gap": 9.922775004377701e-05,
+      "seconds": 2.6895155999809504,
+      "hashes": {
+        "trajectory.csv": "6c5b030adfdae47393dbe310b0aed8bdddb2da2e03f1d465b3f3959aa368b5f7",
+        "states.npz": "3c526c93a7a2feca9ac0fdc89ce8a5b42eebd5c0cd1254df54cea8624b36439f",
+        "metadata.json": "981e2bbc8a5a1d111545a4bb044d8fd1c171f066faf74df23721b10e0385fc3b"
+      }
+    },
+    {
+      "job": "response02_q64_rep0_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026093100,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q64_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0017852760668365377,
+      "seconds": 5.068499599990901,
+      "hashes": {
+        "trajectory.csv": "ba5843724f98426910c9d95d0e12a048e3d9b4d6560c824d3c9b0e4bbebe4938",
+        "states.npz": "28806448a734da050212ed5d8aef91d3849c231fe8ffcabc878daa68b99dfb29",
+        "metadata.json": "324d6a0dfde5d4ae9419d3547a43529939521bd37fad4c0633ec97645efd0047"
+      }
+    },
+    {
+      "job": "response02_q256_rep1_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep1_endpoint_retune",
+      "rounds": 111,
+      "gap": 9.99953935220931e-05,
+      "seconds": 20.391141000029165,
+      "hashes": {
+        "trajectory.csv": "482727db453cad9652a18caa754bad9618636600a4f19cce5b91c4cb424ae43b",
+        "states.npz": "b0662d0fc247794f630b9214f23fc92c69d49582e558c08c28a810c9db2eccbf",
+        "metadata.json": "e95139b19572349e8c0e649d0209e25ca157ad91ace8748c47f0ad62e8155046"
+      }
+    },
+    {
+      "job": "response02_q1024_rep2_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep2_ft_quality",
+      "rounds": 74,
+      "gap": 9.9321015150336e-05,
+      "seconds": 48.375044000044,
+      "hashes": {
+        "trajectory.csv": "99ba6fcb8e6d8d2122e508457fbf60bc270b6c6dae3e2241423e5aace5665af5",
+        "states.npz": "cbfbe302b5bda5dfd2dcdd7db3404ce781c9dc45cbd2dd3b1b0d8a567c50e131",
+        "metadata.json": "6477feb6224330802613767220156af0cc6d6345ca47f7898e8b87c7b59402a3"
+      }
+    },
+    {
+      "job": "response01_q64_rep2_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep2_ft_quality",
+      "rounds": 11,
+      "gap": 9.362503076224357e-05,
+      "seconds": 0.4241281999857165,
+      "hashes": {
+        "trajectory.csv": "a0015eccae62bbef199af11296e543c4ff85b5a30eb9983fa8147a3122f5e8fa",
+        "states.npz": "cc12489be8e585e3f1b6d48929931aa64ecb745b0868e627aaf85f0f583b811c",
+        "metadata.json": "661c09c377ee865492927242b79c3b67fc893a2719654c4f8dc1cd6a7a859c6e"
+      }
+    },
+    {
+      "job": "response02_q1024_rep1_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026193103,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q1024_rep1_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00031946428648643374,
+      "seconds": 75.00193199998466,
+      "hashes": {
+        "trajectory.csv": "ff3abb2aa92f3fe3d1de7b8f67935a48e989ae240c51c1c70b1b8d419ee3a12c",
+        "states.npz": "ecf1dc75aede173af6d26e0cc23e7298513c97d2ab0a1b6eaac6409fe058c0e7",
+        "metadata.json": "020b0174346160873d17fff809f5b551ccf653f428b31202940e2d80530ed99f"
+      }
+    },
+    {
+      "job": "response04_q256_rep1_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep1_ft_retune",
+      "rounds": 35,
+      "gap": 9.335175144592618e-05,
+      "seconds": 7.667391900031362,
+      "hashes": {
+        "trajectory.csv": "9e458dbe26d260eb9607b7be15574e2373972ec76a0a55d63b7c6e439ec316a1",
+        "states.npz": "164ed9e087d0f8e23f64bb851219e43b9742a187c7731929bce18f1df8c4b451",
+        "metadata.json": "29512615fe0528a45abc2e9f69e07d2cabef44189669bc34044f1fb64cb033fa"
+      }
+    },
+    {
+      "job": "response04_q1024_rep1_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep1_endpoint_retune",
+      "rounds": 109,
+      "gap": 9.996038976119519e-05,
+      "seconds": 77.88767700002063,
+      "hashes": {
+        "trajectory.csv": "412575cd1589f29d1393f54852469af6e45f031df3137c9a13979715521f24ab",
+        "states.npz": "6d8bd02cf34e4f815edd943347f5118df057947cb36582a2602d5f69ebb7d48b",
+        "metadata.json": "0f1c857ff053b094beeb4214f00627550d637ed9459a4219592c1ff784acbe53"
+      }
+    },
+    {
+      "job": "response03_q64_rep1_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep1_ft_quality",
+      "rounds": 78,
+      "gap": 9.96951428467098e-05,
+      "seconds": 2.911065399996005,
+      "hashes": {
+        "trajectory.csv": "949ce2e1692445b4ce40d7e08835d34d196928285a4eef54f54244e2c06f825f",
+        "states.npz": "142a689e11fa58e95c6cbe94e6028bb72a4a692dede7cab2775356590ab507a3",
+        "metadata.json": "f9b5516b540285fffe5c41d022209dc90e828e71991816312d7ea8c7509cb2f3"
+      }
+    },
+    {
+      "job": "response03_q64_rep1_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep1_endpoint_retune",
+      "rounds": 82,
+      "gap": 9.904577501329803e-05,
+      "seconds": 3.3433493999764323,
+      "hashes": {
+        "trajectory.csv": "c1b08abe29401e1f4dd5532080b343d73f497b201061d07f591fc049f5a35730",
+        "states.npz": "09c48366f28f067e9fd77d98bb17636b73c7fa08bc987115cdd3e052b58e2085",
+        "metadata.json": "b743ecef778181185542f6889bba80845f84dfb8a1442043669688e3d545a5de"
+      }
+    },
+    {
+      "job": "response04_q256_rep2_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep2_ft_plain_retune",
+      "rounds": 29,
+      "gap": 9.89462429453372e-05,
+      "seconds": 6.446020399976987,
+      "hashes": {
+        "trajectory.csv": "aff5d297cabd659c7ed1489f4263edb872806f487aabeae24f2253c237eca938",
+        "states.npz": "290446aa1fc847761772a624b10a4588d715e1dce417763d442848c5a152bc20",
+        "metadata.json": "e907211a78576c65cf5f1ff6b9b95db883085d658c35d270c8fccae82f68c619"
+      }
+    },
+    {
+      "job": "response03_q256_rep2_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep2_ft_retune",
+      "rounds": 40,
+      "gap": 9.34005455402338e-05,
+      "seconds": 8.9800997999846,
+      "hashes": {
+        "trajectory.csv": "ac8180126cda4a0474eae7987e612d5ab29811e661c78c1c402cc44ba35c2673",
+        "states.npz": "43033e9377fec6eb469253e04c8772b1af5806428faae9aed868ee3bee3042f5",
+        "metadata.json": "266c55af43cd686aa1d65e2dc48c71b6d349b66c50a7a0795f5bda9deeb46e61"
+      }
+    },
+    {
+      "job": "response02_q1024_rep2_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q1024_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.0018394810540733658,
+      "seconds": 80.08011989999795,
+      "hashes": {
+        "trajectory.csv": "c132031028cfd8bbcab6f0eafcd8349493d093b7288f74eafe9fb1efba04f284",
+        "states.npz": "811176c5378ceb7c82634841c8d3738e50052333b06fb09a55524366e6f2eac8",
+        "metadata.json": "6e5545291f3287d046540198378d6ef314af95617d82f63828c8933e6be0a782"
+      }
+    },
+    {
+      "job": "response03_q64_rep2_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep2_ft_quality",
+      "rounds": 59,
+      "gap": 9.413874441931432e-05,
+      "seconds": 2.2011647000326775,
+      "hashes": {
+        "trajectory.csv": "c4feeac230c87983964bfeb8157b04801cb28c31ff3fde0f8872474e14ece8cf",
+        "states.npz": "c87139a1828d4204b2449d5d6711488e0b0591d1fdc9f9dfb912b49672961f1e",
+        "metadata.json": "2bd6262dff44f1bcc8089c620be7dfd06e069420cc0ce0dd8148d790f60d97b1"
+      }
+    },
+    {
+      "job": "response01_q1024_rep1_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep1_endpoint_reuse",
+      "rounds": 13,
+      "gap": 9.616849881435257e-05,
+      "seconds": 8.10633019998204,
+      "hashes": {
+        "trajectory.csv": "a199ec6270be8ad380285a57a7105109cbea23b5f94f98845974927c5c809c3d",
+        "states.npz": "33b9c6d05b522d22b432a161381579723326f31defcb8d8b404c9b9c9ed7cd3c",
+        "metadata.json": "862b4a967a031d98dd93f882bd0ffc27e958659cfbd393e14c717a91e5af7e6a"
+      }
+    },
+    {
+      "job": "response01_q64_rep2_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep2_ft_retune",
+      "rounds": 6,
+      "gap": 9.861804419470753e-05,
+      "seconds": 0.38856099999975413,
+      "hashes": {
+        "trajectory.csv": "20e857d4207e5dcc77d7d1ab818d871a8126e88cdf6c4784309e042f691359c2",
+        "states.npz": "1f5a2aef920d6f92765ad1f8689e2ab5fceb9633f8180776a2e07c07878fd889",
+        "metadata.json": "c8f6f8fd0a5c9b1ef6f5197558a64b8e4c1652b743e170a68be7c75e07ea3b84"
+      }
+    },
+    {
+      "job": "response01_q1024_rep0_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep0_ft_quality",
+      "rounds": 6,
+      "gap": 9.253698755721733e-05,
+      "seconds": 4.380618099996354,
+      "hashes": {
+        "trajectory.csv": "5e0d027276071a22221aea50ba472c7dc9d710afee5cf8a572fc48ecb2abe7b6",
+        "states.npz": "17cf722c961a9b6870dbee9b273988b68b58e7e6cab89d6f041e3f72dc4cd90e",
+        "metadata.json": "e8b3e9f93821869a2dc9edec2857267a95fdd3afcbc0b2ffa7484092db366b6f"
+      }
+    },
+    {
+      "job": "response02_q256_rep2_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q256_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00022246746794877766,
+      "seconds": 16.499019899987616,
+      "hashes": {
+        "trajectory.csv": "b58a4721d44343c75e255203abf89a024bc85ad0d9dca5151a7fa9148b4adf62",
+        "states.npz": "4cb954f14c99da5ae1015711fcc4ba6b40c8421852708b68d250a444a98fbd50",
+        "metadata.json": "6ccc49d18a8fa34582d5a5b514609e3882645c873059efeeaa6179624739e20c"
+      }
+    },
+    {
+      "job": "response02_q256_rep1_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026193103,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q256_rep1_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00021700797436969768,
+      "seconds": 17.128055799985304,
+      "hashes": {
+        "trajectory.csv": "86e28ce337537a7c942dfd02996b202f9a4506c24eb6489f38604b926739fcd1",
+        "states.npz": "ed4950c0f7c798b5525b3eae087cf75bd9977eda770d363a2d3658ac7c33dd6f",
+        "metadata.json": "07e0c8ff10b14270000d3469536fc30735bf834509de34b2fd35f376666285f2"
+      }
+    },
+    {
+      "job": "response02_q0_rep0_lbfgs_native",
+      "response": 2,
+      "target": "Oil",
+      "q": 0,
+      "rep": 0,
+      "arm": "lbfgs_native",
+      "seed": 2026093100,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q0_rep0_lbfgs_native",
+      "rounds": 120,
+      "gap": 0.05256360132025133,
+      "seconds": 0.030638900003395975,
+      "hashes": {
+        "trajectory.csv": "5274ebbbf031c24dc55bed627c9b05e908b9bc5326bd2d258c73e442b63ef9f2",
+        "states.npz": "f9d371262e44a464c666c159b2d98d00c709fd1193d79d391120e141f2725636",
+        "metadata.json": "5dc4ff1d77d91d5d6ae1a5a6e236fbb535619dad35b47ce7979b5100811c62e8"
+      }
+    },
+    {
+      "job": "response01_q64_rep1_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep1_ft_quality",
+      "rounds": 6,
+      "gap": 8.592833592235273e-05,
+      "seconds": 0.2397167999879457,
+      "hashes": {
+        "trajectory.csv": "185f14f06f5d2c5c907256f7d73d589f1dea97313df1ba986b0b64ab7af2ceec",
+        "states.npz": "6a368f9904cef796a5176e08f1a633fca8f5b4927fa554c3420bcae8f76b858c",
+        "metadata.json": "9b3031bf67c927f323458c166f03b21a90afca6d663643e7c70f8972e440c340"
+      }
+    },
+    {
+      "job": "response02_q256_rep0_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026093100,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q256_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00038037206450197193,
+      "seconds": 17.122456300014164,
+      "hashes": {
+        "trajectory.csv": "5d11850cbf3b4324ceb818f4c668e585c5271a4d34cb79cad8de68887bce4fed",
+        "states.npz": "74c8624236b712777d15789420aad1aac09f3b98d36a46b772299b33900c8a35",
+        "metadata.json": "64fb2d9d58353dde9e58a3865aac8258decf0a05b39567d80a83236666cefd20"
+      }
+    },
+    {
+      "job": "response04_q1024_rep2_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep2_ft_quality",
+      "rounds": 58,
+      "gap": 9.807233068234622e-05,
+      "seconds": 38.629266700008884,
+      "hashes": {
+        "trajectory.csv": "f3205311ee156660efd2dc29d3844c159e5defc48409a41ddc696fc40e4eac1c",
+        "states.npz": "65e5ec83f36b64dd66a68b812b18fcfaae8cff1e9ac0d44b97e4be96dd7bf853",
+        "metadata.json": "e3b0570778976f83f7572c706e403be5e607f75c6bafc6586d19353a6b1071b8"
+      }
+    },
+    {
+      "job": "response01_q1024_rep1_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep1_ft_quality",
+      "rounds": 6,
+      "gap": 9.839495373454703e-05,
+      "seconds": 4.326986300002318,
+      "hashes": {
+        "trajectory.csv": "b2cc19ee71bf284acaad3f263e714c31f88f1000eaacb04681ba9422f3005151",
+        "states.npz": "476fd7b782216074ac103bd74a7f31643e3c6ff33055c06cfdcfb46b5d425a4a",
+        "metadata.json": "bb23005baa66c56e7738f139aa66731a53fe43c8f9a5b8c13b0b596c403881ed"
+      }
+    },
+    {
+      "job": "response01_q1024_rep1_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep1_ft_plain_retune",
+      "rounds": 5,
+      "gap": 9.61067486594523e-05,
+      "seconds": 5.039232900016941,
+      "hashes": {
+        "trajectory.csv": "c26a4f7f259860846f9a32e89fa91dddbd9491e9ea87dadb5e40d7808479ede4",
+        "states.npz": "d8b322bc0c189e83800992f83c78680ddf1dd88478da8233786fa0ef7f4588d0",
+        "metadata.json": "fa1c03640f27c084cb7f03ab649de31a8cffd5212f95b492421e8f8d87d4ff60"
+      }
+    },
+    {
+      "job": "response02_q64_rep0_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep0_ft_quality",
+      "rounds": 70,
+      "gap": 9.999136546174934e-05,
+      "seconds": 2.6487736999988556,
+      "hashes": {
+        "trajectory.csv": "eeb762cb7c9a74e98f13717937d33606cba3e2fb824b9f49b1d92d50f4594564",
+        "states.npz": "a176082647bd3e277550788157721c34ebc424ecb94290c803dfaa904929df65",
+        "metadata.json": "d7d7037e61b39459e3a1cc9b5fdc2da4cd00382e16d68927db6d1ee2e4ec3a4e"
+      }
+    },
+    {
+      "job": "response04_q1024_rep0_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep0_ft_retune",
+      "rounds": 37,
+      "gap": 9.733691833138226e-05,
+      "seconds": 36.3356158999959,
+      "hashes": {
+        "trajectory.csv": "26325eeef54a9f2453b4824f2f96cfb1952fafe06dbed1476a128fdf544f8b08",
+        "states.npz": "0d3b58b43f73b9549030b9e3698949660e71688bde3937b0a68706b7b99b7c8c",
+        "metadata.json": "9b434fbae18d0476bc60e1b3949e7ce4a41fccce248519013db1996ee95d133d"
+      }
+    },
+    {
+      "job": "response03_q64_rep2_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026294115,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q64_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.0016532393160928547,
+      "seconds": 4.52069209999172,
+      "hashes": {
+        "trajectory.csv": "5ded77751a424e89e0bc7e1251b3076c324e2de82efd252cf8eccebd9b6c5cf5",
+        "states.npz": "0de068925507fd637f464769aa9c1a3a3c6e2acda0d0323450ee93183372ed15",
+        "metadata.json": "4ec9613bf34821dcc22a4f38ee68fba915187df497d9f8b3b4cabb6b40d98a6c"
+      }
+    },
+    {
+      "job": "response04_q256_rep0_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep0_ft_plain_retune",
+      "rounds": 31,
+      "gap": 9.705053047387383e-05,
+      "seconds": 7.2447209999663755,
+      "hashes": {
+        "trajectory.csv": "a0ab83bf6ee973dcf9d7e1c5c786b7eab1e504822ccebe1f2cece81ee1755b3f",
+        "states.npz": "436406074088c0f17fc750150003f02aa354640bbbdb9ee575f35784c56bc160",
+        "metadata.json": "2f5834d767ebae03e098eec095cb3c66a5f2f65b4960465240ddeca8cab0bb97"
+      }
+    },
+    {
+      "job": "response04_q256_rep1_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026195121,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q256_rep1_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00014005626686115484,
+      "seconds": 17.22024330002023,
+      "hashes": {
+        "trajectory.csv": "1c546c283b7ac9c3cc92ea89c29d5b0d74f9d179ec3cf4459157ddfefeeadccb",
+        "states.npz": "ece4e788d30c4fed1f23696c081b5bed2430e9272506037dc01d590748fca9c7",
+        "metadata.json": "66228081c75c909de6b1dbce0c055b8535b4e517f45127c1125b83b6ed62a2a5"
+      }
+    },
+    {
+      "job": "response04_q1024_rep1_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026195121,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q1024_rep1_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.0002047527215187975,
+      "seconds": 76.95312309998553,
+      "hashes": {
+        "trajectory.csv": "8dbf0be14c1477e1dd8f45de349d17fd9606dd800fa91d869371a9c304d1bd90",
+        "states.npz": "386fdaf980628995c9c3b8e15efe4a0613b852d9ed0c6ef314e6a7fe60d9ce54",
+        "metadata.json": "70bf5e268a6d23cc9816e37037a9f2feb0db168155f04e2e8b0650b05f21e6d3"
+      }
+    },
+    {
+      "job": "response03_q1024_rep1_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep1_ft_retune",
+      "rounds": 37,
+      "gap": 9.746921329319857e-05,
+      "seconds": 36.33540300000459,
+      "hashes": {
+        "trajectory.csv": "3d8e40772185cd5262dbac95e1053d012265cc1ce78cfff41280ebc37e1ee852",
+        "states.npz": "503a9a59ccae67c4a3d5efafb7581064d49ebd9f8bcc4e00aeb4987e27f23d84",
+        "metadata.json": "f38f99c17960e11332910ded5a651f0e766a4e350bd32bef77f94bdc8039d50f"
+      }
+    },
+    {
+      "job": "response01_q1024_rep2_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep2_ft_retune",
+      "rounds": 5,
+      "gap": 7.708936055088518e-05,
+      "seconds": 4.772050500032492,
+      "hashes": {
+        "trajectory.csv": "f1a6dec11462b362b1d6b70ed447c92192b4137373e1a98fd208ab4cebbcdd8b",
+        "states.npz": "ab3166e772317c5aac61d72470a32d203c29e4ed4a0c2ab4ac002bb32ddcedec",
+        "metadata.json": "b0a7f08b2ded0be3daee99b5aab0fd660a589bb082c8934b8d03ed1f9e665b60"
+      }
+    },
+    {
+      "job": "response01_q256_rep1_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep1_endpoint_retune",
+      "rounds": 12,
+      "gap": 9.75373202409796e-05,
+      "seconds": 1.9547130999853835,
+      "hashes": {
+        "trajectory.csv": "85cf6fbd9a691e772e5322bb43cfc3e3e5637fc82c4d816cbd2c0d48d7be650d",
+        "states.npz": "46ef7f442d356fa1458728c253b9b8b3104cfef07dbdff770a8c3e4fb0317db6",
+        "metadata.json": "873f7d287437ce2a5ded6ab4b93433b0b3fe103d5dbe007b185b193a42be18af"
+      }
+    },
+    {
+      "job": "response04_q256_rep1_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026195121,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q256_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0009059327688777156,
+      "seconds": 18.580336500017438,
+      "hashes": {
+        "trajectory.csv": "fd30707ed66d74991dd4bb2b07e0aff4b2de732baae064fa157f2ddff847187c",
+        "states.npz": "5ca9e062576406da4b0cfd17f5475b5cef8095f7afabfd6d404bf8cc498ea9f2",
+        "metadata.json": "11c3d6194fdcca557de15384ce3b308c915c75083251f14bc47e30554063ca6c"
+      }
+    },
+    {
+      "job": "response02_q1024_rep2_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep2_ft_plain_retune",
+      "rounds": 36,
+      "gap": 8.870708178758536e-05,
+      "seconds": 35.29468460002681,
+      "hashes": {
+        "trajectory.csv": "572365c1896a319d365a7c9abc4c9cf951f992fec21039b04f39868c5be66fe0",
+        "states.npz": "43ecc82ca5c188697fc23a5005140c7cff9b984e57cb4ff9dd723aba9a4e0be2",
+        "metadata.json": "43739e90add5389b3d7abe9cade99278a95b24b30ec41da68f562ba4e5be3b42"
+      }
+    },
+    {
+      "job": "response03_q1024_rep2_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026294115,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q1024_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.001620587772323644,
+      "seconds": 81.12566620000871,
+      "hashes": {
+        "trajectory.csv": "79f468f32bafd04b05003dd02ce183ac66f2a851096483342d2afcaf49d93d94",
+        "states.npz": "1bf3010d904122e6bd130f72ba9d257e849e3c830d45407142164630684878f5",
+        "metadata.json": "122f1baaee7710349a4d9efdbe94b756da0fce574fa8582fc90b5c9056934616"
+      }
+    },
+    {
+      "job": "response03_q1024_rep2_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep2_ft_quality",
+      "rounds": 66,
+      "gap": 9.548302117396088e-05,
+      "seconds": 44.22365700005321,
+      "hashes": {
+        "trajectory.csv": "757424077c61d07fdb4376869dd929571e4668537356cff1fdadbe72b0fa1713",
+        "states.npz": "82d25e0be76143af5456ae3c216d69f0692ef4850ca8e9295dc2beda3f39b74c",
+        "metadata.json": "effe003bc1b95dda7ab449fab9d258ccde3c10a4f28c731d61dbb895b62f713b"
+      }
+    },
+    {
+      "job": "response03_q1024_rep0_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026094109,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q1024_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00021792599204879473,
+      "seconds": 75.40128370001912,
+      "hashes": {
+        "trajectory.csv": "46e75325204fb7c7c9467914083f34f2bc03c14e2e6f0c4c8dd98b6c94832e80",
+        "states.npz": "22fa89300338526fbca8db6bf2a377faee069e7bae4629a7e22bf3639b63d403",
+        "metadata.json": "c976777df0489e10c79304537225fb88eb5bb399f0de163586c5157151e61802"
+      }
+    },
+    {
+      "job": "response02_q256_rep0_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep0_ft_retune",
+      "rounds": 47,
+      "gap": 9.431075393570585e-05,
+      "seconds": 10.774024200043641,
+      "hashes": {
+        "trajectory.csv": "9f68cdaff01c0ff4aa44befc1c841a3f5c40f09a53cd899b1a6d9fd2ea2aa7c8",
+        "states.npz": "4bfc3236915319efbf0dc4c9001c68bdc7134c02e2594d5f2239ed1d1643398b",
+        "metadata.json": "ba9e3baba2f8926f7068f9158bfb0b68870e32fe33b852bcd5c892d08b8bcc63"
+      }
+    },
+    {
+      "job": "response04_q64_rep2_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026295124,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q64_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.0008613504271912843,
+      "seconds": 4.646441799995955,
+      "hashes": {
+        "trajectory.csv": "7339fb9f508100a5664b3a8a07c1a0a014aafb99a323184308073e7f8f8ffe4f",
+        "states.npz": "03cf9ad8e6404c871ecdb7b836f6dafcd372ce803c5d3c55522efd9da9c51dbc",
+        "metadata.json": "e26e84288c20a2a9841f1fec1b0c52765bd21d89cbcfab0132c2979c555f9dc4"
+      }
+    },
+    {
+      "job": "response04_q1024_rep2_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026295124,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q1024_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.0001573684106116773,
+      "seconds": 76.73020089999773,
+      "hashes": {
+        "trajectory.csv": "e8e6d07ce60e693b0b8c5f64be6285494277ecb4b833f9891a25dc1ccc5e92e9",
+        "states.npz": "1aa20fba9940bd69fedbb70b681e4e088c50c628d69f20ff2341a57806a9ce44",
+        "metadata.json": "e01384024d4e0cd309e353d6f33780f5bca376df2d45d44cd92736823d211c6f"
+      }
+    },
+    {
+      "job": "response03_q64_rep0_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep0_ft_plain_retune",
+      "rounds": 40,
+      "gap": 9.474887512004931e-05,
+      "seconds": 2.371095600014087,
+      "hashes": {
+        "trajectory.csv": "ce29e1eb8599cf06d60e84e77e4af430668054d828b7aa0b028f335552fff2de",
+        "states.npz": "3e529f63881952f688547eb8aea7176e4afbb59d652cdcefa952a5a9fdcb692b",
+        "metadata.json": "ec403216784269e3d9806ef4e3b39e1f86a32a4d79ecc9bf5ea482a335d42702"
+      }
+    },
+    {
+      "job": "response02_q256_rep2_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep2_ft_plain_retune",
+      "rounds": 38,
+      "gap": 9.622636011714578e-05,
+      "seconds": 8.89069130003918,
+      "hashes": {
+        "trajectory.csv": "41c18168f5e037cac2e2677773e60df0d3a128e2c3ebd18342cf9a36874f0d26",
+        "states.npz": "d479395698b74c0df8fea54c0c4a6e023163736de7da6604bbbe7680cfef8020",
+        "metadata.json": "5e4bf30311843b3d77b96c52535cab8ff811443e1445c8c1de0183d919cccd62"
+      }
+    },
+    {
+      "job": "response03_q256_rep0_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep0_endpoint_retune",
+      "rounds": 100,
+      "gap": 9.999372444346675e-05,
+      "seconds": 17.119120899995323,
+      "hashes": {
+        "trajectory.csv": "4f3bbfeb313b12dc5c072f025d0fcab879f1b0db496c744c51721535cf2b6ec5",
+        "states.npz": "1cc59eaf5eebffe6a82b66f050f1a12a45c33241723ff872bd4c20d02dbbcf88",
+        "metadata.json": "1948eaebbe4deb1fb9b7fe7054ec71773ba0c1cc925c3b74e0127f90912e12b7"
+      }
+    },
+    {
+      "job": "response02_q1024_rep2_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q1024_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.000308294408951198,
+      "seconds": 77.17498960002558,
+      "hashes": {
+        "trajectory.csv": "c3bd448d3201e4bbd35a76504a49fc28551861ee6bc8354599163762e53d1a0c",
+        "states.npz": "885f600118a36f427887b7cc8d8e96f8fad99598f855cf31b20e2558a1e520c2",
+        "metadata.json": "8952274483f1ea7dd5e28c7f21367fb45908366405fa995dee73334bdd5279d6"
+      }
+    },
+    {
+      "job": "response04_q1024_rep2_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep2_ft_retune",
+      "rounds": 34,
+      "gap": 9.45976470896257e-05,
+      "seconds": 34.652916999999434,
+      "hashes": {
+        "trajectory.csv": "b5503719879bcd963eadd5beab989186951d9cb0045a851ade1ed2ad36878062",
+        "states.npz": "f89fc34aa57239c4b8e68c2a14ba0e16e90c3aa2aca3916deadf62dfe6ae4806",
+        "metadata.json": "7d0baac65b7e3539ddf93c0b778985de60d7ac284db676d4d75575d56c92ad01"
+      }
+    },
+    {
+      "job": "response02_q256_rep0_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep0_ft_quality",
+      "rounds": 71,
+      "gap": 9.680597590462533e-05,
+      "seconds": 10.82053199998336,
+      "hashes": {
+        "trajectory.csv": "519114c496c515f09fd14a8eb1cf4f595b35866bc52b0d09b9d3fb59d142751e",
+        "states.npz": "2041ea537f023c9d3caf317fb3712b546507529be63ccab69c9b370272c72f22",
+        "metadata.json": "62bdc914bc3df2605c867c89ac77b4b9c6c415146885420a38f3235b5dabac6e"
+      }
+    },
+    {
+      "job": "response02_q64_rep2_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep2_ft_quality",
+      "rounds": 66,
+      "gap": 9.540643612275414e-05,
+      "seconds": 2.5078947999863885,
+      "hashes": {
+        "trajectory.csv": "c12d1e100ba54d543779c762b11f246a1913aa4de4e53287dff6ba7bf7e5f632",
+        "states.npz": "b929352e2a8287bfbe1ed9cdc8828d197935da7ca25a16e5c03224f3fc80132b",
+        "metadata.json": "0d6dbd498473073e17f67c3ca9d9ff3cff17848bcb2cbbdc82d3f7361b99d06d"
+      }
+    },
+    {
+      "job": "response03_q1024_rep2_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep2_ft_retune",
+      "rounds": 37,
+      "gap": 9.225135651099748e-05,
+      "seconds": 36.9201422999613,
+      "hashes": {
+        "trajectory.csv": "539e4262a8bb58972f9028398cfb042d9459b9b3977c88e0dc0679173874986b",
+        "states.npz": "bdb4b4d08a4f53ee0fd7f98ad7d34968ab9e9dd8e82aeac10f845b84b3ff8057",
+        "metadata.json": "8d835591bf4835a3116a454cda3b4cc6bf051d0a3d0361ee114a2ae83dd6436b"
+      }
+    },
+    {
+      "job": "response01_q64_rep2_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep2_endpoint_retune",
+      "rounds": 12,
+      "gap": 8.985479581584903e-05,
+      "seconds": 0.5377539999899454,
+      "hashes": {
+        "trajectory.csv": "2f7a62d1d76c0c2dacf112ba1e8e9b0e28aa14e4d26580e8a059f140794c5d57",
+        "states.npz": "06ae583016a381867804eab1d84f5aad4eae74dbde5e585122ca6420e78fcb15",
+        "metadata.json": "59942b712d9eb4a91c1342d51d200b4e37553ff71d95865d9c775771aa934365"
+      }
+    },
+    {
+      "job": "response03_q1024_rep0_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026094109,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q1024_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0015997930882655472,
+      "seconds": 83.21287699998356,
+      "hashes": {
+        "trajectory.csv": "ac99ddfaf2b4ca4d7923ecfde1bb4fd0f4c24d7657a6aa273678e5f6c3869795",
+        "states.npz": "302081a4c46ea287c7c9a941c6602df347873429e198e6f8ef18902150931480",
+        "metadata.json": "2315129467c31e016a9b18b663a69f135d532e9036f8f1f60b04927d7c9b6efe"
+      }
+    },
+    {
+      "job": "response04_q256_rep2_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep2_endpoint_retune",
+      "rounds": 88,
+      "gap": 9.918539552483026e-05,
+      "seconds": 15.035938200016972,
+      "hashes": {
+        "trajectory.csv": "20caeb1c9b2379af9505a0c65316976f6e2db6a15f63dfee179dac36d58dacfb",
+        "states.npz": "b6124e9b01fcf35ed20bc6e7af9ef2dd77f158295a676ad100c0b16c098fe41b",
+        "metadata.json": "5185d327e536cf85b1d933447a67a7655747d1507a9592719561c11e13610381"
+      }
+    },
+    {
+      "job": "response02_q1024_rep1_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep1_ft_retune",
+      "rounds": 40,
+      "gap": 9.447826323254734e-05,
+      "seconds": 39.94076309999218,
+      "hashes": {
+        "trajectory.csv": "f0b06c9438b846e7d51a1cfd4a4b449424cb519d7cd11d876ca02f7935660bd3",
+        "states.npz": "19d47db992ab477ace3ececa608f1258878b3267612d981c2c30ee786bc1221c",
+        "metadata.json": "f5253336696a5de0b73b4460f9ae253ea2850963cb155cf7195a55f5d55636b1"
+      }
+    },
+    {
+      "job": "response03_q256_rep2_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026294115,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q256_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.0002075494729987248,
+      "seconds": 17.23630549997324,
+      "hashes": {
+        "trajectory.csv": "16e59516619123e23ad9c17abe0a648175e9b6f514ed500c1078b9a4bf29110c",
+        "states.npz": "650a792ed1e7709f155487a14ac1876579ea9abfa20e6b3c8f1532f8d0035f02",
+        "metadata.json": "4b27062524cab6ebb9fd72671556e8cba10176c4d4277af2e997ed37615d40b9"
+      }
+    },
+    {
+      "job": "response04_q1024_rep0_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026095118,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q1024_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00017339111279464117,
+      "seconds": 76.63076269999146,
+      "hashes": {
+        "trajectory.csv": "96e914623992b18150325a9afa642d04d82ae26bdff81998145409a176c91918",
+        "states.npz": "bbd980b7e5c281046d9b946ea9dd0951ee45413301112a40d5bb092c39fba18c",
+        "metadata.json": "c517785c78adca15f1e9fc58017b1f9b1a01d0afc246d70b792f1867b91e13d7"
+      }
+    },
+    {
+      "job": "response04_q256_rep1_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep1_ft_quality",
+      "rounds": 54,
+      "gap": 9.662336389328478e-05,
+      "seconds": 8.360981999954674,
+      "hashes": {
+        "trajectory.csv": "7f1e90e9e0e748b551633402b08428452e503c3e9d440528f5607cdbb1c545d1",
+        "states.npz": "3b35fdb143ca3b2635ff5d0cb33e38c9c6f72f10e30d643004a7b885df75e3a6",
+        "metadata.json": "06b6fa18fc725b766daa26d452f6e6bc0b7cc28a4d7ec13e63e1a07026815d11"
+      }
+    },
+    {
+      "job": "response03_q256_rep2_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026294115,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q256_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.0016028131756142341,
+      "seconds": 19.100535199977458,
+      "hashes": {
+        "trajectory.csv": "1d32ac96a36638afb8df43cbf8f3ec4cbd3df19378e3d9896636ffc4382943a9",
+        "states.npz": "9275a611311d7c6d072506c176129e63958f146b9a062ba45906f3f34d857ada",
+        "metadata.json": "05a20d511499d53bee95bc25457b5b0592b7db1d417c8a9d0746e6a7e3aa6426"
+      }
+    },
+    {
+      "job": "response03_q256_rep0_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep0_ft_quality",
+      "rounds": 57,
+      "gap": 9.719434840867935e-05,
+      "seconds": 8.83514290000312,
+      "hashes": {
+        "trajectory.csv": "0b6f313868ce3967a16e194315ecdb3ab1c55513801b0e8cf3ca46381d7c9889",
+        "states.npz": "325f7cfc7c730481dfe37a6ea03ca333b4d0468b00bc4b4d37ad31ad169c7f57",
+        "metadata.json": "1a5295e7b3f18ba6fa5f2fe94e6f7e49c870e125ccedc5002aa818aee1148a43"
+      }
+    },
+    {
+      "job": "response03_q0_rep0_lbfgs_native",
+      "response": 3,
+      "target": "Protein",
+      "q": 0,
+      "rep": 0,
+      "arm": "lbfgs_native",
+      "seed": 2026094109,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q0_rep0_lbfgs_native",
+      "rounds": 120,
+      "gap": 0.031200652367049973,
+      "seconds": 0.03264130000025034,
+      "hashes": {
+        "trajectory.csv": "28462237835497efa2e8747368479f29bd0110ec3b73ebd9bdaa43b7007f7953",
+        "states.npz": "8bbaf2fd32f07ca47a3476c4cfa343704c4965e7d53b8f62a62d60f9fbec6044",
+        "metadata.json": "2c2569a39ae3e5882009192ba92c51af2d9d04d5f6a7a1d2f335aa982fbe7376"
+      }
+    },
+    {
+      "job": "response02_q64_rep1_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026193103,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q64_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0018790677622278176,
+      "seconds": 4.615861600032076,
+      "hashes": {
+        "trajectory.csv": "4f0a97a61a21197e1fedcd067bd9f3d91d8de7527eb1db4bd7385b0b73e9b50d",
+        "states.npz": "923a263cb88a4b883f16e0f577a6b8d91f016c23f9143c6b6f5874918927bbdc",
+        "metadata.json": "e0716158a333443e04fda35dc55ac84b1c17af402e3c20e9aac3657bc8554027"
+      }
+    },
+    {
+      "job": "response04_q64_rep2_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep2_ft_retune",
+      "rounds": 40,
+      "gap": 9.47157751846223e-05,
+      "seconds": 2.3384945999714546,
+      "hashes": {
+        "trajectory.csv": "98cb92408e3c587e0fbf0d47c478f58f0c58263cee449264125b958a02fc2058",
+        "states.npz": "7451cac1e277426852a5235523d803e7ec7e430a0dbdfff9e53b4c33c3dc4a94",
+        "metadata.json": "733ce497be6a53810d0099fafc865acf8482c88fb9352006fef78cb0b235fb5e"
+      }
+    },
+    {
+      "job": "response04_q64_rep2_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026295124,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q64_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00011967533893440247,
+      "seconds": 4.2904962000320666,
+      "hashes": {
+        "trajectory.csv": "c4c052b332c85e4ee39d47ba382088f142e272e69c47f0446227d513ed100afb",
+        "states.npz": "364f49b94df95e93698d89ff08b15c1f936dabea82474ccb6e425fb0afbe41ad",
+        "metadata.json": "a9dc50736fc513b4727f6746d443c2e12e8b084b35fa653c37cbf6b2e1db5878"
+      }
+    },
+    {
+      "job": "response01_q256_rep0_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep0_endpoint_reuse",
+      "rounds": 20,
+      "gap": 9.55983158746475e-05,
+      "seconds": 3.172216900042258,
+      "hashes": {
+        "trajectory.csv": "4b2a6238de3d8a1ed6218b89afb48638512c7abe46403ebc17448af80d6f2101",
+        "states.npz": "eba9d0f8c2cad34483717a697309e7c500a7f7c93831a1b779c09b6ec6e2bef8",
+        "metadata.json": "73572e5ce2422896ad65fc95b3e6ebaffdb7f15797be2fe34338252648f62b29"
+      }
+    },
+    {
+      "job": "response01_q1024_rep2_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep2_ft_plain_retune",
+      "rounds": 5,
+      "gap": 9.381677591620168e-05,
+      "seconds": 5.153080499963835,
+      "hashes": {
+        "trajectory.csv": "a07b13f810afd3c5b930457ba5cbb140bd176f17d876ad5debf5e86400c30a31",
+        "states.npz": "7f5d190b3e9fe6c8701b431b01b067578b27024ccdd8aa61265a57ee8b4e2241",
+        "metadata.json": "41edfc2b448e4e764380cdcdaaf183af0c74bbae3a1e9eb82863da37a1d867da"
+      }
+    },
+    {
+      "job": "response04_q1024_rep1_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026195121,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q1024_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0008965430110758137,
+      "seconds": 83.2340895999805,
+      "hashes": {
+        "trajectory.csv": "b2af67c96ba2924f26968771068c93b6ce41718f6bb5f31b780816e2507b7127",
+        "states.npz": "322f1238917b113f1bed381255d06f53496e76bf6087d72cd363c26b6e82c695",
+        "metadata.json": "abf15077d6e7b4804b0c4943864cfa433b0f89420b4aea14f3f468fca96d248e"
+      }
+    },
+    {
+      "job": "response03_q256_rep0_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep0_ft_plain_retune",
+      "rounds": 31,
+      "gap": 8.759927899864478e-05,
+      "seconds": 7.306625699973665,
+      "hashes": {
+        "trajectory.csv": "255341e01b1ce97cac249318161e8c0d4c4a1227dd0fbb26c9e4e8f16d4b2ca4",
+        "states.npz": "8dad8537364794d78cd966d09ec8aba453382eea1f114af7187d92ff02f45447",
+        "metadata.json": "e7d9c850c157ffe71d62e9b02b59b3698a921970906f4efe5ae62f213aba2735"
+      }
+    },
+    {
+      "job": "response02_q1024_rep0_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep0_endpoint_retune",
+      "rounds": 117,
+      "gap": 9.92050252257857e-05,
+      "seconds": 87.44979270000476,
+      "hashes": {
+        "trajectory.csv": "fc18539cb7f455bec7137a120f73b9be4f17df4fbc740764aecd95d910cb98ff",
+        "states.npz": "516d8409743af88cf0f2acb3430c952b088136f9f2e48f38db3243598c764a53",
+        "metadata.json": "ad11e52cc06d50b5d61449d2c93042ef2ca9fc86363f35c078bb864b7fb7842c"
+      }
+    },
+    {
+      "job": "response04_q256_rep0_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026095118,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q256_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00017231943926926917,
+      "seconds": 17.477638700045645,
+      "hashes": {
+        "trajectory.csv": "9b8d14a2106ffa5bc6479936bf7015f7243e57447c4278ad6c30f44fd94e0be6",
+        "states.npz": "f4b201cc9d066c6e2703ea9f643ec6b54a0e5888fe334dcd0651e4c296723bac",
+        "metadata.json": "91d9a08e0a4ff555bf84e785f1471868e9985cc61881cd10c4677bd7cc5d62a3"
+      }
+    },
+    {
+      "job": "response04_q1024_rep2_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep2_endpoint_retune",
+      "rounds": 92,
+      "gap": 9.98129537834628e-05,
+      "seconds": 69.26649129996076,
+      "hashes": {
+        "trajectory.csv": "a76692415da5f541417a6c3574f9e9548a154642d535fe6454a51b93d594c1ef",
+        "states.npz": "692547b953d3d934f005974871a40e157f26571356825c48b6341b6aa6cc4484",
+        "metadata.json": "89bb1e008d93ce6b8c389983c631195ceaf4d3180e6786abd38dff9594a22654"
+      }
+    },
+    {
+      "job": "response01_q256_rep2_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep2_ft_plain_retune",
+      "rounds": 6,
+      "gap": 7.840390650194773e-05,
+      "seconds": 1.4175290000275709,
+      "hashes": {
+        "trajectory.csv": "a7923c61a31544de414877c29ce1968f64483f647ad4930936f5bca404fe16e4",
+        "states.npz": "d6799552967a7460f88fab3280f18a66dd4a168bc980358a3df0d25d864b42fa",
+        "metadata.json": "c1274dff84ce9b702998a381cfe04f771a52974c7f50db1a104382908dfbe752"
+      }
+    },
+    {
+      "job": "response04_q256_rep1_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep1_endpoint_retune",
+      "rounds": 86,
+      "gap": 9.90857546401668e-05,
+      "seconds": 14.802812199981418,
+      "hashes": {
+        "trajectory.csv": "0f04bf1708acc7401fa6c67f845f8c144355733326c42e140c687715274a21fc",
+        "states.npz": "260164fd73bc4897931959c508d5c881e481d2ab462e64fc8d1093b6598aeb53",
+        "metadata.json": "4d3380c4d388c720f2538d9dc7f8f41d97d39fda56fc3dffd445255f27b8338e"
+      }
+    },
+    {
+      "job": "response01_q64_rep2_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep2_ft_plain_retune",
+      "rounds": 7,
+      "gap": 9.312058951062463e-05,
+      "seconds": 0.42837879998842254,
+      "hashes": {
+        "trajectory.csv": "83c198e86bc566da7a0490ea032cc3a5c8f8c4736690df770feffc144fc026eb",
+        "states.npz": "99a1475079e367992021ee75c18030eb928381ada20297a89263eb6c3241d89f",
+        "metadata.json": "0b36ebe38949b0d55e19a804d38d1fe3c600b5c23e36ba4111800f0798d8c1c1"
+      }
+    },
+    {
+      "job": "response03_q1024_rep0_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep0_endpoint_retune",
+      "rounds": 111,
+      "gap": 9.943935550682448e-05,
+      "seconds": 83.36594729998615,
+      "hashes": {
+        "trajectory.csv": "9704001bad57597795fca555f3132220ba1e1c1b49c545da27bb54f7de807eb8",
+        "states.npz": "c1135b586d2c6c1c3520c1ac569785c81e9d9e3612b12dc47f90f0cb6bb637e4",
+        "metadata.json": "d1f072f98b5eaee7136f872055b72f3193c53c95a55f8e17a86563cf9669940f"
+      }
+    },
+    {
+      "job": "response02_q256_rep1_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep1_ft_retune",
+      "rounds": 40,
+      "gap": 9.669966807928797e-05,
+      "seconds": 9.220980999991298,
+      "hashes": {
+        "trajectory.csv": "3cd0a9d68c8ea78b013a1eac77811ab11923f6e4d09c3413247e03f3e434d598",
+        "states.npz": "8b9c27845f29bb3edb7263b859a2944950c9e228ca8b80c9538ea9120691bbf5",
+        "metadata.json": "3da4142866b323d8e5f1d18792e82f5cdf762fa75c7ed72109381d75f6906868"
+      }
+    },
+    {
+      "job": "response02_q1024_rep0_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026093100,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q1024_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0018431835342645436,
+      "seconds": 83.23749720002525,
+      "hashes": {
+        "trajectory.csv": "f207abf1e2323c2c42b132e73fdc9e214306140c04e9249ee2c88d4029e83704",
+        "states.npz": "884c1311db4a3e8249843bbc5a42804fa4b2cc654a9457ca43f601dbe6386067",
+        "metadata.json": "3bc2d67b024974a50052ed61c7f285e526ee8d0aa86c0a08c84f5108934f95a5"
+      }
+    },
+    {
+      "job": "response01_q256_rep2_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep2_ft_retune",
+      "rounds": 5,
+      "gap": 8.57906874349844e-05,
+      "seconds": 1.1830213000066578,
+      "hashes": {
+        "trajectory.csv": "a4d476a289b58a4240cfc1bdc25ea648d3518260aba3dedf463a1fcdbf7b162f",
+        "states.npz": "3cb91943e0c06d97327d93fbc98ff4c7e9af22039c134092951b753807d23f85",
+        "metadata.json": "16de1a222c64e5b502133c022a0dcaaa7a00587b966cc211376fbc9a822155d9"
+      }
+    },
+    {
+      "job": "response02_q64_rep1_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026193103,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q64_rep1_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00035404394458781076,
+      "seconds": 4.386606599960942,
+      "hashes": {
+        "trajectory.csv": "2c0ceccd642463a0fd2d0ad74ff9cfaeb86906e1af63c46ab4b77ff7f09a9948",
+        "states.npz": "320a06d164ef45b8b932757fbf35b9c61bc1271f66f2762f3ebf7603406718c9",
+        "metadata.json": "ccf9645eb37538e01e69d5f3fe53b17d2590a9aa769ca38652111f1ac9e13af1"
+      }
+    },
+    {
+      "job": "response02_q1024_rep0_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep0_ft_retune",
+      "rounds": 43,
+      "gap": 9.519959112396273e-05,
+      "seconds": 44.0998280000058,
+      "hashes": {
+        "trajectory.csv": "5516296e7f1521126c56e20674eb424c7f839ac8e793ff604f7a715256ba069d",
+        "states.npz": "a78a787edb6e10b81a81407d43f373da4177908d54b290af228c18fb3bb0fa70",
+        "metadata.json": "f2c0ad61b56ab69d16f6514ff574d19ce2503ffdd7611e3ae4e3c889289f379c"
+      }
+    },
+    {
+      "job": "response01_q64_rep1_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep1_ft_plain_retune",
+      "rounds": 5,
+      "gap": 8.794214659556856e-05,
+      "seconds": 0.29712519998429343,
+      "hashes": {
+        "trajectory.csv": "d61ff9f9b8b9f116ac76c72af5e7da4f3423340a693eac9b653fefe59273943d",
+        "states.npz": "a098ed832788ad92fa7c99b64b27e7d85654963c714763ff921c57095ce1c9b2",
+        "metadata.json": "11ee059dadec6132f528ba51f239ee99c2ad7f0a92ea382e37588f6e6ba2ee59"
+      }
+    },
+    {
+      "job": "response01_q1024_rep0_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep0_endpoint_retune",
+      "rounds": 11,
+      "gap": 9.182767723161698e-05,
+      "seconds": 8.435523099964485,
+      "hashes": {
+        "trajectory.csv": "a74765fb57d2be8e41669031227e58c1babda4e25ec2b2f675234caa6560d660",
+        "states.npz": "dd0b511b02911b1bfd3d8ef3853e26a43ecf11954a6cbd7cb830655479d84501",
+        "metadata.json": "a9fd94b02ecbd857bba50487370f6943bec33e82277e4e6db11d83be3ba7698d"
+      }
+    },
+    {
+      "job": "response03_q64_rep0_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026094109,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q64_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00014689151447391032,
+      "seconds": 4.2771073000039905,
+      "hashes": {
+        "trajectory.csv": "94f6152642be52010f604b46cd51984cbaaaa1cfd514fd41265732f6a7b83f7a",
+        "states.npz": "0838a5e0ba6c67ae9a88555c8b9bc1cadc078159a9b37f4060356b7917b8bcb3",
+        "metadata.json": "76a1e8626eaa86ffc173faeb43931fa64540d0d19382da611b53de0d48d617a4"
+      }
+    },
+    {
+      "job": "response03_q64_rep1_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep1_ft_retune",
+      "rounds": 41,
+      "gap": 9.72328394460819e-05,
+      "seconds": 2.358255899976939,
+      "hashes": {
+        "trajectory.csv": "1b169c9cb2f66b8a84492ca8983fcac84d6932b7ddbd1e3dc327ea30db63203e",
+        "states.npz": "1ef0bad78a698d37cd982622dcecbba13b3e19fa499f74668b390e3fe7febdbe",
+        "metadata.json": "415a5770ffa30d2c1f938ffae0775724dceadfcb0d490e1e39dd3d30850e990c"
+      }
+    },
+    {
+      "job": "response03_q1024_rep1_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep1_ft_quality",
+      "rounds": 63,
+      "gap": 9.69342267422129e-05,
+      "seconds": 43.22470500000054,
+      "hashes": {
+        "trajectory.csv": "865fb82c7b8b9863873e5c221523478287faf101914d68e9c0961f08283d5df3",
+        "states.npz": "6bc660c7d02e3dbf6fb193ef987802c2c4780daae1d6468622a10405b6ddd635",
+        "metadata.json": "70ff81d445e0e177f1b5e6df322cfd53791c5cecd23eb24f043a68d03ef7cc87"
+      }
+    },
+    {
+      "job": "response03_q256_rep2_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep2_endpoint_retune",
+      "rounds": 99,
+      "gap": 9.665420476720525e-05,
+      "seconds": 16.94238530000439,
+      "hashes": {
+        "trajectory.csv": "0ec8e2adf671a0c6240eaf1468a19073430b55a7035710c53d01987e687d1af4",
+        "states.npz": "09bd05d76b616666c6676372f09bc619fdce7bc70cf6f882cb6f14fcdccd6e10",
+        "metadata.json": "b742cfd7a0bee931e060ed96f17e8645ee9ac235d4e616bfae9b02826cd5318e"
+      }
+    },
+    {
+      "job": "response03_q256_rep0_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026094109,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q256_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0016056152050248173,
+      "seconds": 19.17163159995107,
+      "hashes": {
+        "trajectory.csv": "17aa0185a226d74a25a02c3a4981750c6feba7d3a3e1e422078d6fa5b7aebb2d",
+        "states.npz": "823e60508abe29dac61777c2861497ba43ed34882e8bfced51c313522d57461a",
+        "metadata.json": "e896ad1b51c2eb2805f127f1a39823ebf4de9c2c916a59ac2e5ffa6f4c80f003"
+      }
+    },
+    {
+      "job": "response02_q256_rep0_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep0_ft_plain_retune",
+      "rounds": 36,
+      "gap": 9.437610420045678e-05,
+      "seconds": 8.254101899976376,
+      "hashes": {
+        "trajectory.csv": "d51c0efc0a67faad61f7c4330aa3e4447c310fa8431a8a5286d4b528de9c2fad",
+        "states.npz": "ddc360ec9c4c03f921861d1e7f5b5df9842c93f4397ba2506658ccc9a76f1bb6",
+        "metadata.json": "f86cc77f3a256384b0af3fde1b0355b5f25008d0166cbbba0e910a149636adf7"
+      }
+    },
+    {
+      "job": "response04_q256_rep2_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep2_ft_quality",
+      "rounds": 55,
+      "gap": 9.956496881289675e-05,
+      "seconds": 8.462138600007165,
+      "hashes": {
+        "trajectory.csv": "2d8cac5f376766de2809c652bb971d9ce42be0b00ed365783462eca88d846ad1",
+        "states.npz": "8aee9a126b7bfd774d805e6dc99a053c546a21e660541c2e00d5afaf8ab16ac8",
+        "metadata.json": "76c018451b269518fc8d53afbe3ce9894399f2c3c7af352c99cbf858e980ad86"
+      }
+    },
+    {
+      "job": "response01_q1024_rep1_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep1_rzp_original",
+      "rounds": 28,
+      "gap": 9.760791595920359e-05,
+      "seconds": 19.194747500005178,
+      "hashes": {
+        "trajectory.csv": "1ddd1f3fc0e8883f09098098fcb7250769aafbe980d43549a688e00a2a3cc4a0",
+        "states.npz": "d6a5b7f3955d8badf144aad4178c8ec8bed039391c7a4ceb276f293e4c56da02",
+        "metadata.json": "a361917d182dc8b1676c326e0bd95e0880f0ab023488ccbdec81d963324df075"
+      }
+    },
+    {
+      "job": "response04_q64_rep0_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep0_ft_quality",
+      "rounds": 63,
+      "gap": 9.819528998787208e-05,
+      "seconds": 2.3236551999580115,
+      "hashes": {
+        "trajectory.csv": "2eec08725b4163b2555b0b6670e6e1fa4dc9e164386d76cae6c0b2d075d2f5df",
+        "states.npz": "36d8535bc8e52390d1e1d2076b6ecf4358c46cc45860285926e9986d7c1df794",
+        "metadata.json": "659cefd5793e3e1faf4cafde426a5ec09ae5d53ecbe71dd0a5da340a42ec1e77"
+      }
+    },
+    {
+      "job": "response01_q256_rep1_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep1_ft_plain_retune",
+      "rounds": 5,
+      "gap": 9.445765482039952e-05,
+      "seconds": 1.1762188999564387,
+      "hashes": {
+        "trajectory.csv": "4841c1f4c2b2009c2424f564141bf31d0dcf7ca070244b6491137b86e8dc0c86",
+        "states.npz": "3a0a7ac31fe5071b39f43dcc5c814dfa18562982206da4536fc2e1bf08838e1f",
+        "metadata.json": "11ab71d99540ff0e0e904ef46305ca434d0f970cb684ff7af016b09c66a59e39"
+      }
+    },
+    {
+      "job": "response03_q64_rep2_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep2_ft_plain_retune",
+      "rounds": 40,
+      "gap": 9.183855238844851e-05,
+      "seconds": 2.306853999965824,
+      "hashes": {
+        "trajectory.csv": "0b55cf3840eec79245dd18f400041d28941e0d14bb7fd1ea564dbdd3b496619d",
+        "states.npz": "25ba68687519594b8193b9be5e414690191af0e9cd5f7f9dcb647b15e435814e",
+        "metadata.json": "d980595929cffcc9c45a58067accdbcfc2ab41f42498925e2f44d4d40b558308"
+      }
+    },
+    {
+      "job": "response03_q1024_rep0_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep0_ft_quality",
+      "rounds": 63,
+      "gap": 9.87487940780262e-05,
+      "seconds": 42.685940099996515,
+      "hashes": {
+        "trajectory.csv": "c56023692031e53c877a3865f8cb7643c4bcbdaf43003ac69da02c2baace535c",
+        "states.npz": "57ddd13ecc1cd99aaf3d31653486113c5cc448a96061358c6a4dcccde7450fd9",
+        "metadata.json": "10d015b30815427789ca9c7c2fa473cc5af73fbb96364ee18d5bf37147dbe911"
+      }
+    },
+    {
+      "job": "response02_q64_rep2_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep2_ft_plain_retune",
+      "rounds": 47,
+      "gap": 9.549395830581812e-05,
+      "seconds": 2.7829199000261724,
+      "hashes": {
+        "trajectory.csv": "9f3a6cffe2cde4aced1d961be2898fd2b4f500b50782b59a4154e32aabf56c78",
+        "states.npz": "0ebe1b136789d2018973644c4deaa42e62a0127a4b45893ac0551104bca7d923",
+        "metadata.json": "8585f9f707218ce1d70820e017fceb512747876bd0fdde5010822a6e3ed30c5c"
+      }
+    },
+    {
+      "job": "response04_q1024_rep1_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep1_ft_plain_retune",
+      "rounds": 29,
+      "gap": 9.828576844528258e-05,
+      "seconds": 29.08428200002527,
+      "hashes": {
+        "trajectory.csv": "a19dc82eea3b30efe5ba657dd7013d88798f1a2477ed0cdd295d24a5af8bf4f2",
+        "states.npz": "294d6286bcf52bcd9caac4776a3bf968d340c53ef48b1931da3f2b27c1cb6923",
+        "metadata.json": "7a8dd89dcb140f66c3eb526e0f0b1190c658ccb3e038aad402eb57869338b01d"
+      }
+    },
+    {
+      "job": "response02_q1024_rep1_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep1_ft_quality",
+      "rounds": 72,
+      "gap": 9.621164405699216e-05,
+      "seconds": 48.93754200002877,
+      "hashes": {
+        "trajectory.csv": "0e02bf3d2e32f76810ee9eaaced600c5654219a37334a96fbf56751d7b663f53",
+        "states.npz": "5269a05c06360d9edcc422a9a4f994aecbf8e11eb9197a1d90dc1f0d7a58e18c",
+        "metadata.json": "06db0eea95093f239bb3a33aada1d9ebb748e3bef6339b3e2f962125ac6ca96d"
+      }
+    },
+    {
+      "job": "response03_q1024_rep0_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep0_ft_retune",
+      "rounds": 37,
+      "gap": 9.773491829440998e-05,
+      "seconds": 37.65889239998069,
+      "hashes": {
+        "trajectory.csv": "ee333c561c737d3517429e72e4afbaba9098705934f1f49a47724569e9fa580c",
+        "states.npz": "80ffe7e5efa07b495419deb48e3b32e2c3cd13ec6a8cf0a5f1ef1801e71ac05c",
+        "metadata.json": "3052aea6b8f63dabd786e12a9a76db49fb39fa23219a79c6acc3beaddcf57315"
+      }
+    },
+    {
+      "job": "response01_q256_rep1_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep1_ft_quality",
+      "rounds": 6,
+      "gap": 9.592248481150102e-05,
+      "seconds": 1.0410483999876305,
+      "hashes": {
+        "trajectory.csv": "07a1301e54cd01ee25a6b2c336256bc0c3698b2181dd9672c7ba7a1ec71b48d6",
+        "states.npz": "3888bdb7881a6c5236f26a8142a75af259c194ecaaef5ee7de080f1850c71274",
+        "metadata.json": "3a1c029fd7a849d14bcd8913bf1e86b0fe65a781800d688cbf99bf1dee7c62c5"
+      }
+    },
+    {
+      "job": "response01_q256_rep0_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep0_rzp_original",
+      "rounds": 28,
+      "gap": 9.766599367147522e-05,
+      "seconds": 4.5073453999939375,
+      "hashes": {
+        "trajectory.csv": "159aa0c9d280732db34b32068fb1da10f4c340f7d7f1d652a5e33be15e622a29",
+        "states.npz": "ef2ea50e5388b048beee60e43fa50e166b893a3889b8eff7ab25f2fd3dcb1120",
+        "metadata.json": "5128667e5f7dd069bbd0fea16c4de78ab428682a3acfa061c63482730abae540"
+      }
+    },
+    {
+      "job": "response02_q1024_rep2_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep2_ft_retune",
+      "rounds": 42,
+      "gap": 9.74646793727801e-05,
+      "seconds": 43.451436000003014,
+      "hashes": {
+        "trajectory.csv": "60e7bc936ae3f0ca76f5064e17de73fdc45dbe4fa2e5bdae778a9ed8899c0e36",
+        "states.npz": "8a6476946114c00fc79493d40ba072dd1a32da59cd29325f50bffe7c226fb7e6",
+        "metadata.json": "7d0fd37b0ae9004fb19c5cfa4af8022d2de971f05baf72043640ac863841a7e5"
+      }
+    },
+    {
+      "job": "response02_q64_rep2_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q64_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.0018720372067889618,
+      "seconds": 4.744615499977954,
+      "hashes": {
+        "trajectory.csv": "62169896c08ae94b255b6ed5b44154dbd1ea3e7f43348803fb035bc8a1f55916",
+        "states.npz": "c3e0e379aecb3519a42b51dff4eefb6c8ab17f48be2002c3e3a61dad4f9cc3a1",
+        "metadata.json": "b56b22bee50f179ace6a54aac2bf3d93f47796089d767fa4a646d693cefcdf67"
+      }
+    },
+    {
+      "job": "response02_q1024_rep0_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep0_ft_quality",
+      "rounds": 72,
+      "gap": 9.752371573061043e-05,
+      "seconds": 49.377410000015516,
+      "hashes": {
+        "trajectory.csv": "1a8c06357090429b26af1d3f993b65b98b90eac9c605ec5db5760e0f4e52d538",
+        "states.npz": "7814001ca93d46bef6e5d95613caf51755222e80e042b7d4791a20588d5a071f",
+        "metadata.json": "e08f01f2d20faf4225d28311e20e43d263881fea308d33614c73ae755d84cee4"
+      }
+    },
+    {
+      "job": "response03_q64_rep1_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep1_endpoint_reuse",
+      "rounds": 111,
+      "gap": 9.990956658010893e-05,
+      "seconds": 3.965856399969198,
+      "hashes": {
+        "trajectory.csv": "c2d77904a3a1709e59265869725b03361c783300c3e814ebaa762ff2cea9c04f",
+        "states.npz": "5c1f562e1eaee2604662d3024ccb7698040ecda184e08eb863774e19c0597c70",
+        "metadata.json": "6714189dbb3a785524ec6b8d642697112b32d69b2cad204cc30d7b5309834425"
+      }
+    },
+    {
+      "job": "response01_q64_rep1_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep1_endpoint_reuse",
+      "rounds": 12,
+      "gap": 9.752659173870028e-05,
+      "seconds": 0.42606930003967136,
+      "hashes": {
+        "trajectory.csv": "d41be05624ef911a5aca056c17c4ab8e5f2f424754bb5e60133b58645dd1b091",
+        "states.npz": "3812ab2eb501d28ffbe3dd7e9afcffce4cc809f01af681dd338aa567f0d349d0",
+        "metadata.json": "17c949c786c12d6f3aae3a97465ceaa7128453aa775559179cd6e9a09075ff22"
+      }
+    },
+    {
+      "job": "response01_q256_rep0_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep0_endpoint_retune",
+      "rounds": 15,
+      "gap": 9.621782846542813e-05,
+      "seconds": 2.6478941999957897,
+      "hashes": {
+        "trajectory.csv": "9eafcd60579c2131a3757e760bdae421f6ec805c6266a9ad232e3172e04721db",
+        "states.npz": "b76994b91984403fae70fe492cbceb051bdeb0dc82f31933a03a3652817cdc17",
+        "metadata.json": "95e000f91675e522b02ee617eba625344d60f5ad5b1d8f56561ea2f4f8ecee4f"
+      }
+    },
+    {
+      "job": "response01_q1024_rep0_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep0_ft_retune",
+      "rounds": 5,
+      "gap": 7.931156289919355e-05,
+      "seconds": 5.054016300011426,
+      "hashes": {
+        "trajectory.csv": "fe50833d0a637e9c7ccbcafda13f219b9b03ec20da8fee1a73ca71e9d7d3b425",
+        "states.npz": "d95443d48f0535379c3f0c39886a44f99c714c82ed7615bbbdcdd19bf32ec127",
+        "metadata.json": "f8271905cc0611074a1dff4902cf0af3397d395b9f9f509c883b689d06ffd352"
+      }
+    },
+    {
+      "job": "response01_q64_rep2_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep2_endpoint_reuse",
+      "rounds": 13,
+      "gap": 9.55120053494186e-05,
+      "seconds": 0.5045398999936879,
+      "hashes": {
+        "trajectory.csv": "268f1677509d70b2faa0e5133139415970f2b16ad3e3d25c380ceb810dbb77d4",
+        "states.npz": "4fc7fd4da75eb806112b1b90305b0015b5c8efb67d20267f72f0c162fb84b645",
+        "metadata.json": "99e3982b548c16d5403bb210f74a6ef5cfa4971021bb342247f047dacf78cf89"
+      }
+    },
+    {
+      "job": "response02_q64_rep1_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep1_ft_quality",
+      "rounds": 68,
+      "gap": 9.811446213621511e-05,
+      "seconds": 2.588316900015343,
+      "hashes": {
+        "trajectory.csv": "d37d69666edb170c2738ade2982a9050a980d398195b322e51546232153040a6",
+        "states.npz": "7db5a8d4251e82a1abad87fdea742c26757f0be5191cd6e1cb08eb8e369b84ca",
+        "metadata.json": "8255187d4a92a3cad620f57056a33daebf1f8ba2c781cd996d92f59cdf609d72"
+      }
+    },
+    {
+      "job": "response02_q64_rep0_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep0_endpoint_retune",
+      "rounds": 118,
+      "gap": 9.962162146759321e-05,
+      "seconds": 4.962282199994661,
+      "hashes": {
+        "trajectory.csv": "dec913cfcbb0ae3706bc206e9b15303ee4224cf23d668abb9622cddc72260abe",
+        "states.npz": "04e5fd2250b5a67d64dd8186fa6659be90d489a2f3e73126660f2443ed138b14",
+        "metadata.json": "07738c2316d2f09c4e97c97b4e02999d3162fe5b0ae1da34722640d14bcb04a9"
+      }
+    },
+    {
+      "job": "response03_q256_rep1_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep1_endpoint_retune",
+      "rounds": 82,
+      "gap": 9.741748979580413e-05,
+      "seconds": 13.997877599962521,
+      "hashes": {
+        "trajectory.csv": "d881415bc08af1d09e8377f2f755d8681a77a21cde3f762855f0dc0c2ecb38ec",
+        "states.npz": "6fdeac82a848ef6d7f327f1f0aecde3f081282283972492e6eed4814cca5be46",
+        "metadata.json": "daa884e957b9943d6dd8e232f84370719727d0f16175c194ce1524ec8310dfcb"
+      }
+    },
+    {
+      "job": "response04_q256_rep0_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep0_ft_quality",
+      "rounds": 61,
+      "gap": 9.838337672287713e-05,
+      "seconds": 9.425244499987457,
+      "hashes": {
+        "trajectory.csv": "5d9b77da355f2918bdbde7db185021bcbcdd1604ecab78ff3b8e61e36d332898",
+        "states.npz": "8c73d958118c7ce7786a1596f19d78e239348032879517dcdf65c69842e3accb",
+        "metadata.json": "19c9fbbe313bd1e0c0043154b4abc33e4de7c24d05d17faafb49663f148a1c4d"
+      }
+    },
+    {
+      "job": "response04_q1024_rep1_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep1_ft_quality",
+      "rounds": 60,
+      "gap": 9.607671695489069e-05,
+      "seconds": 40.86161690001609,
+      "hashes": {
+        "trajectory.csv": "9ee77ded5948a4d198c9f55026f0836908319176baf98e1ba7d7d4c5c37d02a5",
+        "states.npz": "5efd54546ab957bc7bea4352289ee88ce240ac9e3ad7e1a72006fd6453dd9d44",
+        "metadata.json": "faa4fe9a612171b20e79bc4d710e2beecebeff40cfd578cfd0d912881f806314"
+      }
+    },
+    {
+      "job": "response01_q256_rep0_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep0_ft_plain_retune",
+      "rounds": 5,
+      "gap": 9.246141215309847e-05,
+      "seconds": 1.1979511000099592,
+      "hashes": {
+        "trajectory.csv": "60cc1e2b193696b0300d3e34600903427cfe7b022eff43764b9c30d58c514d7e",
+        "states.npz": "26c9f209ace64aba2389585bde52c371dd73ad893282f9fed92dfcef9b645dfc",
+        "metadata.json": "d160eb2ab18d9200400721ad3e99bac2ebe0cb04bfb5ee343473576e9dc51efa"
+      }
+    },
+    {
+      "job": "response04_q1024_rep0_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep0_endpoint_retune",
+      "rounds": 100,
+      "gap": 9.973226246550189e-05,
+      "seconds": 75.49504110001726,
+      "hashes": {
+        "trajectory.csv": "5c57f98f72fe1f3a3f7b0c8cb2f5ca1650a715c3c09f5a02445f3c5e18c6673a",
+        "states.npz": "06a22918c6248b50b50e4cebf59dd34829772d993b1f5d69560b5bca3c481a94",
+        "metadata.json": "9fdd5bf5d6e35949a786ef3bb0bfd797b8802c16d61378e6220db149b72a8d2c"
+      }
+    },
+    {
+      "job": "response04_q64_rep1_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep1_ft_retune",
+      "rounds": 40,
+      "gap": 9.423396515795172e-05,
+      "seconds": 2.3219652000116184,
+      "hashes": {
+        "trajectory.csv": "b4e1539409dd34cacbb11b58974afc2d16330485ab2b2a076752a1bc7884a768",
+        "states.npz": "66e13e3acc9f5beb791493428770173583c9cbcaa255f8ad820c68e041bd919d",
+        "metadata.json": "8ace37402100558c89f5c2c08c84fd8f42e054a2193baf7feee080b3b2157dd9"
+      }
+    },
+    {
+      "job": "response01_q64_rep1_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep1_endpoint_retune",
+      "rounds": 11,
+      "gap": 8.893718978760191e-05,
+      "seconds": 0.4628211000235751,
+      "hashes": {
+        "trajectory.csv": "faa9ca4d70a58cba4f684f894ffefeffa911d024a58e9ed1661b2cb345a393d9",
+        "states.npz": "f9daca8fbbab8d2f7a87ca3d63dcdf269d9c5a8c096f1ded5797359503e81c68",
+        "metadata.json": "528c7deb75a372552f40a17d13fbc51fb8066ee8ebd60cf18a365beeee72ca3c"
+      }
+    },
+    {
+      "job": "response03_q256_rep1_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026194112,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q256_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0015980359557481278,
+      "seconds": 18.89236759999767,
+      "hashes": {
+        "trajectory.csv": "55bbe3c16cae2ebdd76f1382ca70aa7bca0e9b49323822448ea0d82cd701d186",
+        "states.npz": "d23b708c836a4ae03b300ca999fdc22a02ea14b4e1f500168d05162540ef22a7",
+        "metadata.json": "3fb005119fd1924937ae88d0c55276ae4dd9082cb21bccd1ea20369986681901"
+      }
+    },
+    {
+      "job": "response03_q256_rep0_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep0_ft_retune",
+      "rounds": 36,
+      "gap": 9.991043344059422e-05,
+      "seconds": 8.293981799972244,
+      "hashes": {
+        "trajectory.csv": "161208559587813a7da26210eb8cd2c58a9c7f46a8cda41e6e458284df937ee7",
+        "states.npz": "3aec6e8ccbbace55508ebc50011b5e08c69060d5593e3d7e22b333ee997f5fa7",
+        "metadata.json": "689b25e74369f3af05bb8dcfb42b7bab821af49f76d2eaf4ac5f4d92be8e695a"
+      }
+    },
+    {
+      "job": "response01_q256_rep2_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep2_rzp_original",
+      "rounds": 28,
+      "gap": 9.696709484089555e-05,
+      "seconds": 4.387264299963135,
+      "hashes": {
+        "trajectory.csv": "5a1d38fa1909ad533392049fd9568970563913aa5ddbe4ff6233c94c01c68527",
+        "states.npz": "f5685a08cc8f65f63bd3498ee0f5af815d08325346b606df3fbc1c40f238420c",
+        "metadata.json": "8665c84f7dfc8b92cb3baa090bb6eaaba223881a70aec9b38a1d749f379089d9"
+      }
+    },
+    {
+      "job": "response04_q256_rep1_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep1_ft_plain_retune",
+      "rounds": 30,
+      "gap": 9.877959055372598e-05,
+      "seconds": 6.880838500044774,
+      "hashes": {
+        "trajectory.csv": "ef2c7a2e2de7f43fb81cab57747703e1c214c2fd20c1242a3de7728ae3566f89",
+        "states.npz": "4aefcf4585500175a1ea8c7842235d944c2ffc04354b51a331b9749b0ce2218e",
+        "metadata.json": "e44aa2edc577cab7e8745599627aabdf413392aafda92e9e8cce363b20d41b30"
+      }
+    },
+    {
+      "job": "response02_q256_rep1_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026193103,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q256_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0018192472935919506,
+      "seconds": 19.080744799983222,
+      "hashes": {
+        "trajectory.csv": "10e52972c11bd16687480e4b0abbc1077da1cb50a9ae3ebeeee4910bea4847cd",
+        "states.npz": "14484f83bfd0e51139e3d1fa3ea1d6a42654f2702fff5473c36dee7baccbae2d",
+        "metadata.json": "2e659b36275acd66388aac5bba29fd0549f9116d25d4607d0bcad359c3399e6b"
+      }
+    },
+    {
+      "job": "response04_q64_rep2_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep2_endpoint_retune",
+      "rounds": 82,
+      "gap": 9.780303466393408e-05,
+      "seconds": 3.4902106000226922,
+      "hashes": {
+        "trajectory.csv": "bae7b32447b94adcef806ab4a0ee5dbef8ed9af93161e1cfbba4a40426ee0125",
+        "states.npz": "ce763b0f04446358fbf9666d49d39b085e3f54485fac730e5a599de49eedb656",
+        "metadata.json": "91f34d5c4d359b5a1d01d1f0f863a09d6dc9cf7e933de2eecf244dc6a6dfa3f1"
+      }
+    },
+    {
+      "job": "response02_q256_rep1_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep1_ft_plain_retune",
+      "rounds": 35,
+      "gap": 9.035585715052074e-05,
+      "seconds": 8.106166399957146,
+      "hashes": {
+        "trajectory.csv": "169f13cdbfcc44ba1647b37ee25741e0980e32bf64d0a05093385a3adc649ca9",
+        "states.npz": "cee8855a845d3529ae2aa5df56ad8edc7ab06ecc7a1cf5c6d9c8c8afb879352b",
+        "metadata.json": "4396a4fb2786d3e7957eabea1a47be3175bc836aedd27b57e5feb5c08a93a16a"
+      }
+    },
+    {
+      "job": "response01_q1024_rep2_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep2_ft_quality",
+      "rounds": 6,
+      "gap": 9.485660102506738e-05,
+      "seconds": 4.493002699979115,
+      "hashes": {
+        "trajectory.csv": "264fe50fb7e7aa950bb25fd16a93d01df5b95a9c1625a11803364f1f764a6418",
+        "states.npz": "74846de0a6fdb32e0843e1d47aba6702d75f20fdaaab0d28013496d837152a18",
+        "metadata.json": "ccef423167db6ef6a416579329cb6418e3ff5ca74c8e2571edc0b1ca29ab6094"
+      }
+    },
+    {
+      "job": "response02_q64_rep1_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep1_ft_plain_retune",
+      "rounds": 53,
+      "gap": 9.769635800537995e-05,
+      "seconds": 3.105365699972026,
+      "hashes": {
+        "trajectory.csv": "f04df1010cd3585ddcc1b31b9aa829cf39b222e1c2619264694bf223556b3a76",
+        "states.npz": "19c43e27630dad6eaaa8196dc215a9098006a86e45e5ea18f7df954bc2a7be3b",
+        "metadata.json": "fdd549115cf023b77cc1a1d5b74b04735f5ca85243be24b3b02da0d4583fc20b"
+      }
+    },
+    {
+      "job": "response01_q256_rep1_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep1_ft_retune",
+      "rounds": 5,
+      "gap": 8.443765167503634e-05,
+      "seconds": 1.1704721999703906,
+      "hashes": {
+        "trajectory.csv": "d2aa3fa8cf415550bcd40e9df725c0461a32be7e56b6d62f52b345b40cac0c22",
+        "states.npz": "6ab720566d81b7c6d743e8cce12c9fc4b0521e6a5cca69959ef90912307f0523",
+        "metadata.json": "aa930f07e493afca64574af8530aea04748893a83beb53e5dc2cd37603ce3005"
+      }
+    },
+    {
+      "job": "response04_q64_rep0_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep0_ft_retune",
+      "rounds": 41,
+      "gap": 9.607813645301514e-05,
+      "seconds": 2.3923880999791436,
+      "hashes": {
+        "trajectory.csv": "829d449dd4d40339657c97e89fb137923a24dbf71445566320c7e119a6864d5d",
+        "states.npz": "124456cbb6eb79ae59f8533319900e413fce44c0eff8ef4db34ce19d47202062",
+        "metadata.json": "6c18abe378ac32474f244ffbcc23ea4355eac6f7d9ae620fd8d6a7e1db47db5a"
+      }
+    },
+    {
+      "job": "response02_q256_rep1_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep1_ft_quality",
+      "rounds": 68,
+      "gap": 9.604510669483246e-05,
+      "seconds": 10.73583249998046,
+      "hashes": {
+        "trajectory.csv": "deee082ac2e7bf37fc32797a3c7061fefdf4c9aa273042131a72873d1c09d8ff",
+        "states.npz": "d0d5f1cb3fa9cee6376e78bc6583b3e1625ccaf6dc79b6d0813b39291ebe2fce",
+        "metadata.json": "2a919e4b9022b10b165b438525d88bba5c99fb038b0e97af7d7bf17349cb36bf"
+      }
+    },
+    {
+      "job": "response02_q64_rep0_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep0_ft_plain_retune",
+      "rounds": 54,
+      "gap": 9.598244660088041e-05,
+      "seconds": 3.2481180999893695,
+      "hashes": {
+        "trajectory.csv": "5767c8ec8ae6aa65ed6121434aeda028b2fa59c9bb521ecba29182530de2fef6",
+        "states.npz": "d5b00d630d8dbeac9a50110efd5f59e64e04e26b3f49b4addf1e034b78603e66",
+        "metadata.json": "b237650cf85b855110a42075ddcdfe2c550f7e9b5e6f2ad53f5859902ea51f49"
+      }
+    },
+    {
+      "job": "response04_q64_rep1_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026195121,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q64_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0009231133177545397,
+      "seconds": 4.75942469999427,
+      "hashes": {
+        "trajectory.csv": "cb4551358628357756f48555896977b76afa7d78c815ab5d816556c822a19989",
+        "states.npz": "ecb6cbb3575844d8265d283ea5aa7e1f05d52168d7fcb629ab274c5945b2234a",
+        "metadata.json": "2354b902ba2587354d3aec463d42b6ef8011b072b643dfafec82f32ba88f4f32"
+      }
+    },
+    {
+      "job": "response02_q64_rep2_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep2_ft_retune",
+      "rounds": 48,
+      "gap": 9.911501320441848e-05,
+      "seconds": 2.8484263000427745,
+      "hashes": {
+        "trajectory.csv": "58d2bebe25570c3aff75c5a76c709eb436487a5e569899a5a623032d8026df48",
+        "states.npz": "ae440b73a6ae90477a32251b52732c8d992852eec7f33a593a554b05fdcc4dfd",
+        "metadata.json": "6cde538718fc7e05409f3402b486c5ae2fa4564e19404a00d9568f9d21a3727e"
+      }
+    },
+    {
+      "job": "response03_q64_rep0_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep0_endpoint_retune",
+      "rounds": 91,
+      "gap": 9.848231024414916e-05,
+      "seconds": 3.962716799986083,
+      "hashes": {
+        "trajectory.csv": "82c707d014f758bedafbbb38ec7001f819996338b953d10261be86fd8a425be8",
+        "states.npz": "98280c27e8ff935b9e783abad207ea0087949ade375384552f696d8298ea16a3",
+        "metadata.json": "870d15b779bdcefa3608be3ece3a8633bd860d4d1fc24ee12c8598ca7a033b35"
+      }
+    },
+    {
+      "job": "response03_q256_rep1_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026194112,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q256_rep1_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00011961485093753834,
+      "seconds": 17.577201500011142,
+      "hashes": {
+        "trajectory.csv": "d413cc956ac63da2e472d32563f7ec3b67670680700384a7d372d945710f1526",
+        "states.npz": "1ff14ddc64d6e0a471090fde0952fb0ac82d433a0dae981b77cd8f80c816fef8",
+        "metadata.json": "8912f8760c71d37ad93eb208824a4da059f57a4c2cf8eb23bbdd14aa3d722a1c"
+      }
+    },
+    {
+      "job": "response02_q64_rep1_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep1_ft_retune",
+      "rounds": 54,
+      "gap": 9.908629467740436e-05,
+      "seconds": 3.1268943999893963,
+      "hashes": {
+        "trajectory.csv": "827532598868b7c13fcb112a08337d7a69b1d3b1a9ffe4c7cd7fc52c6e43ca7c",
+        "states.npz": "49d71d2098d7d9316d2761c2dff9e24860c8fb89d2f0ae170924bb0fe650e203",
+        "metadata.json": "e92b0cd87b9194bb2666d8520430ac66790afcd0ea657698223311fa5bf43189"
+      }
+    },
+    {
+      "job": "response04_q1024_rep2_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep2_ft_plain_retune",
+      "rounds": 29,
+      "gap": 9.959355015632233e-05,
+      "seconds": 29.211611399950925,
+      "hashes": {
+        "trajectory.csv": "0bc6fbb4748eaee50f0fb1c28050ac22783b4ddec28a0cb948ce4515f0612a99",
+        "states.npz": "7297011e14a3b33e2b367fcdc80f939650ad3c67b616f11ab4b504174dea625d",
+        "metadata.json": "3b7ad4083e2772f72e3b898cc4cf6df8ffcde380e3de0485461a9677d9255701"
+      }
+    },
+    {
+      "job": "response01_q256_rep0_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep0_ft_retune",
+      "rounds": 4,
+      "gap": 9.92724023388815e-05,
+      "seconds": 0.9251042000250891,
+      "hashes": {
+        "trajectory.csv": "49a8b68151de566f82c287717c54208df80418dcfa642d73ba057ba6d457b968",
+        "states.npz": "37ff343c815fe10b9865412a60f99c606b3eb220f489f8fee77d4cb415d6b68c",
+        "metadata.json": "a69660f48afd6b141278637052b30359f04aab47d20878f0d10d116201dc1bf8"
+      }
+    },
+    {
+      "job": "response04_q256_rep2_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026295124,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q256_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00013391198276539178,
+      "seconds": 17.379259400011506,
+      "hashes": {
+        "trajectory.csv": "026e7c4d8445d2ec1ba4b22d9097a11520781d972a0c378d3c625e09ef847161",
+        "states.npz": "2992cd2896d596f54c5fdf18ce8914a4066682458956ec0a2ce04b770d8beea2",
+        "metadata.json": "0778492afa725a631fa895874632186c58cf30e04901989926b863a51e8a1737"
+      }
+    },
+    {
+      "job": "response02_q1024_rep1_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026193103,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q1024_rep1_endpoint_retune",
+      "rounds": 120,
+      "gap": 0.00010562739754246376,
+      "seconds": 89.95154239999829,
+      "hashes": {
+        "trajectory.csv": "885025dd65735c6e37d416f1ac3a7a6e08894db1ad5be9137ecb0bebc073896f",
+        "states.npz": "e23e5345a65ff73cb31f3b760390cb35620f6393c694e1e7b1c722e698e5a418",
+        "metadata.json": "b187d4c39158f060492e5f8fa25e6b0fa643899dbfb9e088ff942c2bb3c3fc50"
+      }
+    },
+    {
+      "job": "response02_q256_rep0_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026093100,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q256_rep0_endpoint_retune",
+      "rounds": 120,
+      "gap": 0.0001222620715552286,
+      "seconds": 20.67080329998862,
+      "hashes": {
+        "trajectory.csv": "bad0016b8d8a78c2dfe82922ded7dfe7e765dd5cd343b092156ac6ae4004e02e",
+        "states.npz": "e953ab665f138ab7a9b062e104415b0a436c562ad08954f15045fda3355c5a52",
+        "metadata.json": "78d48a730b182b7b8bdcb48f60b13f909659499857db8ef06e60e9f1f8112213"
+      }
+    },
+    {
+      "job": "response01_q256_rep1_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep1_endpoint_reuse",
+      "rounds": 13,
+      "gap": 9.633418260486981e-05,
+      "seconds": 1.9925644000177272,
+      "hashes": {
+        "trajectory.csv": "ce428aac24be24890337e1232d37dc3728fca1a20f502a4eac22240770f92356",
+        "states.npz": "41c3991656f3709e593aef968fe7f902f77475d13dc42c807dc65742c51662af",
+        "metadata.json": "437e88dcd1b9d682ea86c9c0989ff102394ea0d26ee9ff313417ebeee81e4a84"
+      }
+    },
+    {
+      "job": "response03_q256_rep1_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep1_ft_retune",
+      "rounds": 39,
+      "gap": 9.236928454624408e-05,
+      "seconds": 9.48843470000429,
+      "hashes": {
+        "trajectory.csv": "2adbb72f220699a41d9f4398e14a4f0b96d2993a9880ca380506de347376932e",
+        "states.npz": "5180329fe9683bfb15f51dbc6fb2215c05ed0779ea2d5a1905f8f7dd7b313385",
+        "metadata.json": "dbdb0fe92e098179b82e884ae0f52f2cd7783f3b85291bbcd305058774033238"
+      }
+    },
+    {
+      "job": "response02_q1024_rep0_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep0_ft_plain_retune",
+      "rounds": 36,
+      "gap": 9.06973144850875e-05,
+      "seconds": 36.83693240000866,
+      "hashes": {
+        "trajectory.csv": "efef2d5f31cfb7c1a5c4290d6afd6314b12d6921a71cb09a59ae5bfee2eeccf2",
+        "states.npz": "e82aede57b4911585f3d4dca83d442ffd9aef2b80503e82324fbc2ee23907ad1",
+        "metadata.json": "39e7bbcf0c8c741588be9b85ac0d4b4aa1e517860464b3b78ed41ca839348cd7"
+      }
+    },
+    {
+      "job": "response03_q64_rep1_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026194112,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q64_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0015517871700498269,
+      "seconds": 4.616620299988426,
+      "hashes": {
+        "trajectory.csv": "a49abae55c93f87ce5a9401d0ada008e5e1a24838946fa925abe9b7f0f9f219f",
+        "states.npz": "500307e3d16bf7d4b9c4e7ffcff1ab43236d96d22c4ee6d000ac3ddfa78ed897",
+        "metadata.json": "b317dc8c1945da3f5b21e31d5510b5a530c4849600947bf4ace7491e0d96eeb5"
+      }
+    },
+    {
+      "job": "response03_q1024_rep2_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep2_endpoint_retune",
+      "rounds": 103,
+      "gap": 9.778403532416743e-05,
+      "seconds": 77.33727429999271,
+      "hashes": {
+        "trajectory.csv": "d5a51fa7d4a81cbf81814259645125bf57a856b76a07ec5c01ddc5a511933e17",
+        "states.npz": "db4434f91b77fcd84d897df54c4b96fb296d191e7c95ec2d4a0ff8935a82f396",
+        "metadata.json": "c886c2e85a256f2e65a56ca990972cb3f2ac49b5e38e187600a9e895ca81a46a"
+      }
+    },
+    {
+      "job": "response02_q64_rep2_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q64_rep2_endpoint_retune",
+      "rounds": 120,
+      "gap": 0.0001224304370042698,
+      "seconds": 5.050350500037894,
+      "hashes": {
+        "trajectory.csv": "50ce119b27bdd06621b64f6cefeefe85b096146ed1ccfef6cfdb9956918d2de4",
+        "states.npz": "36ebda9563513eaedb9440988c781635d75a806ff8b2b05d1c1d12f558c1b3c0",
+        "metadata.json": "a54952d98df9f28e9057d9b661f045dea64f28553d797fb3c67733247a693853"
+      }
+    },
+    {
+      "job": "response02_q256_rep2_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep2_ft_retune",
+      "rounds": 44,
+      "gap": 9.511068289444072e-05,
+      "seconds": 10.297496600018349,
+      "hashes": {
+        "trajectory.csv": "3da2d74daf0c031f837ae12a86a0236f7158e9a89fd620c15b4e7347dd096b23",
+        "states.npz": "296f040e143a81e1d4a6df38bc405fdc4d2d7f22e986c5602010830cc1e0d48a",
+        "metadata.json": "6e6638b87af3058167ba7c68ce632948f4f8cd199f6a225f0ccfab36834076e7"
+      }
+    },
+    {
+      "job": "response01_q1024_rep2_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep2_rzp_original",
+      "rounds": 28,
+      "gap": 9.7671161625017e-05,
+      "seconds": 19.51201599999331,
+      "hashes": {
+        "trajectory.csv": "78567950e9d46a0d12b8b778c2e02bf3f663e9938103248e6661c32fad1b4b56",
+        "states.npz": "3d9fffcf17d69d11c000627e896f667351843def04b49a3ff7bb61a742624e19",
+        "metadata.json": "6aff2627e6dfa235992822e8963b0aade0e7724674dadaff8abdf1a3ec8aea0e"
+      }
+    },
+    {
+      "job": "response02_q256_rep2_ft_quality",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026293106,
+      "status": "converged",
+      "directory": "runs/response02_q256_rep2_ft_quality",
+      "rounds": 73,
+      "gap": 9.684479974788262e-05,
+      "seconds": 11.13632079999661,
+      "hashes": {
+        "trajectory.csv": "acd053ea25d695e394ba42c38936614ee8629ca6f9f2ba8afbe30ce23ccf4f5b",
+        "states.npz": "fd9265601bb59b39a400a171a94fa7445854da0b1153c5559bb63322874cfcee",
+        "metadata.json": "a5a06bdaa2f94fd66701bc69c5b6fcc4d953ae4cfc09418c10947754e591a31e"
+      }
+    },
+    {
+      "job": "response04_q1024_rep1_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep1_ft_retune",
+      "rounds": 36,
+      "gap": 9.878060722688099e-05,
+      "seconds": 36.30501400004141,
+      "hashes": {
+        "trajectory.csv": "ad5174fb7710601dedcd7c09bcd962cdced3635c65be2d78b9157359350fd889",
+        "states.npz": "b2713656633081331ddfa4a14e30e2a76250c389dd617d3821aff261754fa525",
+        "metadata.json": "e98f2ed5a5d63e88a6b2e0e670017a6d6feb296a1d1a4d57154b29bc84cba33d"
+      }
+    },
+    {
+      "job": "response02_q1024_rep2_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q1024_rep2_endpoint_retune",
+      "rounds": 120,
+      "gap": 0.00011083110002236356,
+      "seconds": 90.82620640000096,
+      "hashes": {
+        "trajectory.csv": "e0fa1972d7d3bb43838d31b85e8f193278004170d249e0c4bbfe49c4fc4e67aa",
+        "states.npz": "4c4ae80c6b48912fa65013c75be7bb5daa769ee5fdcad23348f73103e9999037",
+        "metadata.json": "6ad8a02c3ca7ef31c765618335b1a91861577cd598b9ec941ebf692bff12b691"
+      }
+    },
+    {
+      "job": "response04_q0_rep0_lbfgs_native",
+      "response": 4,
+      "target": "Starch",
+      "q": 0,
+      "rep": 0,
+      "arm": "lbfgs_native",
+      "seed": 2026095118,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q0_rep0_lbfgs_native",
+      "rounds": 120,
+      "gap": 0.04300823847680843,
+      "seconds": 0.031874600041192025,
+      "hashes": {
+        "trajectory.csv": "f1db1918f066ffeddb943ab67dbada71f0430d4d2f3767ade21df093b7f6d03a",
+        "states.npz": "3e79e2c558729e89e24e8ec704d97e451d888bb14adbb7341d0f6cb9b634b8d8",
+        "metadata.json": "82d97dde20a92497c70cb5692c4dd9483ff758ac7359e06bce95c18a7926e0b2"
+      }
+    },
+    {
+      "job": "response04_q64_rep0_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026095118,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q64_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0008710442144720666,
+      "seconds": 4.47358750004787,
+      "hashes": {
+        "trajectory.csv": "aafe06844f01ab16f537750f71aa7d0977d5c5312a99e0e47f1d3267fd5b0e90",
+        "states.npz": "d9026a2263aabde1eede4889032df61fd6689bbdb7a8d49f16c1914db9f7fe81",
+        "metadata.json": "0d65a4ae9a03075012d0ea58af7424f220ee4662d53ecbdd9fe9f587f621d1f6"
+      }
+    },
+    {
+      "job": "response03_q256_rep0_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026094109,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q256_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.0001426262519497904,
+      "seconds": 17.513303100015037,
+      "hashes": {
+        "trajectory.csv": "165c201ab39d7f44d2369a2bb86c2a10fd374c0f2b867e862384753154f0e411",
+        "states.npz": "34d1e8d43b81e711c6de97a3d720b96a91d90e7c82c38a7fd9d06753212ee0e5",
+        "metadata.json": "28f1ca37760d5c36dc9b1a8e980169b7c2d8220c4ce69d29df461872734f6d25"
+      }
+    },
+    {
+      "job": "response03_q1024_rep0_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep0_ft_plain_retune",
+      "rounds": 28,
+      "gap": 9.590774949638401e-05,
+      "seconds": 27.711858800030313,
+      "hashes": {
+        "trajectory.csv": "436e563002833d23eafb9e77bbd5f39326c8a455fc21c7b29e327d9852a3121c",
+        "states.npz": "bad728431ba8cccac70ed27e332d29aba9dcf382851c530f6a6a796551ba7680",
+        "metadata.json": "000c1e4e4611c832c63af362bf0a2e124a1700f4880782f02477e572f5f8c0dc"
+      }
+    },
+    {
+      "job": "response04_q1024_rep0_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep0_ft_quality",
+      "rounds": 64,
+      "gap": 9.802626142451825e-05,
+      "seconds": 42.85442829999374,
+      "hashes": {
+        "trajectory.csv": "e00f9bcdc62993efd401591b5effcfbeab24046a429f3d0ead5d73c588de86a1",
+        "states.npz": "b56d9855792823e89f86cd87044b5e8290f0d4a6f78d9960bb79ee3459af90d1",
+        "metadata.json": "a65348f4d47612df2640f4c75e804c1d5c23f7f180985b8863ef2a814e624cb2"
+      }
+    },
+    {
+      "job": "response01_q1024_rep1_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep1_endpoint_retune",
+      "rounds": 11,
+      "gap": 9.641367203017867e-05,
+      "seconds": 8.117926600039937,
+      "hashes": {
+        "trajectory.csv": "8ea577a1bf5cff4e47e74981c30e41b7cfeede893e08f680cd9663ece3cab27d",
+        "states.npz": "a033d25fc40abec3b2e07fe647f3cb9d7257060c30e50454b25e0d5f4eaca08e",
+        "metadata.json": "b2207f7b9af08e88b194176707108f9c77b008316347011b350138eb3ce46442"
+      }
+    },
+    {
+      "job": "response04_q64_rep1_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep1_endpoint_reuse",
+      "rounds": 120,
+      "gap": 9.854440005814306e-05,
+      "seconds": 4.147616399975959,
+      "hashes": {
+        "trajectory.csv": "0b361144f7f931116171fa952f415252e851e854e19582dbf7023f9ac3af1de6",
+        "states.npz": "36079296e0aad3b892ef592800468b906c012d077aff188570cf455f74a67514",
+        "metadata.json": "2598e8271eb8cfd10343f01b11b1ce5cc63d6c9f9d7dda3a28364fe6bca37afd"
+      }
+    },
+    {
+      "job": "response03_q64_rep2_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep2_endpoint_retune",
+      "rounds": 93,
+      "gap": 9.92166816689394e-05,
+      "seconds": 3.7943499999819323,
+      "hashes": {
+        "trajectory.csv": "565688477e7e1ef738a615c46cbbcb28fb0f66a766997e39b7c2b74cbefd34ce",
+        "states.npz": "f7a07891b6996d109bd1e785e5d2c2e31ca0e77fe3f332bdbb57a0a55d70c9ed",
+        "metadata.json": "017ad2041c8b406d65397f40628adc4098b27d2d507e04778325d7f5b73c996d"
+      }
+    },
+    {
+      "job": "response04_q1024_rep0_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026095118,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q1024_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0009005827123057761,
+      "seconds": 81.7148642000393,
+      "hashes": {
+        "trajectory.csv": "8eb8a76db6c70472f62c78c7b267d4a5d92a17fb0a50c960a64dfb5520d5b8c9",
+        "states.npz": "efb92fc2d96f4bb32722e90085d03c58b816de214ef3a043a9655dc524cee1c3",
+        "metadata.json": "a58199a1ba6a3d3f2837a8a6936313296db85dd2c22ceabfb36614ecfa0a371f"
+      }
+    },
+    {
+      "job": "response04_q64_rep1_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep1_ft_quality",
+      "rounds": 56,
+      "gap": 9.831236127237676e-05,
+      "seconds": 2.1875266999704763,
+      "hashes": {
+        "trajectory.csv": "3262c8f878b70b040a310f04b2f136afe07714d1b17b87e43c9ab182e6ed2310",
+        "states.npz": "3e67eab81605fdbedbe7394842a60dc1a92f51fab808c21e6716e93b147a707c",
+        "metadata.json": "450a4e1ddabb318b77d092ffc09a660ccd3196ccd2f8b0bd71f537ff8c440a8f"
+      }
+    },
+    {
+      "job": "response01_q256_rep2_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep2_ft_quality",
+      "rounds": 7,
+      "gap": 8.726747884406328e-05,
+      "seconds": 1.2584561000112444,
+      "hashes": {
+        "trajectory.csv": "3691c8c95a3e7bc059438ec3dd7010f93ea708a0299ba7e26973ce307d454294",
+        "states.npz": "a400408881e1a80ebe729400b03d67451de6f5996a7fcb831575c84daee15a89",
+        "metadata.json": "3e7e6684e1a65e62d469b9204cee97192e4b2290dbfd1098a059f611d5eb476f"
+      }
+    },
+    {
+      "job": "response04_q1024_rep2_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026295124,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q1024_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.00090069700780342,
+      "seconds": 82.2958845999674,
+      "hashes": {
+        "trajectory.csv": "b24078dfdbdc23ddb170f6494d5f38c182fe131a2b6301ce8e887f237a4ed3e2",
+        "states.npz": "fcef53763aaec7823c5ac22e20b8c273d4f04faf9f23e335a9fdfc6b169abd58",
+        "metadata.json": "6da89d19b759f876c3cd0e41bf7bc460baa34ff6a6fd39a5bf753f0fbbc3c324"
+      }
+    },
+    {
+      "job": "response04_q256_rep0_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026095118,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q256_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0009086670640191643,
+      "seconds": 19.66337600001134,
+      "hashes": {
+        "trajectory.csv": "423ffff9a5174dc881ccbc3ed3a55e1f175e47c52476ce9abeaa777b9d26c23e",
+        "states.npz": "59e7747fdfa9ef78e83c017b8010f8db8fbb1b41321b50ea1e9b9a924c43bace",
+        "metadata.json": "7fd22e15f6b159e33498006813869a9ce811b1bd673cc3f66572d0cf33ddc335"
+      }
+    },
+    {
+      "job": "response04_q256_rep0_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep0_endpoint_retune",
+      "rounds": 117,
+      "gap": 9.969312073815586e-05,
+      "seconds": 20.69162709999364,
+      "hashes": {
+        "trajectory.csv": "071642d75871b4720d53bfcc2b585ea8d3b99333bc6eaff5f8d539fac2d95378",
+        "states.npz": "4b94692524acce49d5272163a67f5171fd043b940b23646e2e9353196279c65a",
+        "metadata.json": "8f2ad2bd02fffbac4cf463e8806c396fa7477f2f89432b631d32a1bddbd258c9"
+      }
+    },
+    {
+      "job": "response01_q64_rep1_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep1_ft_retune",
+      "rounds": 5,
+      "gap": 8.557337859185723e-05,
+      "seconds": 0.29399080004077405,
+      "hashes": {
+        "trajectory.csv": "d1b16633449dc8fa250082b1d5c3fba9605a91255b3b3394b2969c034a799001",
+        "states.npz": "21e320654b3e4d28db4b214c5efc818165afd51a8056487d133cf60ce9cd097a",
+        "metadata.json": "12b3bbbccbfcfa3d4dbde1e92293e9a4e077154e5fedc1fefd1fca2c3b99258b"
+      }
+    },
+    {
+      "job": "response01_q64_rep1_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep1_rzp_original",
+      "rounds": 24,
+      "gap": 9.93836559454563e-05,
+      "seconds": 0.9799832999706268,
+      "hashes": {
+        "trajectory.csv": "8c3e90022a7cfeedc2f8420cce04c5383c7259cd4396304e70e00a85bddbce8b",
+        "states.npz": "7e727cc751da119b8e957d12e87b10998067a2dbee959601adcc1f18da35976c",
+        "metadata.json": "f476bec9f5e9c10a6c07478ccf3ac2edebd82249a24bc785dd9d2fcc3b608b1d"
+      }
+    },
+    {
+      "job": "response01_q1024_rep0_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep0_endpoint_reuse",
+      "rounds": 13,
+      "gap": 9.935107896930689e-05,
+      "seconds": 8.99766140000429,
+      "hashes": {
+        "trajectory.csv": "ca997f3c22b0f7f5b3981cb6b6bdeba21c1a32221f1f14265663a04d3fc341a1",
+        "states.npz": "e7ef900e94352bcebc5668f4f73f9b8e3972ac4ee3074193737a0ca69b84f49d",
+        "metadata.json": "a3b553b1a523a938ddef184e38beadd26c232d3a8fc2a6a95110ee0a0044c9a9"
+      }
+    },
+    {
+      "job": "response01_q64_rep0_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep0_ft_plain_retune",
+      "rounds": 6,
+      "gap": 9.929929456803618e-05,
+      "seconds": 0.37336100003449246,
+      "hashes": {
+        "trajectory.csv": "de3707278258a5f7e2e5f3758a514b87778ca1f50543c9de44b71286d736672b",
+        "states.npz": "1d5bd89df8ba1cd720a8a36ccc11a927eda9fc3dba8c06b127eaaeaa2e9811fd",
+        "metadata.json": "f4bd4b3ef67b72d6cc38ba9e2e7b666e5ce62fd751c941e29ab86616f87ad703"
+      }
+    },
+    {
+      "job": "response01_q1024_rep2_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep2_endpoint_retune",
+      "rounds": 15,
+      "gap": 9.525193284493892e-05,
+      "seconds": 11.619749199948274,
+      "hashes": {
+        "trajectory.csv": "19f9f9b32977c6231b17b766955b31c52e58baf03b4f17b499710a545a7fc387",
+        "states.npz": "29bf11accd41a35e353c7f2a426b0e9340a705aac0a04fde4e3f47d13142aa5b",
+        "metadata.json": "3c0788e7915bc75595fc482435d0f7248355dc0587698b3a003321914d0895bf"
+      }
+    },
+    {
+      "job": "response01_q64_rep0_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep0_ft_quality",
+      "rounds": 10,
+      "gap": 9.933194343198732e-05,
+      "seconds": 0.41534090001368895,
+      "hashes": {
+        "trajectory.csv": "01c8d7b08f80d1c56888d5af9516bfe55eee012c997722a47fb6dff41a5a72ce",
+        "states.npz": "c1ed6d0c9fc9ae0a32dcbd0a0753a53d3226112e7f2a9b810a17122f6d9fd03b",
+        "metadata.json": "9fdcb354ba9450e2170792964c151c40bf2119da996ab62e13dbfe400a7b41f2"
+      }
+    },
+    {
+      "job": "response01_q256_rep2_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep2_endpoint_retune",
+      "rounds": 10,
+      "gap": 9.71688603753452e-05,
+      "seconds": 1.7902487000101246,
+      "hashes": {
+        "trajectory.csv": "33255a5e4ab76027bc63fb17c015fbf2fbc21e8e6444144f14b8e1d6bf4c4e2e",
+        "states.npz": "806f29d139956fa357be78856cf7b7a0eaba9de1c8a41c4c9d214dc4985f27dc",
+        "metadata.json": "8c9f5a6e2b09a78af52058213d15e1cf21b520bc68cacd80dde340d62377f580"
+      }
+    },
+    {
+      "job": "response03_q1024_rep2_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep2_ft_plain_retune",
+      "rounds": 30,
+      "gap": 8.737273969389196e-05,
+      "seconds": 31.057041099993512,
+      "hashes": {
+        "trajectory.csv": "eb09445cdd41ce0d96a048dc85b880c858278dd7d3c92ec54ef6694de3d33f7a",
+        "states.npz": "9ce65f99b5a04aad78dc2ecd769de6ac97b986d623c6e12ec2bb6e846f043ec0",
+        "metadata.json": "b562f8aacc17815482ba14acf24c7a86f805ee7339ea66c0b33ed9883ac31183"
+      }
+    },
+    {
+      "job": "response04_q256_rep2_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep2_ft_retune",
+      "rounds": 37,
+      "gap": 9.188157257845267e-05,
+      "seconds": 8.641845100035425,
+      "hashes": {
+        "trajectory.csv": "1c73b074213ea7ab869c5d44a63873cf3f33696d13c674c428ceaa42091f191c",
+        "states.npz": "7c9008f4c28d2223401b42fc7d539f1b0a515db469aba8a2d4bd9c3592151b27",
+        "metadata.json": "d7f1517268b4a1b82e697ef8294e830926f42bcb6f2df3a6665e3834c12fb9e9"
+      }
+    },
+    {
+      "job": "response03_q256_rep2_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep2_ft_plain_retune",
+      "rounds": 34,
+      "gap": 9.739278423615737e-05,
+      "seconds": 7.955903000023682,
+      "hashes": {
+        "trajectory.csv": "9b726786d5e6540c50a9991ad375da33f39278960e1c84d40049c8caaf66bf36",
+        "states.npz": "9c43b0bbf84cb41f9070a868175d204d586ccbe30638d425bf8d297b581608f2",
+        "metadata.json": "ca1f3fc245b48db4026f6b41c8093738ee02507b739088c2cbcce537d02dcb93"
+      }
+    },
+    {
+      "job": "response04_q64_rep0_endpoint_reuse",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026095118,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q64_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00010975103158548049,
+      "seconds": 4.20701640000334,
+      "hashes": {
+        "trajectory.csv": "3064980c24f2714d6da04b621d1bce1055e0898d994139e23ff9987208c8bda6",
+        "states.npz": "be3473d2ca62820fe7095668da1ce0b53d3d0de5884c1642567d2bae1ebc348e",
+        "metadata.json": "21bc35c4db50d517ab053630530291a491c4bee6081bbf1ab2d536ecea31c88c"
+      }
+    },
+    {
+      "job": "response03_q1024_rep1_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep1_ft_plain_retune",
+      "rounds": 30,
+      "gap": 9.785413370234165e-05,
+      "seconds": 29.958504099980928,
+      "hashes": {
+        "trajectory.csv": "7a26b31595400a5fa06bf9c7ee6235f73c3baab8608ad3d1c40a70d7690a669c",
+        "states.npz": "f05c46543c8a582b09b5afcdff092d51bda475213877534f883122a787e2c884",
+        "metadata.json": "1d701613296ad689987c37eed5f856617630147f118d72680ef9e630f5ca7483"
+      }
+    },
+    {
+      "job": "response04_q64_rep0_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep0_endpoint_retune",
+      "rounds": 89,
+      "gap": 9.937738536087317e-05,
+      "seconds": 3.6988259999779984,
+      "hashes": {
+        "trajectory.csv": "34fc5fd44a7cbc3f7c3b22030e24e77362af2bf59f26b0e5fa1409cc925c6551",
+        "states.npz": "de38d3e4e396304c47443762e3d606f9b686538748c2f49735973c880ab68ab6",
+        "metadata.json": "39fbba3efba5648678b7a1aff70ed7be708cb5e9019ff4d791c4ab6904cb404c"
+      }
+    },
+    {
+      "job": "response01_q1024_rep1_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_retune",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep1_ft_retune",
+      "rounds": 5,
+      "gap": 7.95209376462285e-05,
+      "seconds": 4.939203999994788,
+      "hashes": {
+        "trajectory.csv": "2ee8e7ef539804191f1771f61e098ae3bac03e191490090a422180b136a6d28b",
+        "states.npz": "7bb253c7b9796b840c70684a6146c6bf9697fe65e85ffaff746a1c908c55803b",
+        "metadata.json": "1caaaedd8086cfddc57930327af9b1a1cde9864435935c687080b6ab0108ee72"
+      }
+    },
+    {
+      "job": "response03_q1024_rep1_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 1,
+      "arm": "endpoint_reuse",
+      "seed": 2026194112,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q1024_rep1_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00010913027076523436,
+      "seconds": 77.63702289998764,
+      "hashes": {
+        "trajectory.csv": "d22a92d9a0e2b0b928d5e8e58262cf039efda578b184961ae552ce6d3aab5c13",
+        "states.npz": "5e3fe5a86575c3546b9d0fc07961f328fa371b586775a75a7643e31dd834a650",
+        "metadata.json": "731c4a7c0e430857b1885ab08382743bc9ea1b27cc08b078b7c66a731401f1af"
+      }
+    },
+    {
+      "job": "response04_q64_rep0_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep0_ft_plain_retune",
+      "rounds": 47,
+      "gap": 9.744925078240834e-05,
+      "seconds": 2.6874179000151344,
+      "hashes": {
+        "trajectory.csv": "fcb58537060411bafd5699d3004880c22bf3d57a8d480d18ed2c1926dea5c8b2",
+        "states.npz": "0637ff682d73958186a4285954f85528c7c0488e6724f47e9aa4446ec24bfd48",
+        "metadata.json": "a7a81432c31072468aa43a272194d6d3207e290348501770be8da393fbe0410b"
+      }
+    },
+    {
+      "job": "response02_q1024_rep1_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026193103,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q1024_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0018250847546824821,
+      "seconds": 82.97995819995413,
+      "hashes": {
+        "trajectory.csv": "2bfdaab99d5f1b4b4bd7dfb58e8d37267772f666940676d2ca42b0d3ee38ee3c",
+        "states.npz": "3fd952b3a1688d1e3899c8c8ba4cd534cd5e14431de9f2dd4bdb89489b646dc6",
+        "metadata.json": "5cf8b5f1b43b56100635c076ea41922677df7f4fb8ff732158517f4e928d8ff1"
+      }
+    },
+    {
+      "job": "response01_q1024_rep2_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep2_endpoint_reuse",
+      "rounds": 17,
+      "gap": 9.732971650097505e-05,
+      "seconds": 11.169686199980788,
+      "hashes": {
+        "trajectory.csv": "0a15439689464337f86c0e606fd81ed0bf9ef1e3aedbdc6223dd633ffad445f9",
+        "states.npz": "6025429929df4b6b0f986df1e98ce17ae79c1b6590cb32fbddc3374e208bf3aa",
+        "metadata.json": "d18e57ad0d87a6e0fa0449d050bef49d9bed378503e4581cc092d1d12fae2e60"
+      }
+    },
+    {
+      "job": "response02_q64_rep2_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q64_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00025688094501629045,
+      "seconds": 4.254819999972824,
+      "hashes": {
+        "trajectory.csv": "b1f76ef9638580bf30217f4bce762619419d4a408bfa82bc0cad0cc337b531db",
+        "states.npz": "747e40292fa0760f1828caf185f98b931eed198b31cfd69b0b88c5ad17f831b4",
+        "metadata.json": "d3179e7443e793ddd45a342122fc3f73d67ec93f63ea96841ece26eb3e299767"
+      }
+    },
+    {
+      "job": "response01_q256_rep2_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep2_endpoint_reuse",
+      "rounds": 12,
+      "gap": 9.371584680874721e-05,
+      "seconds": 1.860864499991294,
+      "hashes": {
+        "trajectory.csv": "cacad631c752038f2435ba9f58bf25baff4f6e98a878ed7f65a9073e24302f0d",
+        "states.npz": "5c330c0a59734767636f4d922a4b561a131fb88942daa2f29d6898148e0dd048",
+        "metadata.json": "3555d245af82a1a7000ada2981677bd7304287f49fe43e4c6f9accf7c2cf01de"
+      }
+    },
+    {
+      "job": "response01_q1024_rep0_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep0_rzp_original",
+      "rounds": 28,
+      "gap": 9.839532495196931e-05,
+      "seconds": 19.269246000039857,
+      "hashes": {
+        "trajectory.csv": "6567bc278a2192a43787c380ecf3c6d3b7bdbd9e28a71b150c0a38490fb541b1",
+        "states.npz": "a0b8fe47b848d81c5fc8541112fc5d09a9115b12602cea5bed81ce351a8131a9",
+        "metadata.json": "f8bd4ab304ccd8888a1d937aa751fbcfefccb1a6769b1c270cf5e1d746fcbbb5"
+      }
+    },
+    {
+      "job": "response02_q256_rep0_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026093100,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q256_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0018496189242797095,
+      "seconds": 18.574688900029287,
+      "hashes": {
+        "trajectory.csv": "98064a7f310f4b36a7a960fb2b01dd85c711b7bc56b7074b1aac81f9bae02812",
+        "states.npz": "03c38bc72a995da148f79ff240699067424a0bd27d098243182ffc48f5c2e64e",
+        "metadata.json": "66a975f4305664d2bbe5e966fe7f2d0e55f99a8c5dff8b4d2270b884c5670ede"
+      }
+    },
+    {
+      "job": "response03_q1024_rep1_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026194112,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q1024_rep1_rzp_original",
+      "rounds": 120,
+      "gap": 0.0015743893494684423,
+      "seconds": 81.84171109995805,
+      "hashes": {
+        "trajectory.csv": "4e1483fb2de722a4c0ebba8bac3af6ae6fa5aeed23d326041e4d09d332f5f53e",
+        "states.npz": "b36d2ff4b7262bacda24a23af399318b30bfbc12d62bb0b6cc9f8a911143fcfc",
+        "metadata.json": "057a893b6074b2b201fb6d122718efd8cd6f3377cfc041b2b868469274a24635"
+      }
+    },
+    {
+      "job": "response03_q256_rep1_ft_plain_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep1_ft_plain_retune",
+      "rounds": 32,
+      "gap": 8.878717893786962e-05,
+      "seconds": 7.692654500016943,
+      "hashes": {
+        "trajectory.csv": "c804ff68cb35b2740eb6afa09b653771f62efbd695f8b0f4440179c04bb4ebba",
+        "states.npz": "1407ba3dedc51a044f61f532c5d165175337b97363a7e726b5be42e5c4038cd4",
+        "metadata.json": "9da04551dccb1e74c5e4f48be9300e23347a439cd35a4be3be9f92ca8d30da24"
+      }
+    },
+    {
+      "job": "response02_q64_rep0_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026093100,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q64_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.0003035559521794756,
+      "seconds": 4.500130100001115,
+      "hashes": {
+        "trajectory.csv": "f0093a89cbdf70c903bdc5dd46bc05ba9633fa83e50eda3ed7b2629b843a3333",
+        "states.npz": "bbc984482c1ee6fc16fd939d95ba886100153b0f7fa746a5b223b5524cc2ae9e",
+        "metadata.json": "cd89c2c75c69747df79a84f07144b43599fa6cc77d1444e4f4f8e1ff03edfb0a"
+      }
+    },
+    {
+      "job": "response04_q256_rep0_ft_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q256_rep0_ft_retune",
+      "rounds": 40,
+      "gap": 9.423826920309336e-05,
+      "seconds": 9.833713300002273,
+      "hashes": {
+        "trajectory.csv": "b2cf97445069b3e5a8db5b025d412ffa9afb860cd74cfe3b254a189ff4d483be",
+        "states.npz": "73aaaad9c4bc7590cf814360f01e2edd4f2cb8bd341ff48927fcdc583cd5a21f",
+        "metadata.json": "2a92c4f5ff4883beeb883324273a21a4d07f0da24866710d6e3ddc252119bef8"
+      }
+    },
+    {
+      "job": "response03_q256_rep1_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 1,
+      "arm": "ft_quality",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep1_ft_quality",
+      "rounds": 62,
+      "gap": 9.680555405125186e-05,
+      "seconds": 10.80311169999186,
+      "hashes": {
+        "trajectory.csv": "e73f2ffcda10380502849296be5f4e0ae68be17d8742ed025a96e3647585fa4b",
+        "states.npz": "f59c2afb40bb903acd4392ab95a3586e6691edb5f7fc6b84daa71ed4147bdb48",
+        "metadata.json": "6f0961d238d1bd57bb2fe15eabe8ccb109c67f631aca094b31da39f941861b31"
+      }
+    },
+    {
+      "job": "response01_q64_rep0_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep0_rzp_original",
+      "rounds": 31,
+      "gap": 9.954266614205157e-05,
+      "seconds": 1.2453687000088394,
+      "hashes": {
+        "trajectory.csv": "f4ba9e9e4b1f1afdf8e181d0720b241dfdd867dbc05c95dba28537f9094235dd",
+        "states.npz": "39fa423e859ccf9d08279eafc4fef761777c576248a3f145ac99156b12f1eea7",
+        "metadata.json": "b465e4c92c3ab55952b29bf842a9a63a21050a3dd7b5b15aca54404fe0df5b28"
+      }
+    },
+    {
+      "job": "response03_q64_rep2_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026294115,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q64_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.0001702527667594857,
+      "seconds": 4.877698900003452,
+      "hashes": {
+        "trajectory.csv": "3548d8be89b5e3b73a811feeb1e2951d953ac687810b810a47f94ebd291a746b",
+        "states.npz": "57f9ed3d0997226bf9852dda5780f24ef9e50ff9eeacbe6678e47c022f9f71a6",
+        "metadata.json": "658ba742b57dca2d8489149b224ad0bab74ca50f60c93a3ccaad1d5abe52f229"
+      }
+    },
+    {
+      "job": "response04_q64_rep2_ft_quality",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep2_ft_quality",
+      "rounds": 55,
+      "gap": 9.841691042707715e-05,
+      "seconds": 2.0179576000082307,
+      "hashes": {
+        "trajectory.csv": "866f5330a5aeafdaedef11f2a3563308d7147adfbe0e3f43623e6b5d92160a32",
+        "states.npz": "294e9229f6bedbf83d450e8732d0bdc6803d41232dc696c42b141f2cd5966af1",
+        "metadata.json": "90859a730f1a65560b2b0d9f37c895e167515c93fb1b70e6b32fde9467b72059"
+      }
+    },
+    {
+      "job": "response03_q64_rep2_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_retune",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep2_ft_retune",
+      "rounds": 40,
+      "gap": 9.413199444928626e-05,
+      "seconds": 2.3991306999814697,
+      "hashes": {
+        "trajectory.csv": "53a5a14def09fd173e25fe612ef95066176edd99c636e9c28bea21ed0e741c8c",
+        "states.npz": "4cb942f0e94fbd0fecd0bf109fc89da13a39c724088ab8257785088e1b37858c",
+        "metadata.json": "864dd94ec8d04eb244abd94a198b78fca8a663ed34f56ace3407c04b12acb514"
+      }
+    },
+    {
+      "job": "response04_q1024_rep0_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026095118,
+      "status": "converged",
+      "directory": "runs/response04_q1024_rep0_ft_plain_retune",
+      "rounds": 29,
+      "gap": 8.951928567475555e-05,
+      "seconds": 32.06823219999205,
+      "hashes": {
+        "trajectory.csv": "e7bbea1c405a9649b7deb7af783df5cd08df88570a9f575764d34ca53a1553b0",
+        "states.npz": "9eddf8aa9292984482449811ce35e49de514e723feb0db3d2c3e623285616a28",
+        "metadata.json": "b3d062a02f3c00540bb4409f4feae5ff629cc51458fe89a23cc4c70d96614625"
+      }
+    },
+    {
+      "job": "response01_q256_rep0_ft_quality",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep0_ft_quality",
+      "rounds": 9,
+      "gap": 8.917127517061316e-05,
+      "seconds": 1.8310182999703102,
+      "hashes": {
+        "trajectory.csv": "ee9151851d3853f096e19e24100176428e1a0cf2d12bdf2efb09d88b6356c0d2",
+        "states.npz": "73b890eb68197915e28abdb389755d35960b6df45c81ca62e5b741f6b9e5cc6f",
+        "metadata.json": "5a6d412cef5008b8a4fd5ba68d6212f633e12dff934ac714900eefffa2ffb335"
+      }
+    },
+    {
+      "job": "response02_q64_rep1_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep1_endpoint_retune",
+      "rounds": 115,
+      "gap": 9.894087545046685e-05,
+      "seconds": 5.625813999969978,
+      "hashes": {
+        "trajectory.csv": "5e17e43e53f9dd00830e51898ee7440c6571615b77d65fe373327980e29fdba4",
+        "states.npz": "a49dbe6d73a2b85788e3ed2cd3c96f5a0a1ebb6ef0da6a1d9293659f6f6a7a6b",
+        "metadata.json": "cfc0b19d2613992e813883aeb7897dbf0c9a2cdfabc6399db9d23cac9063eb48"
+      }
+    },
+    {
+      "job": "response04_q64_rep1_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep1_ft_plain_retune",
+      "rounds": 42,
+      "gap": 9.643812586514956e-05,
+      "seconds": 2.5848609999520704,
+      "hashes": {
+        "trajectory.csv": "4d196435c3357cf31bd595293a2e1335b9a22eb8b02a2a5dfe2d3c6b9ac98381",
+        "states.npz": "51835a062bd88ba1dae166f73dc186dc339acb65734154070d556e3a5e776cab",
+        "metadata.json": "bb29eb37004fef9a0fe67e46d7b053833835f4a336c630e8c377f74342133d56"
+      }
+    },
+    {
+      "job": "response01_q64_rep0_endpoint_reuse",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep0_endpoint_reuse",
+      "rounds": 15,
+      "gap": 9.755409033607869e-05,
+      "seconds": 0.5561743000289425,
+      "hashes": {
+        "trajectory.csv": "5203a3ec1d5188728b336d02da182c0aaa97f4e8d67a1226ac9d24ffd923ea0a",
+        "states.npz": "a83c323c2375324c997bec34daa5d1670e84572a08f3cf9de90668ab44a92c32",
+        "metadata.json": "ce5dc3afc1c39a50c2bf54616074ae6bd37e0d3d1b4e2f7f7ff1a5101be95e2e"
+      }
+    },
+    {
+      "job": "response03_q1024_rep1_endpoint_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026194112,
+      "status": "converged",
+      "directory": "runs/response03_q1024_rep1_endpoint_retune",
+      "rounds": 103,
+      "gap": 9.854040966821163e-05,
+      "seconds": 80.93601080001099,
+      "hashes": {
+        "trajectory.csv": "e2b8caabcf6f8e120e4c6be6f44d047df2a1316752ed1dd8a0c166528bca8491",
+        "states.npz": "5f789e49c16006a1ca831ebdea092e3b04a655b7c066003d55e86da102326f18",
+        "metadata.json": "5cb160e055b874107b6ec86856423dc6a63f050c8538049b1402d039d3993d83"
+      }
+    },
+    {
+      "job": "response03_q64_rep0_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_quality",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep0_ft_quality",
+      "rounds": 59,
+      "gap": 9.787403683486023e-05,
+      "seconds": 2.0691750000114553,
+      "hashes": {
+        "trajectory.csv": "8b8e57dbdf323380a7a7dde9a65b878abd4fe06e2b27f0b0f9954ea9619ed696",
+        "states.npz": "42f6d60875038d32676236120a99876511fbac331f273d3c9d25a5fe49826af1",
+        "metadata.json": "55d67db51d8aebd947c5801d007eff77f4dadbc43fed13a1b85ff84cbc1ba5fb"
+      }
+    },
+    {
+      "job": "response04_q256_rep2_rzp_original",
+      "response": 4,
+      "target": "Starch",
+      "q": 256,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026295124,
+      "status": "iteration_budget",
+      "directory": "runs/response04_q256_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.0008813731313487235,
+      "seconds": 18.51840479997918,
+      "hashes": {
+        "trajectory.csv": "9db3299bba3b0e3e1644dd2f48710d7de4fb70f5a2137ccb9bed19beeb1298e7",
+        "states.npz": "3ea840803fad44f708090779adb77ca9588e06365956a0092a098e0140695b6b",
+        "metadata.json": "80e38fdbc21da31f403813d54fbd4dfea52da0039d98d582f1ae01e4bf7bc2c0"
+      }
+    },
+    {
+      "job": "response02_q1024_rep0_endpoint_reuse",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 0,
+      "arm": "endpoint_reuse",
+      "seed": 2026093100,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q1024_rep0_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00038801234746066123,
+      "seconds": 80.24447629996575,
+      "hashes": {
+        "trajectory.csv": "25eedc394b852d3af9bfc0e7f65e2ca59f6cb21b86bbd7e82e817523d0804874",
+        "states.npz": "5a5dc98e53e6a7746bd7a469486eae2e6ff55f235f85a2516dc26e5b6a1dac43",
+        "metadata.json": "34fe79c3fae1c725daf46dc33f615eb0d74e3c693a6e6959dba9cccfef0d7fa8"
+      }
+    },
+    {
+      "job": "response02_q256_rep2_endpoint_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 2,
+      "arm": "endpoint_retune",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q256_rep2_endpoint_retune",
+      "rounds": 120,
+      "gap": 0.00010173104774111523,
+      "seconds": 19.919937300030142,
+      "hashes": {
+        "trajectory.csv": "a963aa64af95408fcb37f8289e34f929c7298eea4d4c670ed75b97efa1f941b1",
+        "states.npz": "d313f3de07b568efd41e0533d9f9139bec453f811e347572f0fa86fc5582eab8",
+        "metadata.json": "d7799ad8add3c2a171d2ba4d6ac3c3a0323eda05f32b4bdddf7f8c516148a452"
+      }
+    },
+    {
+      "job": "response01_q0_rep0_lbfgs_native",
+      "response": 1,
+      "target": "Moisture",
+      "q": 0,
+      "rep": 0,
+      "arm": "lbfgs_native",
+      "seed": 2026092091,
+      "status": "iteration_budget",
+      "directory": "runs/response01_q0_rep0_lbfgs_native",
+      "rounds": 120,
+      "gap": 0.0011864732579000483,
+      "seconds": 0.030259400024078786,
+      "hashes": {
+        "trajectory.csv": "168d4fcfd5b0f2ac7d532960fd81221e252a350daf23f8fdad934ca6708f7f7a",
+        "states.npz": "9775b4365c4214a4c29e5d4b231abc4c7fd7978663e591120028a2e6651fa12d",
+        "metadata.json": "a1f7044b9441109d3635b2500947c208b809364b1d894686b3606c7c248cf22a"
+      }
+    },
+    {
+      "job": "response01_q1024_rep0_ft_plain_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 1024,
+      "rep": 0,
+      "arm": "ft_plain_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q1024_rep0_ft_plain_retune",
+      "rounds": 5,
+      "gap": 9.246982014294932e-05,
+      "seconds": 5.021130699955393,
+      "hashes": {
+        "trajectory.csv": "47a5f1458ac17969cabb9c3ba768f58a1aaf09cf5e837acc3db9506dd7af741f",
+        "states.npz": "1df507d106d45699e78a4efcf9cea954e31fb15379abfb22d2e27b8445082e73",
+        "metadata.json": "c33da6e5779a61486b17f0aaa4ef360b8a3c688b8b23dd85a6eb69efb6db4e61"
+      }
+    },
+    {
+      "job": "response04_q64_rep1_endpoint_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 1,
+      "arm": "endpoint_retune",
+      "seed": 2026195121,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep1_endpoint_retune",
+      "rounds": 79,
+      "gap": 9.630067751446186e-05,
+      "seconds": 3.30254409997724,
+      "hashes": {
+        "trajectory.csv": "cbcc5b796e5a4fc3bede02f19c4a1d05c50a0b651c52a4bcc17b3a8e567f1021",
+        "states.npz": "1a0545784984a31593fe09d5a7e4d9c199789857e79b8f91704baf3b329d3f9c",
+        "metadata.json": "26bb80b70075190180a1366ac1012b7c92b74e72079f5ba122fbd08dd5fb7a3e"
+      }
+    },
+    {
+      "job": "response03_q64_rep0_ft_retune",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026094109,
+      "status": "converged",
+      "directory": "runs/response03_q64_rep0_ft_retune",
+      "rounds": 41,
+      "gap": 9.448281312960942e-05,
+      "seconds": 2.3253866000450216,
+      "hashes": {
+        "trajectory.csv": "1b93ac7b4315d84a7627ed2d6b8fd947af81d7b33e11e2a880d32206835bc926",
+        "states.npz": "a60d3513c011287d117ec766e750f0a22fc31536a82d68a1d799c29e147453d2",
+        "metadata.json": "c81d84f186b691abf9b350550fc32aadbd39c14a8b15c26944ababd5b5b0d9a6"
+      }
+    },
+    {
+      "job": "response01_q64_rep0_ft_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep0_ft_retune",
+      "rounds": 5,
+      "gap": 9.373885344832108e-05,
+      "seconds": 0.2965445999871008,
+      "hashes": {
+        "trajectory.csv": "3a5c51eb8b1f79653dce94492a28cd28ab5c05e1d5811933cdc76cef155043e9",
+        "states.npz": "75be99556641b7603042b732c6b0744864d3b919abfd3fde0ef240d5f250c4a8",
+        "metadata.json": "ab712b6a6a188be08cf59b773a35ca395b39eaf2fa90a321b3ec0a0da405e466"
+      }
+    },
+    {
+      "job": "response04_q64_rep2_ft_plain_retune",
+      "response": 4,
+      "target": "Starch",
+      "q": 64,
+      "rep": 2,
+      "arm": "ft_plain_retune",
+      "seed": 2026295124,
+      "status": "converged",
+      "directory": "runs/response04_q64_rep2_ft_plain_retune",
+      "rounds": 38,
+      "gap": 9.490472650356434e-05,
+      "seconds": 2.4126961000147276,
+      "hashes": {
+        "trajectory.csv": "892b72117aa2c8e6711e42ee3fb6e9c435c104ebbc8ad75dbcdd46463c318192",
+        "states.npz": "f0ca2a127d6999cd0944068670e188117e7076bd12338478eabfc65fa882db45",
+        "metadata.json": "c6f58546e2d628c15f14d071d6ca629a0365c160be4a0cd4d25a36b6d9f13aa9"
+      }
+    },
+    {
+      "job": "response03_q256_rep2_ft_quality",
+      "response": 3,
+      "target": "Protein",
+      "q": 256,
+      "rep": 2,
+      "arm": "ft_quality",
+      "seed": 2026294115,
+      "status": "converged",
+      "directory": "runs/response03_q256_rep2_ft_quality",
+      "rounds": 63,
+      "gap": 9.783449233908844e-05,
+      "seconds": 9.834735199983697,
+      "hashes": {
+        "trajectory.csv": "f78e63b18e1746e9ff7ccbeef55539dcbceeab6eb39d061aa74d63cf5cfb9638",
+        "states.npz": "7cfb5ac1d4b1583bdc67cbab116b736ccba323920b91c39e6c23919140ce9cf0",
+        "metadata.json": "06ff24b5ddcd682fe01d5c5bbb42005f02358bf84dd81e8baf959e057a2a3fb3"
+      }
+    },
+    {
+      "job": "response01_q64_rep2_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026292097,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep2_rzp_original",
+      "rounds": 28,
+      "gap": 9.864969232213205e-05,
+      "seconds": 1.0029078999650665,
+      "hashes": {
+        "trajectory.csv": "c99ab1f80001816b9ab15b96ea464aaadc2c6f7c02184b6d380fae25dff759a4",
+        "states.npz": "5cb113cbc1767c3ce9aa861cbdb11bf6e43ff01d1c6182c2f62aea3c867241f4",
+        "metadata.json": "03281e26c256d126dc8ad98ee2eb5b5cc1d6338d0607c8e6b75e36856b6d7fb6"
+      }
+    },
+    {
+      "job": "response03_q64_rep0_rzp_original",
+      "response": 3,
+      "target": "Protein",
+      "q": 64,
+      "rep": 0,
+      "arm": "rzp_original",
+      "seed": 2026094109,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q64_rep0_rzp_original",
+      "rounds": 120,
+      "gap": 0.0015690500586830354,
+      "seconds": 4.831607800035272,
+      "hashes": {
+        "trajectory.csv": "12f104a92232e553fb4d33d0367b9d9fb4ce0fa75f85e7ea19b9fb79d2e523da",
+        "states.npz": "ba0def83aaec3300e79dc533079c2b2b2e6a62478fae12cf22df87a7831a284e",
+        "metadata.json": "f697ff5f4af6bbc4439adf4bcb0388502711a6322d84208ef5b5f59987e058b9"
+      }
+    },
+    {
+      "job": "response02_q64_rep0_ft_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 64,
+      "rep": 0,
+      "arm": "ft_retune",
+      "seed": 2026093100,
+      "status": "converged",
+      "directory": "runs/response02_q64_rep0_ft_retune",
+      "rounds": 50,
+      "gap": 9.517116080477645e-05,
+      "seconds": 3.2999807000160217,
+      "hashes": {
+        "trajectory.csv": "a4ab8ed2e92c8de7d14a4fde51b9192687c474b65fc45c8abcb169fc59c7084e",
+        "states.npz": "3d57924ee952c82d0a0a6850bd4ce763b71a7928c9e28209c9d0f87444c7a652",
+        "metadata.json": "326d182d6aa4481dbacb1edf8f6e8ba9995a03db09b4c666e49532c8392e5923"
+      }
+    },
+    {
+      "job": "response01_q256_rep1_rzp_original",
+      "response": 1,
+      "target": "Moisture",
+      "q": 256,
+      "rep": 1,
+      "arm": "rzp_original",
+      "seed": 2026192094,
+      "status": "converged",
+      "directory": "runs/response01_q256_rep1_rzp_original",
+      "rounds": 27,
+      "gap": 9.913804697583837e-05,
+      "seconds": 4.35244089999469,
+      "hashes": {
+        "trajectory.csv": "3fbc66455c6d47129f4539c21a722a69cb32e77c42b7a8423c21ccf222a2c2ad",
+        "states.npz": "7672bc61716157ca710640513f97001c4e4d72a46ae194a00d2151c58136789e",
+        "metadata.json": "be5a80d2cf51eaeb3c052ae3d833e0ce89ee062dd9733d2a12389d426d5a7ff7"
+      }
+    },
+    {
+      "job": "response01_q64_rep0_endpoint_retune",
+      "response": 1,
+      "target": "Moisture",
+      "q": 64,
+      "rep": 0,
+      "arm": "endpoint_retune",
+      "seed": 2026092091,
+      "status": "converged",
+      "directory": "runs/response01_q64_rep0_endpoint_retune",
+      "rounds": 11,
+      "gap": 9.692584576769073e-05,
+      "seconds": 0.4288323000073433,
+      "hashes": {
+        "trajectory.csv": "9511aa3cda2d229fbb6e6e1fb8a5016aeddeaba5aaf533e1fdb10ac2a88a7522",
+        "states.npz": "1abfd9cf5ec74e6a4d0266ed422114a41218e7f80d126df94a72c9ab6db42bd2",
+        "metadata.json": "e00b686a559a15e95718bf816cf92d02a96b07a511530a0f6bff2683b7045089"
+      }
+    },
+    {
+      "job": "response02_q256_rep2_rzp_original",
+      "response": 2,
+      "target": "Oil",
+      "q": 256,
+      "rep": 2,
+      "arm": "rzp_original",
+      "seed": 2026293106,
+      "status": "iteration_budget",
+      "directory": "runs/response02_q256_rep2_rzp_original",
+      "rounds": 120,
+      "gap": 0.0018562254392620813,
+      "seconds": 17.817416800011415,
+      "hashes": {
+        "trajectory.csv": "ce7b48c090a0b1bc3012be4992c73cf08b28c10131720916d2e8bd98fec0d02a",
+        "states.npz": "06cb833c3a57d0e3974d3438b64eeef76e1ac7d8a56a745c9fa62d5788aa4937",
+        "metadata.json": "7f1c3c4e29d455a460ea0738be237d058bc70205043365932d0ae17a6b51cef8"
+      }
+    },
+    {
+      "job": "response02_q1024_rep1_ft_plain_retune",
+      "response": 2,
+      "target": "Oil",
+      "q": 1024,
+      "rep": 1,
+      "arm": "ft_plain_retune",
+      "seed": 2026193103,
+      "status": "converged",
+      "directory": "runs/response02_q1024_rep1_ft_plain_retune",
+      "rounds": 34,
+      "gap": 8.766502926302212e-05,
+      "seconds": 34.85232130001532,
+      "hashes": {
+        "trajectory.csv": "c7f223aab375c2bcdbc90f4073896a217e0354645482659c6aba9702585ada03",
+        "states.npz": "d844f90f7ead0265561354a8cf4eb0692fd5457da5c4d3111436ecc427a688c3",
+        "metadata.json": "acc3449413e66808736cd52e16a478831775549529afd106ea446f19be2f73b1"
+      }
+    },
+    {
+      "job": "response03_q1024_rep2_endpoint_reuse",
+      "response": 3,
+      "target": "Protein",
+      "q": 1024,
+      "rep": 2,
+      "arm": "endpoint_reuse",
+      "seed": 2026294115,
+      "status": "iteration_budget",
+      "directory": "runs/response03_q1024_rep2_endpoint_reuse",
+      "rounds": 120,
+      "gap": 0.00023760604405062961,
+      "seconds": 108.66906080004992,
+      "hashes": {
+        "trajectory.csv": "06039e5f3f0b6890e30ef52e135b4d2a2b499356963ce94709118b3706f94743",
+        "states.npz": "662bfe409ec8102595a27c1ab16090f7fa34b4cb63fb76a9d6d03545fd28d340",
+        "metadata.json": "0dd6578cb1e9ce81808447e216d1faebbc2b134e73c1ff9b504a3670743d70f4"
+      }
+    }
+  ],
+  "references": {
+    "3": {
+      "value": 5.563766654673039e-06,
+      "gradient_norm": 7.379301095005771e-13,
+      "objective_gap_upper_bound": 2.722704232537668e-17,
+      "solver_success": true,
+      "iterations": 0,
+      "seconds": 0.006585600029211491,
+      "reference_solver": "evaluator-only thin SVD with raw-X gradient certificate"
+    },
+    "2": {
+      "value": 8.206727026360161e-06,
+      "gradient_norm": 1.1531531674981797e-12,
+      "objective_gap_upper_bound": 6.648811138555425e-17,
+      "solver_success": true,
+      "iterations": 0,
+      "seconds": 0.0065956999897025526,
+      "reference_solver": "evaluator-only thin SVD with raw-X gradient certificate"
+    },
+    "1": {
+      "value": 1.370153588099093e-07,
+      "gradient_norm": 4.509884273080241e-13,
+      "objective_gap_upper_bound": 1.0169528078288246e-17,
+      "solver_success": true,
+      "iterations": 0,
+      "seconds": 0.006953899981454015,
+      "reference_solver": "evaluator-only thin SVD with raw-X gradient certificate"
+    },
+    "4": {
+      "value": 3.903580598229565e-06,
+      "gradient_norm": 2.2223200808480602e-14,
+      "objective_gap_upper_bound": 2.4693532708702644e-20,
+      "solver_success": true,
+      "iterations": 0,
+      "seconds": 0.006766900012735277,
+      "reference_solver": "evaluator-only thin SVD with raw-X gradient certificate"
+    }
+  },
+  "prepared_sha256": "8c28f28cbe6f2e2a39377cf72796e7140c7aa1e85b947eb73c381faeb3dab1b4",
+  "environment": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "blas": [
+      {
+        "user_api": "blas",
+        "internal_api": "mkl",
+        "num_threads": 10,
+        "prefix": "mkl_rt",
+        "filepath": "mkl_rt.2.dll",
+        "version": "2023.1-Product",
+        "threading_layer": "intel"
+      }
+    ]
+  },
+  "finished_utc": "2026-09-21T04:08:24.674620+00:00"
+}

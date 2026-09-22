@@ -1,0 +1,125 @@
+{
+  "complete": true,
+  "run_count": 312,
+  "expected_runs": 312,
+  "inputs": [
+    "results/power_law_head_sweep_20260921_a0.5_rep0",
+    "results/power_law_head_sweep_20260921_a0.5_rep1",
+    "results/power_law_head_sweep_20260921_a0.5_rep2",
+    "results/power_law_head_sweep_20260921_a0.6_rep0",
+    "results/power_law_head_sweep_20260921_a0.6_rep1",
+    "results/power_law_head_sweep_20260921_a0.6_rep2",
+    "results/power_law_head_sweep_20260921_a0.75_rep0",
+    "results/power_law_head_sweep_20260921_a0.75_rep1",
+    "results/power_law_head_sweep_20260921_a0.75_rep2",
+    "results/power_law_head_sweep_20260921_a0.9_rep0",
+    "results/power_law_head_sweep_20260921_a0.9_rep1",
+    "results/power_law_head_sweep_20260921_a0.9_rep2"
+  ],
+  "input_manifest_hashes": [
+    "bbca143409866cddb81218353066cb6c88d96d6427439919f5850bdb9d2af50d",
+    "b0f0552ae04388512501fc97d2f86552d4a501f52ffde24786881bff514a3426",
+    "62745d7056bf05cb5692d08621f8ecb71eddc250a6b27121ef264ab7b98a56a0",
+    "44e61b1b8e428e9b9af166d07f70bcc3fbab59f044c4462d417a3908adace2f4",
+    "0d410abd2420e2b1b6e666d1a791030ba8aa09bcc4859f373bcb2c9b5caf4f58",
+    "52e4d10c0915e071285e1a57b25654241a6d2bf6862beb5668ce462957bc1d6d",
+    "2adf1c216ef4f245f5f555db34ca34092a5ff795ff3e858a2270a39aa5ef6afe",
+    "b1c52be29fb5106a1dfb8cfe6d1e2e14fb09c3d90bc61a04c1300825f361d4b2",
+    "9c86ffa1c78d9557360ee142431cca391d703c9a5902556d45fc1a4867de18d3",
+    "bbdd3e79db5fdb98e600fb495b9ccaddb820782b866a839dd196edd58b186848",
+    "754e22673035a5a1f77db443fdf24387b9461a4c64877b9c9c81a4511d734761",
+    "c76fbfe2d7c10ee497b5f70e541b3830f8b363e778e19b7ed0f92dca04e5ded5"
+  ],
+  "audit_sha256": "5bb4330b59f2520feefd504952c045e340f19250c926ffe99b27e414be95ef60",
+  "settings": {
+    "arms": [
+      "ft_retune",
+      "ft_quality",
+      "ft_plain_retune",
+      "endpoint_retune",
+      "endpoint_reuse",
+      "rzp_original",
+      "lbfgs_native"
+    ],
+    "blas_threads": 1,
+    "dimension": 10000,
+    "head": [
+      1.5,
+      1.9792618661593413,
+      2.6116516898883724,
+      3.4460950649911055,
+      4.547149699531195,
+      6.0
+    ],
+    "m": 16,
+    "smoke": false,
+    "sources": [
+      "mixed90",
+      "mixed70"
+    ],
+    "workers": [
+      256,
+      1024
+    ]
+  },
+  "exponents": [
+    0.5,
+    0.6,
+    0.75,
+    0.9
+  ],
+  "generator_sha256": "02f110f8032033385a846be603bb5a709ffbdc6377b44ca2d8db70f223fc7dd9",
+  "registered_statements": {
+    "S1": {
+      "statement": "FT retuned reaches 1e-4 in fewer rounds than the retuned tuned endpoint in every cell",
+      "holds": true,
+      "pairs": 48,
+      "pairs_with_fewer_rounds": 48,
+      "worst_difference": -2.0
+    },
+    "S2": {
+      "statement": "At q=1024 on mixed90, endpoint/FT round ratio does not decrease as a decreases",
+      "holds": false,
+      "ratios_by_exponent": {
+        "0.5": 1.3055555555555556,
+        "0.6": 1.4166666666666667,
+        "0.75": 1.3846153846153846,
+        "0.9": 1.3571428571428572
+      }
+    },
+    "S3": {
+      "statement": "No statement about L-BFGS; rounds reported",
+      "lbfgs_rounds": {
+        "mixed90_a0.5": 10.0,
+        "mixed70_a0.5": 11.0,
+        "mixed90_a0.6": 12.0,
+        "mixed70_a0.6": 13.0,
+        "mixed90_a0.75": 15.0,
+        "mixed70_a0.75": 15.333333333333334,
+        "mixed90_a0.9": 18.666666666666668,
+        "mixed70_a0.9": 19.666666666666668
+      }
+    },
+    "S4": {
+      "statement": "Reuse and uncalibrated arms reported; misses never averaged as hits",
+      "misses": 16
+    }
+  },
+  "output_hashes": {
+    "audit.json": "5bb4330b59f2520feefd504952c045e340f19250c926ffe99b27e414be95ef60",
+    "audit_with_replays.json": "95325d9c06a3578dba596b55a7317f172b37cad9b3c39ac859d84f33b40e090e",
+    "copy_integrity_audit.json": "5bb4330b59f2520feefd504952c045e340f19250c926ffe99b27e414be95ef60",
+    "geometry.csv": "4dddecc00f298cd41d9877826d2b018e70317ae96b61054f5a68dfc6c06b2ce9",
+    "hitting_times.csv": "be29066b32974bf831c711a9c6de4c0ff064a843119303c642741e69a384e339",
+    "paired_differences.csv": "2306baed79fc162c6fac79ded89dd5458de1ea49ed12633b8216f7cf592f62e2",
+    "power_law_head_rounds.tex": "562875323fe689f7544d365076a71e610202a3ea08330a242d0627c8cbfad949",
+    "registered_statements.json": "ba31a5329fa22c196869a5eb0ec11e7f2a8b6818998384733ba8b68b8a32f1a3",
+    "resources.md": "90b7f676812bab94a28a1fe5aef4d53bda83835b901e74a0a2678924a3f12b04",
+    "rounds.md": "4b2c759589e5d1bf39ff110fd5f170ac9586f324c5a443f2986b4e8284a1877b",
+    "source_evolution.csv": "ded76ceebf61a82e6e07c9a5682aecdca51c82636bde79a429602d1039537089",
+    "summary.csv": "338210939fd3cef142f8baed374ac462e9ea229752f69027a97922b79f8e6cc6",
+    "trajectory.csv": "8bc4ccfef8a26debe9cf6c32943cbdbf405b4a38568d9f76bbfb122fe0f81f51",
+    "tuning_summary.csv": "857a967cc235b408e66fb33862abda8f9e25e1037e274810f9589912b18bbef5"
+  },
+  "uncertainty": "Means, sample SD, seed ranges and t intervals over three seeds; not a broad generalization claim."
+}

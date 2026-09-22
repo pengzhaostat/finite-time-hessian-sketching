@@ -1,0 +1,5 @@
+target,proposed_positive_lambda,cv_error_over_zero
+Moisture,1e-08,1.000158351451307
+Oil,1e-08,1.0001906236430012
+Protein,1e-08,1.0000410189324824
+Starch,1e-08,1.0002286401704625

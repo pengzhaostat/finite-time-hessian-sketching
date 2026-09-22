@@ -1,0 +1,5 @@
+tail,gamma,source,mu0,top_tail_level,varpi,reason
+flat,16.0,four,0.1875,0.0625,0.375,varpi above 1/4
+geometric,16.0,four,0.1957887556740674,0.14525602612447852,0.3915775113481348,varpi above 1/4
+power_law,16.0,four,0.1904310242644655,0.201176638424787,0.380862048528931,top tail level above the fold
+power_law,16.0,two,0.1904310242644655,0.201176638424787,0.1904310242644655,top tail level above the fold
