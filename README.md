@@ -8,19 +8,22 @@ protocol.
 
 ## What the method is
 
-Massively parallel Hessian sketching lets each of `q` workers hold only an `m`-row Gaussian sketch
-`S_j` of the Hessian, form `B_j = S_j H S_j^T` with `m` Hessian-vector products, and return a lifted
-approximation of the regularized Newton direction; the server averages the `q` directions.
+Massively parallel Hessian sketching lets each of $q$ workers hold only an $m$-row Gaussian sketch
+$S_j$ of the Hessian, form $B_j = S_j H S_j^{\top}$ with $m$ Hessian-vector products, and return a
+lifted approximation of the regularized Newton direction; the server averages the $q$ directions.
 Averaging removes variance but not the spectral bias of a single sketch, and below the fold
-threshold `m < d_2(lambda)` no stable fixed-shift endpoint `S^T (B + alpha I)^{-1} S g`, for any
-shift, reproduces the mean Newton direction. **Finite-time Hessian sketching (FT)** replaces the
-endpoint by the state of a negatively shifted gradient flow on the sketched quadratic, stopped at a
-finite time `t`:
+threshold $m < d_2(\lambda)$ no stable fixed-shift endpoint $S_j^{\top}(B_j + \alpha I)^{-1} S_j g$,
+for any shift $\alpha$, reproduces the mean Newton direction. **Finite-time Hessian sketching (FT)**
+replaces the endpoint by the state of a negatively shifted gradient flow on the sketched quadratic,
+stopped at a finite time $t$:
 
-    D_j(alpha, t) = S_j^T h_{alpha,t}(B_j) S_j g,      h_{alpha,t}(b) = (1 - exp(-(b + alpha) t)) / (b + alpha),
+$$
+D_j(\alpha, t) = S_j^{\top}\, h_{\alpha,t}(B_j)\, S_j g, \qquad
+h_{\alpha,t}(b) = \frac{1 - e^{-(b+\alpha)t}}{b+\alpha},
+$$
 
 which is positive semidefinite for every real shift and matches distinct head responses that no
-endpoint can match. The server calibrates a common scalar `c_Q` on the local quadratic model,
+endpoint can match. The server calibrates a common scalar $c_Q$ on the local quadratic model,
 selects the shift-time pair by that model, and can reuse a stored pair across rounds.
 
 ## Layout
@@ -129,7 +132,7 @@ campaign manifests.
 - `src/hessian_ft_debiasing/benchmark_v2/methods.py`: sketch workspaces, the finite-time filter,
   the endpoint families, the published RZP rule, the candidate grid, exposure cap, quality-aware
   and safety reuse.
-- `src/hessian_ft_debiasing/benchmark_v2/calibration.py`: the model-based scalar `c_Q`, Armijo
+- `src/hessian_ft_debiasing/benchmark_v2/calibration.py`: the model-based scalar $c_Q$, Armijo
   backtracking and the native L-BFGS wrapper.
 - `src/hessian_ft_debiasing/benchmark_v2/runner.py`: one outer loop with certified relative gaps,
   resource counters and hitting times.
