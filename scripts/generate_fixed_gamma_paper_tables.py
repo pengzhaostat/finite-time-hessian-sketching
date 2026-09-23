@@ -113,7 +113,7 @@ def main() -> None:
         axes[0].plot(DIMS, [w / q for w, q in zip(series[family]["omega"], q_max)], color=color, linestyle=":",
                      linewidth=1.2, label=rf"noise scale $\widehat\omega/q_{{\max}}$, {'FT (matched)' if family == 'ft_theory' else 'stable endpoint'}")
     axes[0].axhline(FLOOR, color="black", linestyle="--", linewidth=.8, label="stable-endpoint envelope floor")
-    axes[0].set_title("(a) head mean-shape loss", loc="left"); axes[0].set_ylabel(r"$\widehat R_\infty$")
+    axes[0].set_title("(a) head mean-direction loss", loc="left"); axes[0].set_ylabel(r"$\widehat R_\infty$")
     axes[1].set_title("(b) head worker variance", loc="left"); axes[1].set_ylabel(r"$\widehat\omega$")
     for (source, label), style in zip(SOURCES[:3], ("-", "--", ":")):
         axes[2].plot(DIMS, source_loss[source]["ft"], color=STYLE["ft"][0], marker="o", markersize=3, linestyle=style)
@@ -228,7 +228,7 @@ def main() -> None:
                      markerfacecolor=ft_color if ok else "white", markeredgewidth=1.)
     axes[0].axhline(FLOOR, color="black", linestyle="--", linewidth=.8)
     axes[0].set_xscale("log", base=2); axes[0].set_yscale("log"); axes[0].set_ylim(6e-7, 6e-2)
-    axes[0].set_xlabel("$d$ ($d/m=16$)"); axes[0].set_title("(a) mean-shape loss against $d$", loc="left")
+    axes[0].set_xlabel("$d$ ($d/m=16$)"); axes[0].set_title("(a) mean-direction loss against $d$", loc="left")
     grid = [10 ** (k / 40) for k in range(-100, 29)]                       # alpha + a_- from 0.003 to 5
     axes[1].plot(grid, [limit_loss(x) for x in grid], color=end_color, linewidth=1.1)
     for d, face in ((1024, "white"), (8192, end_color)):                 # open markers: d = 1024; filled: d = 8192

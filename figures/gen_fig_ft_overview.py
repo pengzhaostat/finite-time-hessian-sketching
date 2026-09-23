@@ -83,7 +83,7 @@ def main() -> None:
     grey_face, grey_edge = "#f1f1f1", "#444444"
     box(ax, .00, .50, .22, .38, ["sketch", r"$B_j=S_jHS_j^\top$"], grey_face, grey_edge)
     box(ax, .265, .50, .27, .38, ["finite-time filter", r"$h_{\alpha,t}(B_j)$"], "#fbe3d4", FT)
-    box(ax, .58, .50, .42, .38, ["lifted direction", r"$D_j=S_j^\top h_{\alpha,t}(B_j)\,S_jg$"],
+    box(ax, .58, .50, .42, .38, ["worker direction", r"$D_j=S_j^\top h_{\alpha,t}(B_j)\,S_jg$"],
         grey_face, grey_edge)
     for x0, x1 in [(.225, .26), (.54, .575)]:
         ax.add_patch(FancyArrowPatch((x0, .69), (x1, .69), arrowstyle="-|>", mutation_scale=6,

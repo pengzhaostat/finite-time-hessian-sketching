@@ -35,10 +35,10 @@ PAPER_FIGURES = ROOT / "paper_assets" / "figures"
 OLD = [(1, "(a) logistic"), (5, "(b) broad power law")]
 # Sweep panels: (exponent, source, q, title). a = 0.5 is the boundary where L-BFGS is ahead;
 # the other three are cases where FT reaches the target first. Titles stay short for third-width panels.
-NEW = [(.5, "mixed90", 1024, "(c) head sweep, $a=0.5$"),
-       (.75, "mixed90", 1024, "(d) head sweep, $a=0.75$"),
-       (.9, "mixed90", 1024, "(e) head sweep, $a=0.9$"),
-       (.9, "mixed70", 1024, "(f) $a=0.9$, 30% tail energy")]
+NEW = [(.5, "mixed90", 1024, r"(c) head sweep, $a_{\rm pl}=0.5$"),
+       (.75, "mixed90", 1024, r"(d) head sweep, $a_{\rm pl}=0.75$"),
+       (.9, "mixed90", 1024, r"(e) head sweep, $a_{\rm pl}=0.9$"),
+       (.9, "mixed70", 1024, r"(f) $a_{\rm pl}=0.9$, 30% tail energy")]
 ARM_KEYS = {"rzp_original": "iclr_fixed_original", "lbfgs_native": "lbfgs_native",
             "ft_retune": "ft_calibrated_retune", "ft_quality": "ft_calibrated_quality",
             "ft_plain_retune": "ft_plain_retune", "endpoint_retune": "endpoint_admissible_calibrated"}

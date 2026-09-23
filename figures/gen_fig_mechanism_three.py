@@ -75,7 +75,7 @@ def main() -> None:
     a.set_xscale("log"); a.set_yscale("log")
     a.set_xticks([.06, .1, .2], ["0.06", "0.1", "0.2"]); a.set_xticks([], minor=True)
     a.set_xlabel(r"$\zeta=\mu_0/\theta_{\min}$")
-    a.set_title(r"(a) mean-shape loss against $\zeta$", loc="left")
+    a.set_title(r"(a) mean-direction loss against $\zeta$", loc="left")
 
     # (b) budget-matched sweep on the polynomial head source, at the largest budget only.
     part = summary[(summary.problem == "polynomial_d500") & (summary.source == "head") & (summary.budget == BUDGET)]
@@ -113,7 +113,7 @@ def main() -> None:
     sketches = proxy(FT, label="Gaussian sketches, $m=64$, in (a)")
     sketches.set_linestyle("none"); sketches.set_marker("o"); sketches.set_markerfacecolor("none"); sketches.set_markersize(4.6)
     handles = [proxy(FT, "-", "o", "FT"), proxy(END, "-", "s", "stable endpoint"), sketches,
-               proxy(GREY, ":", None, r"mean-shape loss $\widehat R_\infty$ in (c)")]
+               proxy(GREY, ":", None, r"mean-direction loss $\widehat R_\infty$ in (c)")]
     fig.subplots_adjust(left=.085, right=.985, top=.87, bottom=.38, wspace=.3)
     legend_below(fig, handles, [h.get_label() for h in handles], ncol=4)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -124,7 +124,7 @@ def main() -> None:
          "panel_a": "limits of the rate-separation campaign at lambda = mu_0/4, head (0.5, 1, 2, 4); open markers are "
                     "plug-in losses of the mean responses of 2,000 Gaussian sketches at m = 64 (1,000 at d/m = 1024)",
          "panel_b": f"polynomial d = 500, head source, budget N = {BUDGET}",
-         "panel_c": "95% t intervals across five replications; dotted lines are plug-in mean-shape losses; curves are "
+         "panel_c": "95% t intervals across five replications; dotted lines are plug-in mean-direction losses; curves are "
                     "(R + w/q)/(1 + w/q) at the moments of the disjoint pool"},
         indent=2) + "\n", encoding="utf-8")
     print(f"Wrote mechanism_three to {OUT}")

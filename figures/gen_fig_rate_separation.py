@@ -65,7 +65,7 @@ def main() -> None:
         ticks = [v for v in (0.03, 0.05, 0.1, 0.2) if part.varpi.min() * .9 <= v <= part.varpi.max() * 1.1]
         ax.set_xticks(ticks, [f"{v:g}" for v in ticks]); ax.set_xticks([], minor=True)
         ax.set_xlabel(r"$\zeta=\mu_0/\theta_{\min}$")
-    axes[0].set_ylabel("limiting mean-shape loss")
+    axes[0].set_ylabel("limiting mean-direction loss")
     sketch = proxy(FT, label="sketches, $m=64$ (plug-in)")
     sketch.set_linestyle("none"); sketch.set_marker("o"); sketch.set_markerfacecolor("none"); sketch.set_markersize(5)
     handles = [proxy(END, marker="o", label="floor of stable endpoints"), proxy(FT, marker="o", label="FT at the pair of the theorem"), sketch,
