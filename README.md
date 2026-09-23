@@ -8,8 +8,8 @@ protocol.
 
 ## What the method is
 
-Massively parallel Hessian sketching lets each of $q$ workers hold only an $m$-row Gaussian sketch
-$S_j$ of the Hessian, form $B_j = S_j H S_j^{\top}$ with $m$ Hessian-vector products, and return a
+Massively parallel Hessian sketching lets each of $q$ workers hold only a Gaussian sketch $S_j$ of
+the Hessian with $m$ rows, form $B_j = S_j H S_j^{\top}$ with $m$ Hessian-vector products, and return a
 lifted approximation of the regularized Newton direction; the server averages the $q$ directions.
 Averaging removes variance but not the spectral bias of a single sketch, and below the fold
 threshold $m < d_2(\lambda)$ no stable fixed-shift endpoint $S_j^{\top}(B_j + \alpha I)^{-1} S_j g$,
