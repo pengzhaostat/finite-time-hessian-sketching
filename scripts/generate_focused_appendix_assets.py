@@ -22,6 +22,7 @@ import generate_next_stage_paper_tables as nextstage
 import generate_threshold_map as threshold
 import gen_fig_convergence_main as convergence
 import generate_corn_paper_tables as corn
+import table_format
 
 RETAINED = [case for case in nextstage.CASES
             if case[0].startswith(("logistic_", "softmax_"))]
@@ -84,9 +85,10 @@ def main() -> None:
     published = {base: nextstage.read(pub, "hitting_times.csv") for base, pub in
                  ((nextstage.LARGEQ, nextstage.LARGEQ_PUB),)}
     rows = additional_rows(data, published)
+    display = table_format.bold_rows(rows, 2)
     write_table(tables / "nextstage_main.tex",
                 ["Problem", "$q$", "RZP", "endpoint", "L-BFGS", "FT", "FT quality",
-                 "FT, no $c_Q$", "tuned endpoint"], rows, "@{}lrrrrrrrr@{}",
+                 "FT, no $c_Q$", "tuned endpoint"], display, "@{}lrrrrrrrr@{}",
                 [r" & & \multicolumn{3}{c}{Baselines} & \multicolumn{4}{c}{Ours} \\",
                  r"\cmidrule(lr){3-5}\cmidrule(lr){6-9}"])
     inputs.update(nextstage.INPUTS)
@@ -142,7 +144,8 @@ def main() -> None:
     outputs = [tables / "nextstage_main.tex", tables / "threshold_map_data.tex",
                figures / "convergence_additional.pdf", figures / "convergence_additional.png"]
     report = dict(scope="Presentation subset; no simulations rerun, raw artifacts unchanged.",
-                  retained_table_rows=rows, threshold_rows=threshold_rows,
+                  retained_table_rows=rows, displayed_rows=display, bold_rule=table_format.RULE,
+                  threshold_rows=threshold_rows,
                   panels=[list(p) for p in panels], input_hashes=inputs, frozen_dgp_hashes=frozen,
                   source_hashes={p.relative_to(ROOT).as_posix(): sha(p) for p in
                                  [Path(__file__), Path(nextstage.__file__), Path(threshold.__file__),

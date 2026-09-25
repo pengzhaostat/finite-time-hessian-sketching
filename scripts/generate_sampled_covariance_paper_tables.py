@@ -9,12 +9,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import table_format  # noqa: E402
+
 DEFAULT = ROOT / "results/sampled_covariance_rework_20260920_summary"
 CASES = {
     "two_head_n128": r"Two spikes, $n=128$",
@@ -124,7 +128,7 @@ def rounds_table(summary, q):
                 values.append("no hit")
             else:
                 raise ValueError("Partial success needs an explicit reporting rule.")
-        lines.append(label + " & " + " & ".join(values) + r" \\")
+        lines.append(label + " & " + " & ".join(table_format.bold_best(values)) + r" \\")
     return "\n".join(lines + [r"\bottomrule", r"\end{tabular}", ""])
 
 
