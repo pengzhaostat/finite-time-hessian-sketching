@@ -1,4 +1,4 @@
-"""Main-text figure of the submission manuscript (the older copy paper/ keeps gen_fig_mechanism_main.py): (a) the rate separation of the theorem over three general tails, limits and
+"""Figure 2 of the paper: (a) the rate separation of the theorem over three general tails, limits and
 Gaussian sketches, (b) the budget-matched sweep at the largest budget, (c) the worker crossover of the frozen-filter
 study against the curve of the finite-worker theorem. Reads hash-checked summaries only."""
 from __future__ import annotations

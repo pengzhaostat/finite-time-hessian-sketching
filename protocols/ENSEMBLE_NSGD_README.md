@@ -176,7 +176,7 @@ retuned comparator. No CG/MINRES or calibrated L-BFGS arm was added.
 | `scripts/audit_ensemble_nsgd.py` | Hash, formula, independence-contract, hitting-time and direction replay checks |
 | `tests/test_ensemble_nsgd.py` | NSGD identity, exact-enumeration ray bound, centered-tail check, safety/reuse contracts |
 | `scripts/generate_ensemble_paper_tables.py` (not included in this package) | Six tables generated from verified campaign CSVs |
-| `figures/gen_fig_ensemble_nsgd.py` | Source-verified crossover PDF/PNG |
+| `figures/gen_fig_ensemble_nsgd.py` (not included in this package) | Source-verified crossover PDF/PNG |
 
 Canonical fresh campaigns:
 
@@ -221,7 +221,6 @@ To regenerate manuscript artifacts from the included canonical data, without
 rerunning simulations:
 
 ```powershell
-python figures/gen_fig_ensemble_nsgd.py
 ```
 
 Only the current manuscript is included in this package.

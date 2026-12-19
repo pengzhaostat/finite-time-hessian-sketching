@@ -41,6 +41,16 @@ class MethodConfig:
     cg_steps: int = 16
     cg_tolerance: float | None = None
     filter_worker_batch_size: int = 1
+    pilot_fraction: float = .0625
+    pilot_score: str = "predicted"
+    # RETAINED_REFERENCE_CONTRACT_20261109: under full retuning, keep the previous
+    # round's selected FT pair as one extra candidate, exempt from the exposure screen.
+    retain_reference: bool = False
+    # FIXED_GRID_CONTRACT_20261110: "fixed" builds the candidate grid once, from the first
+    # round's pooled eigenvalues, keeps it and that round's r_med for every later round, and
+    # applies no exposure or stability screen to it; a candidate whose filter blows up on
+    # some worker loses on the calibrated score.
+    grid_policy: str = "per_round"
 
     def __post_init__(self):
         if self.m < 1 or self.workers < 1 or self.time_points < 2 or self.endpoint_points < 2:
@@ -53,7 +63,7 @@ class MethodConfig:
                     or levels[0] != 0 or np.any(np.diff(levels) <= 0)
                     or levels[-1] > self.exposure_cap + 1e-10):
                 raise ValueError("Exposure levels must start at zero, increase, and stay within the cap")
-        if self.tuning_policy not in ("retune", "once", "periodic", "drift", "quality"):
+        if self.tuning_policy not in ("retune", "once", "periodic", "drift", "quality", "pilot"):
             raise ValueError("Unknown tuning policy")
         if self.retune_every < 1 or self.row_sparsity < 1 or self.drift_threshold <= 0:
             raise ValueError("Invalid tuning or sparsity setting")
@@ -66,6 +76,15 @@ class MethodConfig:
             raise ValueError("Invalid Newton-CG depth or tolerance")
         if self.filter_worker_batch_size < 1:
             raise ValueError("Worker aggregation batch size must be positive")
+        if not 0 < self.pilot_fraction < 1 or self.pilot_score not in ("predicted", "plain"):
+            raise ValueError("Pilot fraction must lie in (0, 1); the pilot score is predicted or plain")
+        if self.retain_reference and self.tuning_policy != "retune":
+            raise ValueError("A retained reference is defined for full retuning only")
+        if self.grid_policy not in ("per_round", "fixed"):
+            raise ValueError("Unknown grid policy")
+        if self.grid_policy == "fixed" and (self.tuning_policy not in ("retune", "quality")
+                                            or self.retain_reference):
+            raise ValueError("The fixed grid is defined for full retuning and quality-aware reuse")
 
 
 @dataclass
@@ -116,6 +135,9 @@ class DirectionResult:
     quality_gain: float = np.nan
     sentinel_count: int = 0
     retune_reason: str = ""
+    pilot_workers: int = 0
+    capped_workers: int = 0
+    pilot_predicted_score: float = np.nan
 
 
 def srht_sketch(m: int, d: int, rng) -> np.ndarray:
@@ -301,7 +323,14 @@ def _should_retune(config, cache, curvature, iteration):
     return False
 
 
-def _quality_candidates(alpha, time, method, config, reference, min_b, reg):
+def _within_cap(exposure, config):
+    """Candidates the exposure screen keeps; the fixed grid (FIXED_GRID_CONTRACT_20261110) has no screen."""
+    if config.grid_policy == "fixed":
+        return np.ones(len(exposure), dtype=bool)
+    return exposure <= config.exposure_cap + 1e-10
+
+
+def _quality_candidates(alpha, time, method, config, reference, min_b, reg, screen=True):
     """A charged local FT search; physical shifts are never silently recentered."""
     raw = [(alpha, time), (alpha, time / 2), (alpha, time * 2),
            (alpha - .25 * reference, time), (alpha + .25 * reference, time),
@@ -313,7 +342,7 @@ def _quality_candidates(alpha, time, method, config, reference, min_b, reg):
                                     config.time_max / reference))
         if method == "ft_positive" and shift < 0:
             continue
-        if max(0., -(min_b + shift) * horizon) > config.exposure_cap + 1e-10:
+        if screen and max(0., -(min_b + shift) * horizon) > config.exposure_cap + 1e-10:
             continue
         pair = (float(shift), float(horizon))
         if pair not in candidates:
@@ -323,6 +352,157 @@ def _quality_candidates(alpha, time, method, config, reference, min_b, reg):
     return alphas, times, families
 
 
+def _worker_capped_response(eigenvalues, alphas, times, cap):
+    """Finite-time responses with a worker-local exposure cap.
+
+    On this worker the shift of each candidate is raised to -b_min - cap / t, so the
+    worker's exposure t * max(0, -(b_min + alpha)) never exceeds the cap. The rule uses
+    only the worker's own sketch: under a fixed (alpha, t) independent workers remain
+    independent and identically distributed (PILOT_SELECTION_CONTRACT_20261106.md).
+    """
+    alphas = np.atleast_1d(np.asarray(alphas, dtype=float))
+    times = np.atleast_1d(np.asarray(times, dtype=float))
+    effective = np.maximum(alphas, -float(eigenvalues.min()) - cap / times)
+    return continuous_response(eigenvalues, effective, times), effective
+
+
+def pilot_split(workers, fraction):
+    """Number of pilot workers: round(fraction * workers), with at least two pilot workers
+    and at least one assessment worker."""
+    pilot = int(round(fraction * workers))
+    if pilot < 2 or workers - pilot < 1:
+        raise ValueError("Pilot selection needs two pilot workers and one assessment worker")
+    return pilot
+
+
+def pilot_grid(eigenvalues, reg, config):
+    """The ft_signed grid of Appendix E.3, built from the given (pilot) eigenvalues."""
+    min_b = float(eigenvalues.min())
+    reference = max(float(np.median(eigenvalues)), reg, 1e-12)
+    base_times = np.geomspace(config.time_min, config.time_max, config.time_points) / reference
+    positive = np.unique(np.array([0., reg, .1 * reference, reference, 10 * reference]))
+    e_values = (np.linspace(0., config.exposure_cap, 5) if config.exposure_levels is None
+                else np.asarray(config.exposure_levels))
+    negative_times = np.tile(base_times, len(e_values))
+    alphas = np.r_[np.repeat(positive, len(base_times)),
+                   -min_b - np.repeat(e_values, len(base_times)) / negative_times]
+    times = np.r_[np.tile(base_times, len(positive)), negative_times]
+    return alphas, times, min_b
+
+
+def pilot_statistics(pilot, gradient, reg, alphas, times, cap):
+    """Pilot sums of D_j and H D_j and the per-worker scalars s_j = g'D_j, e_j = D_j'(H + reg) D_j."""
+    count = len(alphas)
+    sum_d = np.zeros((len(gradient), count))
+    sum_hd = np.zeros_like(sum_d)
+    s1, s2, e1 = np.zeros(count), np.zeros(count), np.zeros(count)
+    for ws in pilot:
+        filters, _ = _worker_capped_response(ws.eigenvalues, alphas, times, cap)
+        rhs = ws.lift.T @ gradient
+        coordinates = rhs[:, None] * filters.T
+        sum_d += ws.lift @ coordinates
+        sum_hd += ws.hessian_lift @ coordinates
+        s = rhs @ coordinates
+        gram = ws.lift.T @ ws.hessian_lift + reg * (ws.lift.T @ ws.lift)
+        e = np.sum(coordinates * (gram @ coordinates), axis=0)
+        s1 += s
+        s2 += s * s
+        e1 += e
+    return sum_d, sum_hd, s1, s2, e1
+
+
+def pilot_scores(sum_d, sum_hd, s1, s2, e1, gradient, reg, pilot_workers, assessment_workers, kind,
+                 scalar_cap=None):
+    """Registered pilot scores (smaller is better).
+
+    predicted: -1/2 N / (U + (E - U) / q_a), with N, U unbiased for (g'mu)^2 and ||mu||_A^2
+    and E = mean ||D_j||_A^2, i.e. the calibrated model decrease of Theorem 3.4's bound for
+    an average of q_a workers. plain: the calibrated model value of the pilot average.
+    """
+    q_p = pilot_workers
+    mean_d, mean_hd = sum_d / q_p, sum_hd / q_p
+    if kind == "plain":
+        scores, _, valid = scalar_scores(mean_d, mean_hd, gradient, reg, True, scalar_cap)
+        return scores, valid
+    pairs = q_p * (q_p - 1)
+    pilot_energy = np.sum(mean_d * (mean_hd + reg * mean_d), axis=0)
+    signal = (s1 * s1 - s2) / pairs
+    mean_energy = (q_p * q_p * pilot_energy - e1) / pairs
+    second = e1 / q_p
+    energy = mean_energy + (second - mean_energy) / assessment_workers
+    valid = ((signal > 0) & (s1 > 0) & (energy > np.finfo(float).tiny)
+             & np.isfinite(signal) & np.isfinite(energy))
+    scores = np.full(len(s1), np.inf)
+    scores[valid] = -.5 * signal[valid] / energy[valid]
+    return scores, valid
+
+
+def _pilot_direction(problem, x, gradient, config, seed, iteration, workspaces, build_seconds):
+    """FT whose shift and time are selected on a pilot subset of the current workers.
+
+    Workers [0, q_p) form the pilot. The grid is built from their eigenvalues and scored on
+    their directions; the remaining workers apply the selected pair with a worker-local
+    exposure cap, and only their directions form the step.
+    """
+    start = perf_counter()
+    reg = problem.regularization
+    counters = problem.counters
+    q = len(workspaces)
+    q_p = pilot_split(q, config.pilot_fraction)
+    pilot, assessment = workspaces[:q_p], workspaces[q_p:]
+    q_a = len(assessment)
+    pilot_eigenvalues = np.concatenate([ws.eigenvalues for ws in pilot])
+    alphas, times, min_b = pilot_grid(pilot_eigenvalues, reg, config)
+    count = len(alphas)
+    sum_d, sum_hd, s1, s2, e1 = pilot_statistics(pilot, gradient, reg, alphas, times, config.exposure_cap)
+    scores, valid = pilot_scores(sum_d, sum_hd, s1, s2, e1, gradient, reg, q_p, q_a,
+                                 config.pilot_score, config.scalar_cap)
+    m = max(len(ws.eigenvalues) for ws in workspaces)
+
+    def fallback():
+        counters.fallback_count += 1
+        result = make_direction(problem, x, gradient, "gd", config, seed, iteration)
+        result.fallback = True
+        result.build_seconds += build_seconds
+        return result
+
+    if not np.any(valid):
+        return fallback()
+    selected = int(np.argmin(scores))
+    alpha, time = float(alphas[selected]), float(times[selected])
+    d = np.zeros(problem.dimension)
+    hd = np.zeros(problem.dimension)
+    capped = 0
+    exposure = max(0., -(min_b + alpha) * time)
+    for ws in assessment:
+        filters, effective = _worker_capped_response(ws.eigenvalues, alpha, time, config.exposure_cap)
+        capped += int(effective[0] > alpha)
+        exposure = max(exposure, max(0., -(float(ws.eigenvalues.min()) + float(effective[0])) * time))
+        local, hlocal = ws.apply(filters, gradient)
+        d += local[:, 0] / q_a
+        hd += hlocal[:, 0] / q_a
+    step_scores, scales, step_valid = scalar_scores(d, hd, gradient, reg, True, config.scalar_cap)
+    if not step_valid[0]:
+        return fallback()
+    counters.candidate_count += count + 1
+    # Pilot workers upload their two d-by-m factors (Appendix E.6); assessment workers
+    # return D_j and H D_j for the selected pair; every worker receives the gradient.
+    counters.communication_bytes_model += 8 * problem.dimension * (q_p * (2 * m + 1) + 3 * q_a)
+    return DirectionResult(
+        direction=scales[0] * d, hessian_direction=scales[0] * hd,
+        model_score=float(step_scores[0]), alpha=alpha, time=time, scalar=float(scales[0]),
+        exposure=float(exposure), selected_family="ft_signed" if alpha < 0 else "ft_positive",
+        selected_m=m, candidate_count=count + 1, build_seconds=build_seconds,
+        select_seconds=perf_counter() - start, retuned=True,
+        raw_scalar=float((gradient @ d) / (d @ (hd + reg * d))),
+        selected_total_m=sum(len(ws.eigenvalues) for ws in workspaces),
+        worker_workspace_bytes_sum=sum(ws.nbytes for ws in workspaces),
+        worker_workspace_bytes_max=max(ws.nbytes for ws in workspaces),
+        coordinator_candidate_bytes_proxy=int(sum_d.nbytes + sum_hd.nbytes
+                                              + sum(ws.lift.nbytes + ws.hessian_lift.nbytes for ws in pilot)),
+        retune_reason="pilot", pilot_workers=q_p, capped_workers=capped,
+        pilot_predicted_score=float(scores[selected]),
+    )
 def make_direction(problem: Problem, x, gradient, method: str, config: MethodConfig,
                    seed: int, iteration: int, cache: dict | None = None) -> DirectionResult:
     cache = {} if cache is None else cache
@@ -362,10 +542,19 @@ def make_direction(problem: Problem, x, gradient, method: str, config: MethodCon
     workspaces, build_seconds = _workspaces(
         problem, curvature, config, seed, iteration, cache, adaptive=method == "iclr_adaptive"
     )
+    if config.tuning_policy == "pilot":
+        if method != "ft_signed" or not config.scalar_rescale:
+            raise ValueError("Pilot selection is defined for calibrated ft_signed only")
+        return _pilot_direction(problem, x, gradient, config, seed, iteration, workspaces, build_seconds)
     start = perf_counter()
     min_b = min(float(ws.eigenvalues.min()) for ws in workspaces)
     reference = max(float(np.median(np.concatenate([ws.eigenvalues for ws in workspaces]))), reg, 1e-12)
     margin = max(1e-10 * reference, np.finfo(float).eps)
+    fixed_grid = config.grid_policy == "fixed"
+    if fixed_grid and "fixed_grid" in cache:
+        # FIXED_GRID_CONTRACT_20261110: later rounds keep the first round's time scale.
+        reference = cache["fixed_grid"]["reference"]
+        margin = max(1e-10 * reference, np.finfo(float).eps)
     alphas = np.array([np.nan])
     times = np.array([np.nan])
     families = [method]
@@ -376,6 +565,7 @@ def make_direction(problem: Problem, x, gradient, method: str, config: MethodCon
     sentinel_count = 0
     sentinels = None
     retune_reason = ""
+    reference_index = None
     if method in ("iclr_fixed", "iclr_adaptive"):
         ds, hds, alphas[0] = _iclr(workspaces, gradient, reg, counters)
     elif method == "endpoint_fixed":
@@ -394,14 +584,15 @@ def make_direction(problem: Problem, x, gradient, method: str, config: MethodCon
             raise ValueError("Quality-aware reuse is defined for the FT families only")
         if not retuned:
             alpha, time, family = cache["selected"]
-            safe = (min_b + alpha > margin if np.isnan(time)
-                    else max(0., -(min_b + alpha) * time) <= config.exposure_cap)
+            safe = fixed_grid or (min_b + alpha > margin if np.isnan(time)
+                                  else max(0., -(min_b + alpha) * time) <= config.exposure_cap)
             if family not in ("ft_positive", "ft_signed", "endpoint_positive", "endpoint_admissible") or not safe:
                 retuned = True
                 retune_reason = "safety"
                 counters.fallback_count += int(not safe)
         if not retuned and config.tuning_policy == "quality":
-            qa, qt, qf = _quality_candidates(alpha, time, method, config, reference, min_b, reg)
+            qa, qt, qf = _quality_candidates(alpha, time, method, config, reference, min_b, reg,
+                                             screen=not fixed_grid)
             qd, qhd = _filtered(workspaces, gradient, qa, qt, batch_size=config.filter_worker_batch_size)
             qscore, _, qvalid = scalar_scores(qd, qhd, gradient, reg,
                                              config.scalar_rescale, config.scalar_cap)
@@ -426,28 +617,41 @@ def make_direction(problem: Problem, x, gradient, method: str, config: MethodCon
                                     batch_size=config.filter_worker_batch_size)
                 exposure = np.array([0. if np.isnan(time) else max(0., -(min_b + alpha) * time)])
         elif method.startswith("endpoint"):
-            alphas = np.geomspace(max(reg * 1e-4, margin), max(10 * reference, reg), config.endpoint_points)
-            if method == "endpoint_admissible" and min_b > 2 * margin:
-                negative = -min_b + np.geomspace(margin, min_b, config.endpoint_points)
-                alphas = np.unique(np.r_[negative, alphas])
+            if fixed_grid and "fixed_grid" in cache:
+                alphas = cache["fixed_grid"]["alphas"].copy()
+            else:
+                alphas = np.geomspace(max(reg * 1e-4, margin), max(10 * reference, reg), config.endpoint_points)
+                if method == "endpoint_admissible" and min_b > 2 * margin:
+                    negative = -min_b + np.geomspace(margin, min_b, config.endpoint_points)
+                    alphas = np.unique(np.r_[negative, alphas])
+                if fixed_grid:
+                    cache["fixed_grid"] = dict(alphas=alphas.copy(), reference=reference)
             ds, hds = _filtered(workspaces, gradient, alphas, batch_size=config.filter_worker_batch_size)
             times = np.full(len(alphas), np.nan)
             families = [method] * len(alphas)
             exposure = np.zeros(len(alphas))
         else:
-            base_times = np.geomspace(config.time_min, config.time_max, config.time_points) / reference
-            positive = np.unique(np.array([0., reg, .1 * reference, reference, 10 * reference]))
-            alphas = np.repeat(positive, len(base_times))
-            times = np.tile(base_times, len(positive))
-            families = ["ft_positive"] * len(alphas)
-            if method != "ft_positive":
-                e_values = (np.linspace(0., config.exposure_cap, 5)
-                            if config.exposure_levels is None else np.asarray(config.exposure_levels))
-                negative_times = np.tile(base_times, len(e_values))
-                negative = -min_b - np.repeat(e_values, len(base_times)) / negative_times
-                alphas = np.r_[alphas, negative]
-                times = np.r_[times, negative_times]
-                families += ["ft_signed"] * len(negative)
+            if fixed_grid and "fixed_grid" in cache:
+                alphas = cache["fixed_grid"]["alphas"].copy()
+                times = cache["fixed_grid"]["times"].copy()
+                families = list(cache["fixed_grid"]["families"])
+            else:
+                base_times = np.geomspace(config.time_min, config.time_max, config.time_points) / reference
+                positive = np.unique(np.array([0., reg, .1 * reference, reference, 10 * reference]))
+                alphas = np.repeat(positive, len(base_times))
+                times = np.tile(base_times, len(positive))
+                families = ["ft_positive"] * len(alphas)
+                if method != "ft_positive":
+                    e_values = (np.linspace(0., config.exposure_cap, 5)
+                                if config.exposure_levels is None else np.asarray(config.exposure_levels))
+                    negative_times = np.tile(base_times, len(e_values))
+                    negative = -min_b - np.repeat(e_values, len(base_times)) / negative_times
+                    alphas = np.r_[alphas, negative]
+                    times = np.r_[times, negative_times]
+                    families += ["ft_signed"] * len(negative)
+                if fixed_grid:
+                    cache["fixed_grid"] = dict(alphas=alphas.copy(), times=times.copy(),
+                                               families=list(families), reference=reference)
             ds, hds = _filtered(workspaces, gradient, alphas, times, batch_size=config.filter_worker_batch_size)
             exposure = np.maximum(0., -(min_b + alphas) * times)
             if method == "ft_guarded":
@@ -473,8 +677,24 @@ def make_direction(problem: Problem, x, gradient, method: str, config: MethodCon
             alphas, times = np.r_[alphas, qa], np.r_[times, qt]
             families += qf
             exposure = np.r_[exposure, np.maximum(0., -(min_b + qa) * qt)]
+        if (config.retain_reference and retuned and method == "ft_signed" and "selected" in cache
+                and not np.isnan(cache["selected"][1])):
+            # RETAINED_REFERENCE_CONTRACT_20261109: the previous round's pair is one more
+            # candidate, scored by the same calibrated model and exempt from the exposure
+            # screen. It uses the cached worker factors, so it costs no HVPs.
+            ref_alpha, ref_time, ref_family = cache["selected"]
+            rd, rhd = _filtered(workspaces, gradient, np.array([ref_alpha]), np.array([ref_time]),
+                                batch_size=config.filter_worker_batch_size)
+            ds, hds = np.column_stack([ds, rd]), np.column_stack([hds, rhd])
+            alphas, times = np.r_[alphas, ref_alpha], np.r_[times, ref_time]
+            families = list(families) + [ref_family]
+            exposure = np.r_[exposure, max(0., -(min_b + ref_alpha) * ref_time)]
+            reference_index = len(alphas) - 1
     scores, scales, valid = scalar_scores(ds, hds, gradient, reg, config.scalar_rescale, config.scalar_cap)
-    valid &= exposure <= config.exposure_cap + 1e-10
+    within_cap = _within_cap(exposure, config)
+    if reference_index is not None:
+        within_cap[reference_index] = True
+    valid &= within_cap
     scores[~valid] = np.inf
     if not np.any(valid):
         counters.fallback_count += 1
@@ -500,7 +720,9 @@ def make_direction(problem: Problem, x, gradient, method: str, config: MethodCon
         hessian_direction=scales[selected] * hds[:, selected],
         model_score=float(scores[selected]), alpha=float(alphas[selected]),
         time=float(times[selected]), scalar=float(scales[selected]),
-        exposure=float(exposure[selected]), selected_family=families[selected],
+        exposure=float(exposure[selected]),
+        selected_family=(families[selected] + "+reference" if selected == reference_index
+                         else families[selected]),
         selected_m=max(len(ws.eigenvalues) for ws in workspaces),
         candidate_count=count, build_seconds=build_seconds,
         select_seconds=perf_counter() - start, retuned=retuned,

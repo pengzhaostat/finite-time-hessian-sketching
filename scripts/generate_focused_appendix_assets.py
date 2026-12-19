@@ -89,7 +89,7 @@ def main() -> None:
     write_table(tables / "nextstage_main.tex",
                 ["Problem", "$q$", "RZP", "endpoint", "L-BFGS", "FT", "FT quality",
                  "FT, no $c_Q$", "tuned endpoint"], display, "@{}lrrrrrrrr@{}",
-                [r" & & \multicolumn{3}{c}{Baselines} & \multicolumn{4}{c}{Ours} \\",
+                [r" & & \multicolumn{3}{c}{Baselines} & \multicolumn{4}{c}{Finite time and tuned endpoint} \\",
                  r"\cmidrule(lr){3-5}\cmidrule(lr){6-9}"])
     inputs.update(nextstage.INPUTS)
 
@@ -103,6 +103,29 @@ def main() -> None:
     threshold_rows = [r[:6] + r[8:] for r in full]
     corn_row, corn_inputs = corn.geometry_row()
     threshold_rows.append(corn_row)
+    # CT slice and superconductivity (camera-ready, 2026-12-17): the initial geometry that the saved closed loops
+    # recorded at m=16 for each of their three grouped splits (no recomputation; values cross-checked against the
+    # saved training arrays). Ranges are over the splits.
+    real_base = ROOT / "results/next_stage_real_20260913_main_v1"
+    real_manifest_path = real_base / "manifest.json"
+    inputs[real_manifest_path.relative_to(ROOT).as_posix()] = sha(real_manifest_path)
+    real_manifest = json.loads(real_manifest_path.read_text(encoding="utf-8"))
+
+    def span(values: list[float], fmt) -> str:
+        lo, hi = fmt(min(values)), fmt(max(values))
+        return lo if lo == hi else f"{lo}--{hi}"
+
+    one = lambda v: f"{v:.1f}"
+    for key, label in (("ct_slices_ridge_n2000_p384", "CT slice"),
+                       ("superconductivity_ridge_n2000_p81", "Superconductivity")):
+        records = [real_manifest["problems"][f"{key}__rep{i}"] for i in range(3)]
+        geometry = [r["initial_geometry"] for r in records]
+        assert all(16 < g["d2"] < g["d1"] for g in geometry)
+        lams = sorted({r["regularization"] for r in records})
+        threshold_rows.append([label, f"{records[0]['dimension']:,}", ", ".join(threshold.lam_tex(v) for v in lams),
+                               span([g["d2"] for g in geometry], one), span([g["d1"] for g in geometry], one),
+                               span([1.5 * g["d1"] for g in geometry], one),
+                               span([100 * g["head_newton_energy"] for g in geometry], one) + r"\%"])
     inputs.update(corn_inputs)
     write_table(tables / "threshold_map_data.tex",
                 ["Problem", "$d$", r"$\lambda$", r"$d_2(\lambda)$", r"$d_1(\lambda)$",

@@ -1,0 +1,17 @@
+{
+  "case": "two_head_n512",
+  "rep": 1,
+  "arm": "ft_nonnegative300",
+  "seed": 2026097210,
+  "q": 1024,
+  "hit": true,
+  "iterations": 8,
+  "final_gap": 7.974775781021674e-05,
+  "status": "converged",
+  "hvps": 131072,
+  "candidates": 2400,
+  "bytes": 5041553408,
+  "seconds": 4.160541300196201,
+  "trajectory_sha256": "c9868ff06056e26471d2621a48d7fce3b236a55e9d83cb69f5a381719de8f6d0",
+  "reproduction": null
+}

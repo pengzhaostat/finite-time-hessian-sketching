@@ -25,7 +25,7 @@ def main():
     file=args.results/"trajectory.csv"
     df=pd.read_csv(file)
     methods=[("ft_retune","FT retuned",FT,"-"),("ft_quality","FT reuse",FT_QUALITY,"--"),
-             ("endpoint_retune","Tuned endpoint (ours)",END,"-"),
+             ("endpoint_retune","Tuned endpoint",END,"-"),
              ("rzp_original","RZP, limited m",RZP,":"),("lbfgs_native","Native L-BFGS",LBFGS,"-.")]
     titles={"two_head_n128":"Two population spikes, n=128",
             "two_head_n512":"Two population spikes, n=512",

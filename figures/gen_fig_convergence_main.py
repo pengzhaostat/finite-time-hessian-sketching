@@ -42,7 +42,7 @@ PANELS = [
     ("next_stage_real_20260913_main_v1", "original_baselines_real_20260916_main_v1",
      "superconductivity_ridge_n2000_p81", 256, "(h) superconductivity"),
 ]
-# Four readable panels for the submission manuscript: one synthetic quadratic, one nonquadratic objective,
+# Four readable panels: one synthetic quadratic, one nonquadratic objective,
 # one data problem and one problem at d = 10^4 (indices into PANELS, with their own letters).
 FOUR = [(0, "(a) polynomial, $d=500$"), (1, "(b) logistic"), (3, "(c) CT slice"),
         (5, "(d) power law, $d=10^4$")]          # kappa(A) = 10^3, stated in the caption

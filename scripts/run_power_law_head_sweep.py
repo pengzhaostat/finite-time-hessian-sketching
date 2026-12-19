@@ -81,8 +81,8 @@ class Monitor:
             self.last_print = perf_counter()
 
 
-def snapshot(output):
-    paths = [CONTRACT, Path(__file__), ROOT / "scripts" / "run_exposed_head_large_d.py",
+def snapshot(output, contract=CONTRACT):
+    paths = [contract, Path(__file__), ROOT / "scripts" / "run_exposed_head_large_d.py",
              *sorted((ROOT / "src" / "hessian_ft_debiasing").rglob("*.py"))]
     recorded = {}
     for path in paths:
@@ -132,7 +132,9 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--q", nargs="+", type=int)
     parser.add_argument("--exponents", nargs="+", type=float)
-    parser.add_argument("--sources", nargs="+", choices=list(SOURCES) + ["head"])
+    parser.add_argument("--sources", nargs="+", choices=list(SOURCES) + ["head", "tail"])
+    parser.add_argument("--contract", type=Path, default=CONTRACT,
+                        help="registered protocol recorded in the manifest (default: the 2026-09-21 sweep contract)")
     parser.add_argument("--arms", nargs="+", choices=list(ARMS))
     parser.add_argument("--reps", type=int)
     parser.add_argument("--rep-start", type=int, default=0)
@@ -168,8 +170,8 @@ def main():
         (output / "inputs").mkdir()
         (output / "runs").mkdir()
         manifest = dict(status="running", created_utc=datetime.now(timezone.utc).isoformat(),
-            settings=settings, run_config=asdict(rc), source_hashes=snapshot(output),
-            contract_sha256=sha(CONTRACT),
+            settings=settings, run_config=asdict(rc), source_hashes=snapshot(output, args.contract.resolve()),
+            contract=args.contract.resolve().name, contract_sha256=sha(args.contract.resolve()),
             environment=dict(python=sys.version, numpy=np.__version__, pandas=pd.__version__,
                              scipy=scipy.__version__, threadpools=threadpool_info()),
             historical_results_used=False, problems={}, runs=[])

@@ -1,0 +1,22 @@
+{
+  "case": "corn_protein",
+  "rep": 2,
+  "arm": "endpoint130",
+  "seed": 2026294115,
+  "q": 256,
+  "hit": true,
+  "iterations": 99,
+  "final_gap": 9.665420470253121e-05,
+  "status": "converged",
+  "hvps": 405504,
+  "candidates": 12870,
+  "bytes": 37042790400,
+  "seconds": 20.934641800122336,
+  "trajectory_sha256": "144689b1a1d524997627f1bb43620b7e04248fd5e12174e0ef145d0b296069ed",
+  "reproduction": {
+    "status": "PASS",
+    "old_trajectory_sha256": "0ec8e2adf671a0c6240eaf1468a19073430b55a7035710c53d01987e687d1af4",
+    "max_gap_abs_diff": 1.8994413680806232e-11,
+    "max_state_abs_diff": 6.737831848013798e-08
+  }
+}

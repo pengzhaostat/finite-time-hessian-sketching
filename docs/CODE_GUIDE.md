@@ -1,8 +1,6 @@
 # Code and tuning guide
 
-The import path `hessian_ft_debiasing.benchmark_v2` is the active engine. Its name
-is retained for API and provenance stability, not because readers should look
-for another benchmark version.
+The method and every experiment run on the subpackage `hessian_ft_debiasing.benchmark_v2`.
 
 ## Trace a direction through the implementation
 
@@ -29,14 +27,7 @@ algebra, every candidate, and each outer scalar's HVP.
 discrete recurrence `z <- z + eta*(Sg - S H S^T z - alpha*z)` from zero using
 HVPs and checkpoint/path reuse. [small_b.py](../src/hessian_ft_debiasing/small_b.py)
 is its small-B reference. The exact discrete polynomial is distinct from the
-continuous exponential; tests compare the appropriate objects. The HVP-only
-primitive is feasibility evidence, not an unmeasured replacement for the timed
-outer-loop engine. It still stores or generates the sketch and pays for HVPs.
-The spiked crossing and shell theorem concern the continuous response. To claim
-the same margin for the discrete recurrence, bound its filter/action error at
-the selected time and exposure; numerical consistency alone is not that theorem.
-The [NSGD proof map](../../PROOF_PACKAGE.md#how-this-extends-nsgd) explains the exact
-coordinate identity and the distinct Newton-energy loss.
+continuous exponential; tests compare the appropriate objects.
 
 ## Tuning procedures
 
@@ -56,8 +47,7 @@ source changes.
 times/shifts and a positive anchor (up to six probes). A model-score improvement
 above the registered 10% threshold triggers a full search; otherwise the best
 probe can still update the stored pair. Unsafe reuse also triggers full search.
-Count probes, refreshes and every candidate. This policy is implemented for FT;
-the matched endpoint-reuse comparison is a pending task.
+Count probes, refreshes and every candidate. This policy is implemented for FT.
 
 **Independent-pilot mechanism.** Construct/select physical parameters using a
 separate pilot and a declared target worker count. Freeze them and the local
@@ -67,9 +57,20 @@ assessment eigenvalue minima. Moment and ray pools are separate where the
 contract specifies. Spike grids are population-informed diagnostics, not a
 claim of population-free deployment.
 
-Exact grids, seeds, safety margins, costs and source definitions are in the four
-root contract files and corresponding README guides. A changed grid is a new
-protocol and belongs in a new run directory.
+**Pilot selection** (`tuning_policy="pilot"`). A pilot subset of the current workers, the
+fraction `pilot_fraction` of the pool, selects the pair on the calibrated model score; the other
+workers return their directions at the selected pair in one more exchange per round, so the pair
+does not depend on the averaged workers.
+
+**Retained reference** (`retain_reference=True`, full retuning only). The previous round's selected
+FT pair stays among the candidates, exempt from the exposure screen.
+
+**Fixed grid** (`grid_policy="fixed"`, full retuning and quality-aware reuse). The candidate grid
+is built once from the first round's pooled eigenvalues and kept, with that round's scale, for
+every later round, without an exposure or stability screen.
+
+Exact grids, seeds, safety margins, costs and source definitions are in the protocols
+in `protocols/`. A changed grid is a new protocol and belongs in a new run directory.
 
 ## Tests worth reading first
 
@@ -78,7 +79,3 @@ protocol and belongs in a new run directory.
 - [test_outer_calibration.py](../tests/test_outer_calibration.py): native zero-HVP baseline and correctly charged scalar behavior.
 - [test_next_stage.py](../tests/test_next_stage.py): pairing, region map, protected split and evaluator-only geometry checks.
 - [test_matrix_free.py](../tests/test_matrix_free.py): HVP-only recurrence and exact-discrete consistency.
-
-Auditors implement independent recomputation of selected outputs; a test passing
-does not make an empirical generalization or a theorem true. Retired orchestration
-tests were removed with their obsolete code; active numerical tests remain.

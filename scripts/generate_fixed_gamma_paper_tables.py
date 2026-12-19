@@ -21,7 +21,7 @@ OUTPUTS: list[Path] = []
 ROW_END = " " + chr(92) * 2
 # Colours of figures/fig_style.py: the FT family is orange (pair matched in the limit: triangles), the endpoint blue.
 STYLE = {"ft_theory": ("#d55e00", "^", "FT, matched in the limit"), "ft": ("#d55e00", "o", "FT, pilot-selected"),
-         "endpoint_guarded": ("#0072b2", "s", "stable endpoint (ours), pilot-selected")}
+         "endpoint_guarded": ("#0072b2", "s", "stable endpoint, pilot-selected")}
 LINE = {"ft_theory": "--", "ft": "-", "endpoint_guarded": "-"}
 SOURCES = (("head", "Head"), ("mixed", "Mixed"), ("background", "Background"), ("newton_s1", "Newton $s=1$"),
            ("isotropic", "Isotropic"))

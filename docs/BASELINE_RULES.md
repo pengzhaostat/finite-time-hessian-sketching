@@ -43,8 +43,11 @@ overrides any contributor's judgement about what a "fair" or "stronger" baseline
    comparison with that method, whether the result is better or worse
    (decision of 2026-09-16; the calibrated RZP runs of the
    historical campaigns stay in `results/` and are not shown). Our own
-   extension of the endpoint family, the tuned stable endpoint, is labelled
-   "(ours)".
+   extension of the endpoint family, the tuned stable endpoint, is identified
+   as ours where it is defined (Appendix E.5 of the paper: "Our extension of
+   the endpoint family") and, in the Methods table, by its use of `c_Q`.
+   Decision of 2026-12-17 (camera-ready and arXiv versions): labels in
+   tables and figures no longer carry "(ours)".
 4. **Every improvement claim is measured against the arm run as in its
    paper** (`*_original` in code) at the same `m`, `q`, problem, seeds and
    stopping rule. Tables and captions do not need to say "published" or
@@ -57,8 +60,9 @@ overrides any contributor's judgement about what a "fair" or "stronger" baseline
 6. **Nobody invents baseline variants.** A tuned, guarded, pooled,
    recalibrated, warm-started or best-of-grid version of a published method
    is not reported as that method. Our own constructions (for example the
-   tuned stable endpoint) are labelled "(ours)" and never substitute for the
-   published arm, and they are never the reason to report "no significant
+   tuned stable endpoint) are identified as ours where they are defined (no
+   "(ours)" label since 2026-12-17) and never substitute for
+   the published arm, and they are never the reason to report "no significant
    improvement".
 7. **Planned, not yet run:** RZP compared at increasing sketch size `m`,
    below and across its threshold `1.5 d_1(lambda)`, as in its own paper's
@@ -72,7 +76,7 @@ overrides any contributor's judgement about what a "fair" or "stronger" baseline
 | `iclr_adaptive_original` | RZP Algorithms 1 and 2, backtracking from 1 | RZP adaptive |
 | `iclr_fixed_calibrated` | RZP direction with our `c_Q` (historical runs) | not reported |
 | fixed-shift endpoints without `c_Q` (`alpha = lambda`, `alpha = lambda(1 - d_1/m)`) | Derezinski et al. as published | undebiased / debiased endpoint |
-| `endpoint_admissible_calibrated` | our tuned stable endpoint | tuned stable endpoint (ours) |
+| `endpoint_admissible_calibrated` | our tuned stable endpoint | tuned stable endpoint |
 | `ft_plain_*` | FT, step from 1 with backtracking | FT (plain) |
 | `ft_calibrated_*` | FT with `c_Q` (our Algorithm 2) | FT |
 | `lbfgs_native` | SciPy L-BFGS-B | L-BFGS |

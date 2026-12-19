@@ -27,8 +27,8 @@ ARMS = (
     ("ft_retune", r"\textbf{FT, retuned}"),
     ("ft_quality", r"\textbf{FT, quality reuse}"),
     ("ft_plain_retune", r"\textbf{FT, no $c_Q$}"),
-    ("endpoint_retune", "Tuned endpoint (ours)"),
-    ("endpoint_reuse", "Endpoint reuse (ours)"),
+    ("endpoint_retune", "Tuned endpoint"),
+    ("endpoint_reuse", "Endpoint reuse"),
     ("rzp_original", "RZP, limited $m$"),
 )
 

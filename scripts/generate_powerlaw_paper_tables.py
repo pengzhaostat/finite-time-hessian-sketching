@@ -17,7 +17,7 @@ BS = chr(92)
 CASES = [(250, "polynomial_d10000_kappa250_broad", "0.60"), (1000, "polynomial_d10000_kappa1000_broad", "0.75"),
          (4000, "polynomial_d10000_kappa4000_broad", "0.90")]
 ARMS = [("ft_calibrated_retune", "FT retuned"), ("ft_calibrated_reuse", "FT safety reuse"),
-        ("ft_calibrated_quality", "FT quality reuse"), ("endpoint_admissible_calibrated", "Tuned stable endpoint (ours)")]
+        ("ft_calibrated_quality", "FT quality reuse"), ("endpoint_admissible_calibrated", "Tuned stable endpoint")]
 # RZP with our calibration added was run in the historical campaign and is not reported (docs/BASELINE_RULES.md).
 # As-published baselines and plain FT (docs/BASELINE_RULES.md) from the paired 2026-09-16 campaigns.
 PUBLISHED = [("iclr_fixed_original", "RZP fixed-$m$"), ("endpoint_lambda_original", "Endpoint $" + chr(92) + "alpha=" + chr(92) + "lambda$")]
@@ -142,13 +142,13 @@ def main() -> None:
         first, n_base = lead + 1, 3 if native else 2
         a, b, c = first, first + n_base, first + n_base + 4
         return (" & " * lead + BS + "multicolumn{" + str(n_base) + "}{c}{Baselines} & " + BS
-                + "multicolumn{4}{c}{Ours, with $c_Q$} & " + BS + "multicolumn{2}{c}{Ours, no $c_Q$}" + ROW_END + chr(10)
+                + "multicolumn{4}{c}{With $c_Q$} & " + BS + "multicolumn{2}{c}{No $c_Q$}" + ROW_END + chr(10)
                 + BS + f"cmidrule(lr){{{a}-{b - 1}}}" + BS + f"cmidrule(lr){{{b}-{c - 1}}}" + BS + f"cmidrule(lr){{{c}-{c + 1}}}")
 
     table("powerlaw_rounds", [r"$\kappa(A)$", r"$\alpha$", "$q$", "RZP", "endpoint", "L-BFGS", *ours, *plain],
           rounds_rows, "rrr" + "r" * (len(PUBLISHED) + 1 + len(ARMS) + len(PLAIN)), groups(3, True))
-    group100 = (" & & " + BS + "multicolumn{2}{c}{Baselines} & " + BS + "multicolumn{2}{c}{Ours, no $c_Q$} & " + BS
-                + "multicolumn{4}{c}{Ours, with $c_Q$} & " + BS + "multicolumn{2}{c}{Gap ratios}" + ROW_END + chr(10)
+    group100 = (" & & " + BS + "multicolumn{2}{c}{Baselines} & " + BS + "multicolumn{2}{c}{No $c_Q$} & " + BS
+                + "multicolumn{4}{c}{With $c_Q$} & " + BS + "multicolumn{2}{c}{Gap ratios}" + ROW_END + chr(10)
                 + BS + "cmidrule(lr){3-4}" + BS + "cmidrule(lr){5-6}" + BS + "cmidrule(lr){7-10}" + BS + "cmidrule(lr){11-12}")
     table("powerlaw_round100", [r"$\kappa(A)$", "$q$", "RZP", "endpoint", *plain, *ours,
                                 "RZP / FT qual.", "tuned / FT qual."],

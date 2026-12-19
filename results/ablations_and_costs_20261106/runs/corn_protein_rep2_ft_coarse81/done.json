@@ -1,0 +1,17 @@
+{
+  "case": "corn_protein",
+  "rep": 2,
+  "arm": "ft_coarse81",
+  "seed": 2026294115,
+  "q": 256,
+  "hit": true,
+  "iterations": 40,
+  "final_gap": 9.221837104008573e-05,
+  "status": "converged",
+  "hvps": 163840,
+  "candidates": 3240,
+  "bytes": 9347072000,
+  "seconds": 8.719822799786925,
+  "trajectory_sha256": "b6bac8359103343b7547ff4c10f0ebe8ad0374313c19973a8646cd3c38d18037",
+  "reproduction": null
+}

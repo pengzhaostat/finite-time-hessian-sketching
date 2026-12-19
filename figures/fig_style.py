@@ -12,7 +12,7 @@ from matplotlib.lines import Line2D
 FT = "#d55e00"          # finite time, retuned or theorem parameters
 FT_QUALITY = "#cc79a7"  # finite time with quality-aware reuse
 FT_REUSE = "#009e73"    # finite time with safety-only reuse
-END = "#0072b2"         # tuned stable endpoint (ours) or pilot-selected stable endpoint
+END = "#0072b2"         # tuned stable endpoint or pilot-selected stable endpoint
 END_POSITIVE = "#56b4e9"
 RZP = "#e69f00"         # Romanov, Zhang and Pilanci (2025) debiased sketch
 LBFGS = "#333333"
@@ -23,7 +23,7 @@ ARMS = {
     "ft_calibrated_retune": ("FT, retuned", FT, "o", "-"),
     "ft_calibrated_reuse": ("FT, safety reuse", FT_REUSE, "s", "--"),
     "ft_calibrated_quality": ("FT, quality reuse", FT_QUALITY, "D", "-"),
-    "endpoint_admissible_calibrated": ("tuned stable endpoint (ours)", END, "^", "-"),
+    "endpoint_admissible_calibrated": ("tuned stable endpoint", END, "^", "-"),
     "iclr_fixed_original": ("RZP, limited $m$", RZP, "v", "-"),
     "endpoint_lambda_original": (r"endpoint $\alpha=\lambda$", END_POSITIVE, "<", ":"),
     "ft_plain_retune": ("FT, retuned, no $c_Q$", FT, "o", ":"),

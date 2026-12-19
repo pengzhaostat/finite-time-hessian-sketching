@@ -1,0 +1,73 @@
+{
+  "problem": "corn_protein",
+  "method": "endpoint130",
+  "rep": 2,
+  "seed": 2026294115,
+  "status": "converged",
+  "reference_gap_bound": 2.6136436359336317e-17,
+  "reference_relative_uncertainty": 5.2273454393277615e-17,
+  "reference_adequate_for_tolerance": true,
+  "peak_process_rss_bytes": 235302912,
+  "solver_seconds": 20.934641800122336,
+  "diagnostic_seconds": 0.0,
+  "test_evaluation_seconds": 0.0,
+  "method_config": {
+    "m": 16,
+    "workers": 256,
+    "sketch": "gaussian",
+    "exposure_cap": 12.0,
+    "exposure_levels": [
+      0.0,
+      1.5,
+      3.0,
+      4.5,
+      6.0,
+      9.0,
+      12.0
+    ],
+    "time_min": 0.03,
+    "time_max": 128.0,
+    "time_points": 25,
+    "endpoint_points": 65,
+    "adaptive_cap": null,
+    "scalar_rescale": true,
+    "tuning_policy": "retune",
+    "retune_every": 5,
+    "drift_threshold": 0.2,
+    "reuse_sketches": false,
+    "row_sparsity": 32,
+    "scalar_cap": null,
+    "fixed_endpoint_shift": null,
+    "quality_tolerance": 0.1,
+    "cg_steps": 16,
+    "cg_tolerance": null,
+    "filter_worker_batch_size": 32
+  },
+  "run_config": {
+    "max_iterations": 120,
+    "tolerance": 0.0001,
+    "count_tolerances": [
+      0.01,
+      0.0001
+    ],
+    "armijo_constant": 0.0001,
+    "max_backtracks": 35,
+    "lbfgs_memory": 10,
+    "diagnostics_every": 0,
+    "diagnostic_probes": 3,
+    "diagnostic_steps": 20,
+    "test_every": 5,
+    "compute_initial_diagnostics": false,
+    "max_solver_seconds": null,
+    "track_quadratic_sources": false
+  },
+  "case": "corn_protein",
+  "arm": "endpoint130",
+  "input_sha256": "8c28f28cbe6f2e2a39377cf72796e7140c7aa1e85b947eb73c381faeb3dab1b4",
+  "reproduction": {
+    "status": "PASS",
+    "old_trajectory_sha256": "0ec8e2adf671a0c6240eaf1468a19073430b55a7035710c53d01987e687d1af4",
+    "max_gap_abs_diff": 1.8994413680806232e-11,
+    "max_state_abs_diff": 6.737831848013798e-08
+  }
+}

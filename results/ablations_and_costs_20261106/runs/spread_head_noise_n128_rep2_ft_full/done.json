@@ -1,0 +1,22 @@
+{
+  "case": "spread_head_noise_n128",
+  "rep": 2,
+  "arm": "ft_full",
+  "seed": 2026098219,
+  "q": 1024,
+  "hit": true,
+  "iterations": 18,
+  "final_gap": 9.451662900620394e-05,
+  "status": "converged",
+  "hvps": 294912,
+  "candidates": 5400,
+  "bytes": 11343495168,
+  "seconds": 5.937368999700993,
+  "trajectory_sha256": "2967ce3b3f9ee685395f29a987eef79aa185e7607c7186ac902d328d58261088",
+  "reproduction": {
+    "status": "PASS",
+    "old_trajectory_sha256": "155feda83a82922396235c4e3e80e431ac3ccba58cade809e88e6028b02d332f",
+    "max_gap_abs_diff": 1.0050554138940626e-16,
+    "max_state_abs_diff": 2.740863092043355e-16
+  }
+}

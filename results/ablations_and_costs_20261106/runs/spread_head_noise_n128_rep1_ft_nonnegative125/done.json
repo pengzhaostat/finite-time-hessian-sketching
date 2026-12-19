@@ -1,0 +1,17 @@
+{
+  "case": "spread_head_noise_n128",
+  "rep": 1,
+  "arm": "ft_nonnegative125",
+  "seed": 2026097210,
+  "q": 1024,
+  "hit": false,
+  "iterations": 120,
+  "final_gap": 0.00015674131896671468,
+  "status": "iteration_budget",
+  "hvps": 1966080,
+  "candidates": 15000,
+  "bytes": 31583109120,
+  "seconds": 36.22118360106833,
+  "trajectory_sha256": "7dd8e9b866beb77e165f976acc95dce3de3e4451d2d89ddd8ba4ea5cbd5f17b2",
+  "reproduction": null
+}

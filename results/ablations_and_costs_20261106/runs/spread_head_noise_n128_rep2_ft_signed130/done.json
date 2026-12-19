@@ -1,0 +1,17 @@
+{
+  "case": "spread_head_noise_n128",
+  "rep": 2,
+  "arm": "ft_signed130",
+  "seed": 2026098219,
+  "q": 1024,
+  "hit": true,
+  "iterations": 18,
+  "final_gap": 9.56038472764318e-05,
+  "status": "converged",
+  "hvps": 294912,
+  "candidates": 2340,
+  "bytes": 4926210048,
+  "seconds": 7.140253700548783,
+  "trajectory_sha256": "7cf52211b1c01d661f965b404a6a952891cb1e03240f7aa9578740a7a508af5b",
+  "reproduction": null
+}

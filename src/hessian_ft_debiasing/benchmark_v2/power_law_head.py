@@ -18,7 +18,9 @@ from .problems import Problem
 
 HEAD = tuple(float(v) for v in np.geomspace(1.5, 6., 6))
 SOURCES = ("mixed90", "mixed70")
-HEAD_MASS = {"head": 1., "mixed90": .9, "mixed70": .7}
+# "tail" (added 2026-11-07, TAIL_ONLY_H7_CONTRACT_20261107.md): the same spectrum, seed and within-tail
+# direction as the other sources, with no initial Newton energy on the head.
+HEAD_MASS = {"head": 1., "mixed90": .9, "mixed70": .7, "tail": 0.}
 RHO = .25
 
 
